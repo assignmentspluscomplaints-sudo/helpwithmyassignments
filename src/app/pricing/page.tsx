@@ -132,7 +132,7 @@ export default function PricingPage() {
                   <span>⭐</span> 4.9/5 Rating
                 </div>
                 <div className={styles.badge}>
-                  <span>🏆</span> 10k+ Clients
+                  <span>🏆</span> 50,000+ Students
                 </div>
               </div>
             </div>

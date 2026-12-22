@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(baseUrl),
     title: 'How Our Assignment Writing Service Works | 4 Simple Steps',
-    description: '📚 See how our assignment writing service works in 4 easy steps. Get expert academic help in minutes. 5000+ PhD writers, 24/7 support, plagiarism-free guarantee.',
+    description: '📚 See how our ethical academic support process works in 4 easy steps. 500+ subject specialists, 24/7 support, 99% on-time rate.',
     keywords: [
       'how assignment writing service works',
       'assignment help process',
@@ -291,8 +291,8 @@ export default function HowItWorksPage() {
 
               <div className={styles.heroStats}>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>50K+</span>
-                  <span className={styles.statLabel}>Assignments Delivered</span>
+                  <span className={styles.statNumber}>50,000+</span>
+                  <span className={styles.statLabel}>Students Supported</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>

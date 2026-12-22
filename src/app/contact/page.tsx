@@ -1,127 +1,126 @@
 // src/app/contact/page.tsx
 import React from 'react';
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import ContactForm from './ContactForm';
 import styles from './contact.module.css';
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import { SITE, SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
-    title: "Contact Us | Submit Your Project",
+  title: 'Contact Us | Get Academic Support in Minutes',
+  description:
+    'Send your academic support request in 60 seconds using our simple 6-field form. 24/7 confidential replies from qualified subject specialists.',
+  alternates: { canonical: `${SITE_URL}/contact` },
+  openGraph: {
+    title: `Contact Us | ${SITE.name}`,
     description:
-      "Share your project requirements with us and get expert help with your assignments.",
-  };
+      'Quick 6-field enquiry form for tutoring, proofreading, essay feedback, referencing help, and assignment guidance.',
+    url: `${SITE_URL}/contact`,
+    type: 'website',
+  },
+};
 
 export default function ContactPage() {
   return (
     <>
-      {/* Hero Section */}
+      <Navbar />
+
       <section className={styles.contactHero}>
         <div className={styles.heroBg}>
-          <div className={`${styles.heroOrb} ${styles.heroOrb1}`}></div>
-          <div className={`${styles.heroOrb} ${styles.heroOrb2}`}></div>
-          <div className={`${styles.heroOrb} ${styles.heroOrb3}`}></div>
+          <div className={`${styles.heroOrb} ${styles.heroOrb1}`} />
+          <div className={`${styles.heroOrb} ${styles.heroOrb2}`} />
         </div>
-      {/* Navbar */}
-      <Navbar />
         <div className="container">
           <div className={styles.heroContent}>
             <div className={`${styles.badge} ${styles.badgeGold}`}>
-              <span>✦ Get Started Today</span>
+              <span>✦ Quick 60-Second Enquiry</span>
             </div>
             <h1 className={styles.heroTitle}>
-              Share Your <span className={styles.gradientText}>Project</span>
+              Get Academic <span className={styles.gradientText}>Support</span>
             </h1>
             <p className={styles.heroSubtitle}>
-              Tell us about your assignment requirements.
-              Our experts will get back to you within 24 hours.
+              Fill out the 6 quick fields below and our support team will connect you with
+              the right subject specialist — confidential and available 24/7.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Contact Form Section */}
       <section className={styles.formSection}>
         <div className="container">
           <div className={styles.formWrapper}>
             <div className={styles.formHeader}>
-              <h2 className={styles.formTitle}>Project Details</h2>
+              <h2 className={styles.formTitle}>Send Your Request</h2>
               <p className={styles.formDesc}>
-                Fill in the information below and we'll match you with the perfect expert
+                Simple 6-field form — no account required
               </p>
             </div>
-            
             <ContactForm />
           </div>
         </div>
       </section>
 
-      {/* Info Cards Section */}
       <section className={styles.infoSection}>
         <div className="container">
           <div className={styles.infoGrid}>
             <div className={styles.infoCard}>
-              <div className={styles.infoIcon}>📋</div>
-              <h3 className={styles.infoTitle}>Detailed Requirements</h3>
-              <p className={styles.infoText}>
-                Provide as much detail as possible about your project. Include guidelines, 
-                formatting requirements, and any specific instructions.
-              </p>
-            </div>
-
-            <div className={styles.infoCard}>
               <div className={styles.infoIcon}>🎓</div>
-              <h3 className={styles.infoTitle}>Expert Matching</h3>
+              <h3 className={styles.infoTitle}>500+ Subject Specialists</h3>
               <p className={styles.infoText}>
-                We match your project with a PhD-qualified subject specialist familiar
-                with your university&apos;s referencing and grading standards.
+                Matched to your discipline — law, nursing, MBA, IT, finance, engineering, and more.
               </p>
             </div>
-
             <div className={styles.infoCard}>
               <div className={styles.infoIcon}>⏰</div>
-              <h3 className={styles.infoTitle}>Quick Response</h3>
+              <h3 className={styles.infoTitle}>24/7 Fast Response</h3>
               <p className={styles.infoText}>
-                We'll review your requirements and assign the best expert for your project. 
-                Expect a response within 24 hours.
+                Round-the-clock support across Australian, UK, US, Canadian, and global time zones.
               </p>
             </div>
-
             <div className={styles.infoCard}>
               <div className={styles.infoIcon}>🔒</div>
               <h3 className={styles.infoTitle}>100% Confidential</h3>
               <p className={styles.infoText}>
-                Your information and project details are kept strictly confidential. 
-                We never share your data with third parties.
+                Your enquiry and personal details are never shared with third parties.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className={styles.ctaSection}>
         <div className="container">
           <div className={styles.ctaCard}>
-            <h2 className={styles.ctaTitle}>Need Urgent Assistance?</h2>
+            <h2 className={styles.ctaTitle}>Prefer Direct Contact?</h2>
             <p className={styles.ctaSubtitle}>
-              For urgent projects or immediate assistance, reach out to us directly
+              Reach our 24/7 student support desk by email or phone, or check instant pricing first.
             </p>
             <div className={styles.ctaActions}>
-              <a href="mailto:help@helpwithmyassignments.com" className={`${styles.btn} ${styles.btnPrimary} ${styles.btnLg}`}>
-                📧 help@helpwithmyassignments.com
+              <a
+                href={`mailto:${SITE.email}`}
+                className={`${styles.btn} ${styles.btnPrimary} ${styles.btnLg}`}
+              >
+                {SITE.email}
               </a>
+              <Link
+                href="/pricing"
+                className={`${styles.btn} ${styles.btnOutline} ${styles.btnLg}`}
+              >
+                View Pricing Calculator
+              </Link>
             </div>
             <div className={styles.ctaTrustBadge}>
-              <span>✓ 24/7 Support</span>
-              <span>✓ 500+ Experts</span>
-              <span>✓ 98% Satisfaction</span>
+              <span>✓ 50,000+ Students Supported</span>
+              <span>✓ 500+ Subject Experts</span>
+              <span>✓ 99% On-Time Support</span>
             </div>
           </div>
         </div>
       </section>
- {/* Footer Component */}
- <Footer />
+
+      <Footer />
     </>
   );
 }

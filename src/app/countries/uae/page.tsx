@@ -81,12 +81,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code-uae',
-    other: {
-      'facebook-domain-verification': ['your-facebook-verification-code-uae'],
-    },
-  },
   category: 'education',
   classification: 'Academic Writing Services UAE',
   other: {

@@ -56,6 +56,72 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function getContextualLinks(category: string) {
+  const c = category.toLowerCase();
+  if (c.includes("law") || c.includes("aglc") || c.includes("legal")) {
+    return {
+      serviceHref: "/law-assignment-writing-service",
+      serviceLabel: "Law Assignment & Legal Study Support",
+      auHref: "/countries/au/law-study-support",
+      auLabel: "Law Study Support Australia (IRAC & AGLC4)",
+    };
+  }
+  if (c.includes("nurs") || c.includes("health") || c.includes("med")) {
+    return {
+      serviceHref: "/nursing-assignment-writing-service",
+      serviceLabel: "Nursing Assignment & Clinical Study Support",
+      auHref: "/countries/au/nursing-study-support",
+      auLabel: "Nursing Study Support Australia (APA 7th)",
+    };
+  }
+  if (c.includes("mba") || c.includes("business") || c.includes("manage") || c.includes("market")) {
+    return {
+      serviceHref: "/mba-assignment-writing-service",
+      serviceLabel: "MBA & Business Study Support",
+      auHref: "/countries/au/tutoring",
+      auLabel: "1-on-1 Online Tutoring Australia",
+    };
+  }
+  if (c.includes("finance") || c.includes("account")) {
+    return {
+      serviceHref: "/finance-assignment-writing-service",
+      serviceLabel: "Finance & Accounting Study Support",
+      auHref: "/countries/au/tutoring",
+      auLabel: "Online Tutoring Australia",
+    };
+  }
+  if (c.includes("program") || c.includes("code") || c.includes("tech") || c.includes("data") || c.includes("cyber") || c.includes("ai")) {
+    return {
+      serviceHref: "/programming-assignment-writing-service",
+      serviceLabel: "Programming & CS Study Support",
+      auHref: "/countries/au/tutoring",
+      auLabel: "Online Tutoring Australia",
+    };
+  }
+  if (c.includes("referenc") || c.includes("cit")) {
+    return {
+      serviceHref: "/editing-essay",
+      serviceLabel: "Essay Editing & Referencing Checks",
+      auHref: "/countries/au/referencing-help",
+      auLabel: "AGLC4 & APA 7th Referencing Help Australia",
+    };
+  }
+  if (c.includes("research")) {
+    return {
+      serviceHref: "/research-paper-writing-service",
+      serviceLabel: "Research Paper & Literature Review Support",
+      auHref: "/countries/au/essay-feedback",
+      auLabel: "Essay Draft Feedback Australia",
+    };
+  }
+  return {
+    serviceHref: "/assignment-writing-service",
+    serviceLabel: "Assignment Writing & Study Support Hub",
+    auHref: "/countries/au",
+    auLabel: "Ethical Academic Support Australia",
+  };
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPublishedPostBySlug(slug);
@@ -285,6 +351,46 @@ export default async function BlogPostPage({ params }: Props) {
         <article className="article-content">
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </article>
+
+        {/* Contextual Service & Country Internal Links */}
+        {(() => {
+          const ctx = getContextualLinks(categoryLabel);
+          return (
+            <section style={{ padding: "0 0 48px" }} aria-label="Related academic support">
+              <div className="container" style={{ maxWidth: "800px", margin: "0 auto" }}>
+                <div
+                  style={{
+                    padding: "24px 28px",
+                    borderRadius: "var(--radius-lg)",
+                    background: "var(--bg2)",
+                    border: "1px solid var(--border)",
+                  }}
+                >
+                  <h2
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      fontSize: "1.25rem",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    Need Ethical Feedback on This Topic?
+                  </h2>
+                  <p style={{ fontSize: "0.92rem", color: "var(--muted)", marginBottom: "16px", lineHeight: 1.65 }}>
+                    Explore our subject coaching, draft feedback, proofreading, and referencing support designed to keep authorship in your hands.
+                  </p>
+                  <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                    <Link href={ctx.serviceHref} className="btn btn-primary btn-sm">
+                      {ctx.serviceLabel} →
+                    </Link>
+                    <Link href={ctx.auHref} className="btn btn-outline btn-sm">
+                      {ctx.auLabel} →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })()}
 
         {/* Related posts */}
         {displayRelated.length > 0 && (

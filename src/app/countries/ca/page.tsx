@@ -96,12 +96,6 @@ export async function generateMetadata(): Promise<Metadata> {
         'max-snippet': -1,
       },
     },
-    verification: {
-      google: 'your-google-verification-code-ca',
-      other: {
-        'facebook-domain-verification': ['your-facebook-verification-code-ca'],
-      },
-    },
     category: 'education',
     classification: 'Academic Writing Services',
     other: {

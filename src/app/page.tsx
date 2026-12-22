@@ -316,9 +316,9 @@ export default async function HomePage() {
 
                 <div className="hero-stats">
                   {[
-                    { value: "50K+", label: "Happy Students" },
-                    { value: "4.9★", label: "Average Rating" },
-                    { value: "99%", label: "On-time Delivery" },
+                    { value: SITE.trustStats.studentsShort, label: "Happy Students" },
+                    { value: SITE.trustStats.experts, label: "Subject Experts" },
+                    { value: SITE.trustStats.onTimeRate, label: "On-time Delivery" },
                   ].map((s) => (
                     <div className="hero-stat" key={s.label}>
                       <span className="hero-stat-value">{s.value}</span>
@@ -326,6 +326,9 @@ export default async function HomePage() {
                     </div>
                   ))}
                 </div>
+                <p style={{ fontSize: "0.78rem", color: "var(--muted2)", marginTop: "8px" }}>
+                  {SITE.trustStats.rating} average student rating · {SITE.trustStats.updatedNote}
+                </p>
               </div>
 
               <div
@@ -707,6 +710,61 @@ export default async function HomePage() {
                   </span>
                 </Link>
               ))}
+            </div>
+
+            {/* Priority Hubs & Who This Is For */}
+            <div
+              style={{
+                marginTop: "56px",
+                padding: "32px",
+                borderRadius: "var(--radius-lg)",
+                background: "var(--bg2)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <h3 style={{ fontSize: "1.4rem", marginBottom: "10px" }}>
+                Popular Support Hubs &amp; Study Guides
+              </h3>
+              <p style={{ color: "var(--muted)", fontSize: "0.94rem", marginBottom: "22px", maxWidth: "740px" }}>
+                <strong>Who this is for:</strong> Undergraduate, postgraduate, MBA, law, and nursing students looking for ethical tutoring, draft feedback, proofreading, and referencing coaching — including dedicated support for Australian universities.
+              </p>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                  gap: "12px",
+                }}
+              >
+                {[
+                  { href: "/assignment-writing-service", label: "Assignment Writing Service Hub" },
+                  { href: "/law-assignment-writing-service", label: "Law Assignment & Legal Study Help" },
+                  { href: "/countries/au", label: "Australia Academic Support Hub" },
+                  { href: "/countries/au/tutoring", label: "Online Tutoring Australia" },
+                  { href: "/countries/au/referencing-help", label: "AGLC4 & APA 7 Referencing Help" },
+                  { href: "/blog/how-to-write-a-law-essay-in-australia", label: "Law Essay Guide (Australia)" },
+                  { href: "/blog/aglc-referencing-guide", label: "AGLC4 Referencing Guide" },
+                  { href: "/blog/how-to-structure-a-nursing-assignment", label: "Nursing Assignment Structure Guide" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    style={{
+                      padding: "13px 16px",
+                      borderRadius: "var(--radius-sm)",
+                      background: "var(--white)",
+                      border: "1px solid var(--border)",
+                      fontWeight: 600,
+                      fontSize: "0.88rem",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    <span style={{ color: "var(--indigo)" }} aria-hidden="true">→</span>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </section>

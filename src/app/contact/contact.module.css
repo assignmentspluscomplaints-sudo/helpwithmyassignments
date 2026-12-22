@@ -48,13 +48,13 @@
 
 /* Hero Section */
 .contactHero {
-  min-height: 60vh;
+  min-height: 36vh;
   display: flex;
   align-items: center;
   position: relative;
   overflow: hidden;
   padding-top: 120px;
-  padding-bottom: 60px;
+  padding-bottom: 36px;
   background: var(--bg);
 }
 
@@ -77,8 +77,8 @@
 .heroOrb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
-  animation: float 10s ease-in-out infinite;
+  transform: translateZ(0);
+  pointer-events: none;
 }
 
 .heroOrb1 {
@@ -178,14 +178,14 @@
 }
 
 .formWrapper {
-  max-width: 900px;
+  max-width: 720px;
   margin: 0 auto;
   background: var(--surface);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 48px;
+  padding: 40px;
   box-shadow: var(--shadow-lg);
   position: relative;
   z-index: 2;
@@ -240,7 +240,11 @@
 .formGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 18px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
 }
 
 .formGroup {
@@ -553,7 +557,7 @@
 
 .infoGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 

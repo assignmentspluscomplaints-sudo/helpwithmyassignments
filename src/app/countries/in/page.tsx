@@ -78,12 +78,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code-in',
-    other: {
-      'facebook-domain-verification': ['your-facebook-verification-code-in'],
-    },
-  },
   category: 'education',
   classification: 'Academic Writing Services India',
   other: {

@@ -9,7 +9,7 @@ import { SITE, SITE_URL } from "@/lib/siteConfig";
 export const metadata: Metadata = {
   title: "About Us | Global Academic Writing Experts",
   description:
-    "Learn about Help With My Assignments — founded in 2015 by PhD graduates, trusted by 100,000+ students across Australia, UK, US, Canada, New Zealand, UAE, and India.",
+    "Learn about Help With My Assignments — founded in 2015 by PhD graduates, supporting 50,000+ students with 500+ subject specialists across Australia, UK, US, Canada, New Zealand, UAE, and India.",
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     title: `About Us | ${SITE.name}`,
@@ -82,18 +82,18 @@ export default function AboutPage() {
               Global Academic Excellence, <span className="text-gradient">Local Understanding</span>
             </h1>
             <p className={styles.heroSubtitle}>
-              Since 2015, HelpWithMyAssignments has helped over 100,000 students across the United States, 
-              United Kingdom, Canada, Australia, and New Zealand achieve their academic goals. 
-              We're not just a writing service—we're your academic partner.
+              Since 2015, HelpWithMyAssignments has supported over 50,000 students across the United States, 
+              United Kingdom, Canada, Australia, and New Zealand with ethical academic guidance. 
+              Updated December 2026.
             </p>
             <div className={styles.heroStats}>
               <div className={styles.heroStat}>
-                <span className={styles.heroStatValue}>100K+</span>
-                <span className={styles.heroStatLabel}>Students Helped</span>
+                <span className={styles.heroStatValue}>50K+</span>
+                <span className={styles.heroStatLabel}>Students Supported</span>
               </div>
               <div className={styles.heroStat}>
-                <span className={styles.heroStatValue}>5K+</span>
-                <span className={styles.heroStatLabel}>PhD Experts</span>
+                <span className={styles.heroStatValue}>500+</span>
+                <span className={styles.heroStatLabel}>Subject Experts</span>
               </div>
               <div className={styles.heroStat}>
                 <span className={styles.heroStatValue}>4.9/5</span>
@@ -253,8 +253,8 @@ export default function AboutPage() {
                 <span className={styles.timelineYear}>2024</span>
                 <h3 className={styles.timelineTitle}>Today & Beyond</h3>
                 <p className={styles.timelineText}>
-                  Now trusted by over 100,000 students with a network of 5,000+ PhD experts. 
-                  Still committed to the same mission: quality education accessible to all.
+                  Now trusted by over 50,000 students with a network of 500+ subject specialists. 
+                  Still committed to the same mission: ethical academic support accessible to all.
                 </p>
               </div>
             </div>
@@ -587,20 +587,20 @@ export default function AboutPage() {
         <div className={styles.container}>
           <div className={styles.statsGrid}>
             <div className={styles.statItem}>
-              <span className={styles.statNumber}>100,000+</span>
-              <span className={styles.statLabel}>Happy Students</span>
+              <span className={styles.statNumber}>50,000+</span>
+              <span className={styles.statLabel}>Students Supported</span>
             </div>
             <div className={styles.statItem}>
-              <span className={styles.statNumber}>5,000+</span>
-              <span className={styles.statLabel}>PhD Experts</span>
+              <span className={styles.statNumber}>500+</span>
+              <span className={styles.statLabel}>Subject Experts</span>
             </div>
             <div className={styles.statItem}>
               <span className={styles.statNumber}>500+</span>
               <span className={styles.statLabel}>Universities Covered</span>
             </div>
             <div className={styles.statItem}>
-              <span className={styles.statNumber}>98.7%</span>
-              <span className={styles.statLabel}>On-Time Delivery</span>
+              <span className={styles.statNumber}>99%</span>
+              <span className={styles.statLabel}>On-Time Support</span>
             </div>
             <div className={styles.statItem}>
               <span className={styles.statNumber}>24/7</span>
@@ -620,8 +620,8 @@ export default function AboutPage() {
           <div className={styles.ctaCard}>
             <h2 className={styles.ctaTitle}>Ready to Transform Your Grades?</h2>
             <p className={styles.ctaSubtitle}>
-              Join 100,000+ students across the US, UK, Canada, Australia, and New Zealand who've 
-              discovered the power of expert academic guidance.
+              Join 50,000+ students across the US, UK, Canada, Australia, and New Zealand who use 
+              our ethical academic guidance. Figures last updated December 2026.
             </p>
             <div className={styles.ctaActions}>
               <Link href="/contact" className={`${styles.btn} ${styles.btnPrimary} ${styles.btnLg}`}>

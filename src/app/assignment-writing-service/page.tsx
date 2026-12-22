@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { SERVICES_CATALOG, SITE, SITE_URL } from '@/lib/siteConfig'
 import styles from './page.module.css'
 
 // SEO Metadata for Assignment Writing Service Page
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/assignment-writing-service',
+    canonical: `${SITE_URL}/assignment-writing-service`,
   },
   openGraph: {
     title: 'Assignment Writing Service | Expert Academic Help',
@@ -353,7 +354,7 @@ const features = [
   },
   {
     title: "On-Time Delivery",
-    description: "We respect your deadlines. 98% of orders are delivered before the due date.",
+    description: "We respect your deadlines. 99% of orders are delivered before the due date.",
     icon: "⏰"
   },
   {
@@ -431,20 +432,23 @@ export default function AssignmentWritingServicePage() {
               </div>
               <div className={styles.stats}>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>500+</span>
-                  <span className={styles.statLabel}>Qualified Experts</span>
+                  <span className={styles.statNumber}>{SITE.trustStats.experts}</span>
+                  <span className={styles.statLabel}>Subject Experts</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>98%</span>
+                  <span className={styles.statNumber}>{SITE.trustStats.onTimeRate}</span>
                   <span className={styles.statLabel}>On-Time Delivery</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>4.9/5</span>
+                  <span className={styles.statNumber}>{SITE.trustStats.rating}</span>
                   <span className={styles.statLabel}>Student Rating</span>
                 </div>
               </div>
+              <p style={{ marginTop: '14px', fontSize: '0.82rem', color: 'var(--muted)' }}>
+                Trusted by {SITE.trustStats.students} students worldwide · {SITE.trustStats.updatedNote}
+              </p>
             </div>
           </div>
         </section>
@@ -476,6 +480,94 @@ export default function AssignmentWritingServicePage() {
                   )}
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Who This Is For + Assignment Hub */}
+        <section style={{ padding: '64px 0', background: 'var(--bg2)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>Who This Is For</h2>
+            <p className={styles.sectionSubtitle}>
+              Ethical academic guidance, reference support, and draft review tailored to your degree stage
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '18px', marginBottom: '48px' }}>
+              {[
+                { title: 'Undergraduate Students', desc: 'Get clear structure guidance, source-finding tips, and APA 7 / Harvard / AGLC formatting support.' },
+                { title: 'Postgraduate & MBA Cohorts', desc: 'Tackle complex case studies, capstones, literature reviews, and dissertations with subject-matter feedback.' },
+                { title: 'International & EAL Learners', desc: 'Improve clarity, academic register, and critical analysis while keeping your own voice and authorship.' },
+                { title: 'Australian University Students', desc: 'Explore dedicated ethical tutoring, proofreading, and referencing support on our Australia hub.' },
+              ].map((item) => (
+                <div key={item.title} style={{ padding: '22px', borderRadius: 'var(--radius)', background: 'var(--white)', border: '1px solid var(--border)' }}>
+                  <h3 style={{ fontSize: '1.06rem', marginBottom: '8px' }}>{item.title}</h3>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--muted)', lineHeight: 1.6 }}>{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <h2 className={styles.sectionTitle}>Choose Your Assignment Type</h2>
+            <p className={styles.sectionSubtitle}>
+              Jump directly to dedicated subject and assignment-type support pages
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+              {SERVICES_CATALOG.filter((s) => s.slug !== 'assignment-writing-service').map((service) => (
+                <Link
+                  key={service.href}
+                  href={service.href}
+                  style={{
+                    padding: '14px 16px',
+                    borderRadius: 'var(--radius-sm)',
+                    background: 'var(--white)',
+                    border: '1px solid var(--border)',
+                    fontSize: '0.9rem',
+                    fontWeight: 600,
+                    color: 'var(--ink)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '8px',
+                  }}
+                >
+                  <span>{service.name}</span>
+                  <span style={{ color: 'var(--indigo)' }} aria-hidden="true">→</span>
+                </Link>
+              ))}
+              <Link
+                href="/countries/au"
+                style={{
+                  padding: '14px 16px',
+                  borderRadius: 'var(--radius-sm)',
+                  background: 'rgba(99,91,255,0.08)',
+                  border: '1px solid rgba(99,91,255,0.22)',
+                  fontSize: '0.9rem',
+                  fontWeight: 600,
+                  color: 'var(--indigo)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <span>Australia Academic Support Hub</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/pricing"
+                style={{
+                  padding: '14px 16px',
+                  borderRadius: 'var(--radius-sm)',
+                  background: 'rgba(99,91,255,0.08)',
+                  border: '1px solid rgba(99,91,255,0.22)',
+                  fontSize: '0.9rem',
+                  fontWeight: 600,
+                  color: 'var(--indigo)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <span>Instant Pricing Calculator</span>
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </section>

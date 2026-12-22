@@ -1,412 +1,392 @@
-import { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
-import { Suspense } from 'react'
-import PricingCalculator from '@/components/PricingCalculator'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import styles from './page.module.css'
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import PricingCalculator from "@/components/PricingCalculator";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { SITE, SITE_URL } from "@/lib/siteConfig";
+import styles from "./page.module.css";
 
-// Dynamic metadata for Australian market
-export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://youraustralianassignments.com'
-  
-  return {
-    metadataBase: new URL(baseUrl),
-    title: 'Best Assignment Writing Service Australia | Expert Assignment Help 🇦🇺',
-    description: '⭐ #1 Assignment Writing Service in Australia. 5000+ Australian PhD experts. 100% plagiarism-free, on-time delivery. Get HD grades with our Australian assignment help. Available 24/7!',
-    keywords: [
-      'assignment writing service australia',
-      'assignment help australia',
-      'australian assignment writing service',
-      'assignment writing help sydney',
-      'assignment help melbourne',
-      'assignment help perth',
-      'best assignment writing service australia',
-      'cheap assignment writing service australia',
-      'university assignment help australia',
-      'online assignment writing service australia',
-      'urgent assignment help australia',
-      'custom assignment writing australia',
-      'mba assignment help australia',
-      'nursing assignment help australia',
-      'law assignment help australia',
-      'assignment help near me australia',
-      'australian academic writing service',
-      'assignment writers australia',
-      'essay writing service australia',
-      'dissertation help australia'
-    ],
-    authors: [{ name: 'Australian Assignment Experts' }],
-    creator: 'Australian Assignment Help',
-    publisher: 'Australian Assignment Services',
-    formatDetection: {
-      email: false,
-      address: true,
-      telephone: true,
+const PAGE_URL = `${SITE_URL}/countries/au`;
+const OG_IMAGE = `${SITE_URL}/images/blog/campus.webp`;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title:
+    "Academic Writing Support and Tutoring Australia | Help With My Assignments",
+  description:
+    "Ethical academic writing support, 1-on-1 tutoring, proofreading, draft feedback, and AGLC/APA 7 referencing help for Australian university students. You keep authorship; we help you learn and improve.",
+  keywords: [
+    "academic writing support australia",
+    "online tutoring australia university",
+    "academic proofreading australia",
+    "essay feedback service australia",
+    "aglc referencing help",
+    "apa 7 referencing help australia",
+    "law study support australia",
+    "nursing study support australia",
+    "study skills coaching australia",
+    "university tutoring sydney melbourne brisbane perth",
+  ],
+  authors: [{ name: SITE.name }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  alternates: {
+    canonical: PAGE_URL,
+    languages: {
+      "en-AU": PAGE_URL,
     },
-    alternates: {
-      canonical: '/countries/au',
-      languages: {
-        'en-AU': '/countries/au',
+  },
+  openGraph: {
+    title:
+      "Academic Writing Support and Tutoring Australia | Help With My Assignments",
+    description:
+      "Ethical tutoring, essay feedback, proofreading, and referencing guidance for students across Australian universities. 24/7 support across AEST, AEDT, and AWST.",
+    url: PAGE_URL,
+    siteName: SITE.name,
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Ethical Academic Writing Support for Australian Students",
       },
-    },
-    openGraph: {
-      title: 'Best Assignment Writing Service Australia | Expert Assignment Help 🇦🇺',
-      description: '🏆 Australia\'s Most Trusted Assignment Writing Service. 5000+ Australian PhD experts covering all Australian universities. Get your free quote today!',
-      url: '/countries/au',
-      siteName: 'Australian Assignment Help',
-      images: [
-        {
-          url: '/images/au/og-australian-assignment-help.jpg',
-          width: 1200,
-          height: 630,
-          alt: 'Australian Assignment Writing Service - Expert Help',
-        },
-      ],
-      locale: 'en_AU',
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Best Assignment Writing Service Australia 🇦🇺',
-      description: '🏆 #1 Assignment Help in Australia. Trusted by 50,000+ Australian students. Get HD grades now!',
-      images: ['/images/au/twitter-australian-assignment-help.jpg'],
-      creator: '@auassignmenthelp',
-      site: '@auassignmenthelp',
-    },
-    robots: {
+    ],
+    locale: "en_AU",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Academic Writing Support and Tutoring Australia",
+    description:
+      "1-on-1 tutoring, draft feedback, proofreading, and AGLC/APA 7 referencing coaching for Australian university students.",
+    images: [OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
       index: true,
       follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
-    verification: {
-      google: 'your-google-verification-code-au',
-      yandex: 'your-yandex-verification-code',
-      yahoo: 'your-yahoo-verification-code',
-      other: {
-        'facebook-domain-verification': ['your-facebook-verification-code-au'],
-      },
-    },
-    category: 'education',
-    classification: 'Academic Writing Services',
-    other: {
-      'geo.region': 'AU',
-      'geo.placename': 'Australia',
-      'geo.position': '-25.2744;133.7751',
-      'ICBM': '-25.2744, 133.7751',
-    },
-  }
-}
-
-// Structured Data for Rich Results
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "https://youraustralianassignments.com/countries/au",
-  "name": "Australian Assignment Writing Service",
-  "description": "Premium assignment writing service for Australian students. Expert help from PhD qualified writers across all Australian universities.",
-  "url": "https://youraustralianassignments.com/countries/au",
-  "logo": "https://youraustralianassignments.com/images/au/logo.png",
-  "image": "https://youraustralianassignments.com/images/au/hero-australian-assignment-help.jpg",
-  "priceRange": "$$",
-  "telephone": "+61-2-1234-5678",
-  "email": "help@australianassignments.com.au",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "AU",
-    "addressLocality": "Sydney",
-    "addressRegion": "NSW",
-    "postalCode": "2000",
-    "streetAddress": "123 George Street"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "-33.8688",
-    "longitude": "151.2093"
+  category: "education",
+  other: {
+    "geo.region": "AU",
+    "geo.placename": "Australia",
   },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "00:00",
-      "closes": "23:59"
-    }
-  ],
-  "sameAs": [
-    "https://www.facebook.com/australianassignmenthelp",
-    "https://www.instagram.com/auassignmenthelp",
-    "https://www.linkedin.com/company/australian-assignment-help",
-    "https://twitter.com/auassignmenthelp"
-  ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Assignment Writing Services",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Essay Writing Service",
-          "description": "Professional essay writing help for Australian students"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Dissertation Help",
-          "description": "PhD level dissertation writing assistance"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Assignment Help",
-          "description": "Comprehensive assignment writing support"
-        }
-      }
-    ]
+};
+
+const supportServices = [
+  {
+    href: "/countries/au/tutoring",
+    icon: "🎓",
+    title: "Online Tutoring Australia",
+    description:
+      "1-on-1 subject coaching to unpack assessment rubrics, clarify tough concepts, and plan your arguments step by step.",
+    tag: "Concept & Rubric Coaching",
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "15427",
-    "bestRating": "5",
-    "worstRating": "1",
-    "itemReviewed": {
-      "@type": "Service",
-      "name": "Australian Assignment Writing Service"
-    }
+  {
+    href: "/countries/au/academic-proofreading",
+    icon: "✏️",
+    title: "Academic Proofreading",
+    description:
+      "Line-level grammar, clarity, Australian English spelling, and formatting checks on drafts you wrote yourself.",
+    tag: "Editing & Clarity",
   },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Emma Thompson"
-      },
-      "reviewBody": "Best assignment help in Australia! Got HD for my Sydney University assignment."
-    }
-  ]
-}
+  {
+    href: "/countries/au/essay-feedback",
+    icon: "📝",
+    title: "Essay Draft Feedback",
+    description:
+      "Detailed margin comments on thesis strength, paragraph flow, critical analysis, and evidence integration before you submit.",
+    tag: "Developmental Review",
+  },
+  {
+    href: "/countries/au/referencing-help",
+    icon: "📚",
+    title: "Referencing Help (AGLC, APA 7, Harvard)",
+    description:
+      "Hands-on citation checking and coaching for AGLC4, APA 7th, Australian Harvard, Chicago, and Vancouver reference lists.",
+    tag: "Citation Accuracy",
+  },
+  {
+    href: "/countries/au/law-study-support",
+    icon: "⚖️",
+    title: "Law Study Support Australia",
+    description:
+      "IRAC problem-question coaching, statutory interpretation walkthroughs, case-reading skills, and AGLC4 guidance.",
+    tag: "LLB & JD Support",
+  },
+  {
+    href: "/countries/au/nursing-study-support",
+    icon: "🏥",
+    title: "Nursing Study Support Australia",
+    description:
+      "Coaching on clinical reflection frameworks, evidence-based practice reviews, PICOT questions, and APA 7 nursing essays.",
+    tag: "Bachelor & Master of Nursing",
+  },
+];
 
-// Breadcrumb structured data
-const breadcrumbData = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://youraustralianassignments.com"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Australia",
-      "item": "https://youraustralianassignments.com/countries/au"
-    }
-  ]
-}
+const auGuides = [
+  {
+    href: "/blog/how-to-write-a-law-essay-in-australia",
+    category: "Law",
+    title: "How to Write a Law Essay in Australia: Structure, Cases & Tips",
+    desc: "Step-by-step guide to framing a legal thesis, applying Australian authorities, and avoiding descriptive summaries.",
+  },
+  {
+    href: "/blog/aglc-referencing-guide",
+    category: "Referencing",
+    title: "AGLC4 Referencing Guide for Australian Law Students",
+    desc: "Practical examples for citing Australian cases, legislation, journal articles, and pinpoint references in AGLC4.",
+  },
+  {
+    href: "/blog/how-to-structure-a-nursing-assignment",
+    category: "Nursing",
+    title: "How to Structure a Nursing Assignment Using Clinical Evidence",
+    desc: "How to align care plans, Gibb's reflective cycles, and literature reviews with Australian marking rubrics.",
+  },
+];
 
-// FAQ structured data
-const faqData = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is your assignment writing service legal in Australia?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, our service is 100% legal in Australia. We provide reference materials and model answers to help Australian students understand complex topics and improve their academic writing skills."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you have Australian writers?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Absolutely! We have 5000+ PhD qualified writers across Australia, including experts from Group of Eight universities like University of Melbourne, ANU, University of Sydney, and UNSW."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the cost of assignment help in Australia?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Our prices start from just $16.5 AUD per page for high school assignments. Use our price calculator above for an instant, accurate quote based on your specific requirements."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you follow Australian academic guidelines?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, all our writers are familiar with Australian academic standards, including AGLC, Harvard (Australian style), APA 7th, and specific requirements of Australian universities."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you handle urgent assignments in Australia?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, we specialize in urgent assignments with deadlines as tight as 3 hours. Our Australian team works 24/7 to ensure your assignment is delivered on time, every time."
-      }
-    }
-  ]
-}
+const whoThisIsFor = [
+  {
+    title: "First-Year & Transitioning Students",
+    desc: "Learn how Australian university marking rubrics, academic tone, and APA 7 or Harvard referencing actually work.",
+  },
+  {
+    title: "International & EAL Students",
+    desc: "Strengthen sentence clarity, academic vocabulary, and Australian English conventions without losing your own voice.",
+  },
+  {
+    title: "Busy Postgrad & Working Professionals",
+    desc: "Turn scattered lecture notes and early drafts into coherent arguments with structured feedback and study planning.",
+  },
+  {
+    title: "Law, Nursing & MBA Candidates",
+    desc: "Get discipline-specific coaching on IRAC problem questions, AGLC4 footnotes, clinical reflections, and case frameworks.",
+  },
+];
 
-// Australian Universities Data
 const australianUniversities = [
-  { name: 'University of Sydney', logo: '/auuniversities/usyd.png', alt: 'University of Sydney Logo' },
-  { name: 'University of Melbourne', logo: '/auuniversities/melbourne.png', alt: 'University of Melbourne Logo' },
-  { name: 'UNSW Sydney', logo: '/auuniversities/unsw.png', alt: 'UNSW Sydney Logo' },
-  { name: 'Australian National University', logo: '/auuniversities/anu.png', alt: 'ANU Logo' },
-  { name: 'Monash University', logo: '/auuniversities/Monash.png', alt: 'Monash University Logo' },
-  { name: 'University of Queensland', logo: '/auuniversities/uq.png', alt: 'UQ Logo' },
-  { name: 'University of Western Australia', logo: '/auuniversities/uwa.png', alt: 'UWA Logo' },
-  { name: 'University of Adelaide', logo: '/auuniversities/adelaide.png', alt: 'Adelaide University Logo' },
-  { name: 'University of Technology Sydney', logo: '/auuniversities/uts.png', alt: 'UTS Logo' },
-  { name: 'Macquarie University', logo: '/auuniversities/macquarie.png', alt: 'Macquarie University Logo' },
-  { name: 'RMIT University', logo: '/auuniversities/rmit.png', alt: 'RMIT Logo' },
-  { name: 'Curtin University', logo: '/auuniversities/curtin.png', alt: 'Curtin University Logo' },
-  { name: 'Queensland University of Technology', logo: '/auuniversities/qut.png', alt: 'QUT Logo' },
-  { name: 'Deakin University', logo: '/auuniversities/deakin.png', alt: 'Deakin University Logo' },
-  { name: 'Griffith University', logo: '/auuniversities/griffith.png', alt: 'Griffith University Logo' },
-  { name: 'La Trobe University', logo: '/auuniversities/latrobe.png', alt: 'La Trobe University Logo' },
-]
+  { name: "University of Sydney", logo: "/auuniversities/usyd.png", alt: "University of Sydney logo" },
+  { name: "University of Melbourne", logo: "/auuniversities/melbourne.png", alt: "University of Melbourne logo" },
+  { name: "UNSW Sydney", logo: "/auuniversities/unsw.png", alt: "UNSW Sydney logo" },
+  { name: "Australian National University", logo: "/auuniversities/anu.png", alt: "Australian National University logo" },
+  { name: "Monash University", logo: "/auuniversities/Monash.png", alt: "Monash University logo" },
+  { name: "University of Queensland", logo: "/auuniversities/uq.png", alt: "University of Queensland logo" },
+  { name: "University of Western Australia", logo: "/auuniversities/uwa.png", alt: "University of Western Australia logo" },
+  { name: "University of Adelaide", logo: "/auuniversities/adelaide.png", alt: "University of Adelaide logo" },
+  { name: "University of Technology Sydney", logo: "/auuniversities/uts.png", alt: "UTS logo" },
+  { name: "Macquarie University", logo: "/auuniversities/macquarie.png", alt: "Macquarie University logo" },
+  { name: "RMIT University", logo: "/auuniversities/rmit.png", alt: "RMIT University logo" },
+  { name: "Curtin University", logo: "/auuniversities/curtin.png", alt: "Curtin University logo" },
+  { name: "Queensland University of Technology", logo: "/auuniversities/qut.png", alt: "QUT logo" },
+  { name: "Deakin University", logo: "/auuniversities/deakin.png", alt: "Deakin University logo" },
+  { name: "Griffith University", logo: "/auuniversities/griffith.png", alt: "Griffith University logo" },
+  { name: "La Trobe University", logo: "/auuniversities/latrobe.png", alt: "La Trobe University logo" },
+];
 
-// Australian cities for location pages
-const australianCities = [
-  { name: 'Sydney', slug: 'sydney', state: 'NSW' },
-  { name: 'Melbourne', slug: 'melbourne', state: 'VIC' },
-  { name: 'Brisbane', slug: 'brisbane', state: 'QLD' },
-  { name: 'Perth', slug: 'perth', state: 'WA' },
-  { name: 'Adelaide', slug: 'adelaide', state: 'SA' },
-  { name: 'Canberra', slug: 'canberra', state: 'ACT' },
-  { name: 'Hobart', slug: 'hobart', state: 'TAS' },
-  { name: 'Darwin', slug: 'darwin', state: 'NT' },
-  { name: 'Gold Coast', slug: 'gold-coast', state: 'QLD' },
-  { name: 'Newcastle', slug: 'newcastle', state: 'NSW' },
-]
+const auFaqs = [
+  {
+    q: "How does your academic support stay aligned with Australian academic integrity standards?",
+    a: "We focus strictly on tutoring, draft feedback, proofreading, referencing guidance, and study planning. We do not complete assessed work for students to submit as their own, and you always retain full authorship and control over your final submission.",
+  },
+  {
+    q: "What is the difference between proofreading and rewriting?",
+    a: "Academic proofreading fixes surface-level errors — grammar, punctuation, Australian English spelling, consistency, and citation formatting — while keeping your ideas, structure, and voice intact. For deeper argument issues, we provide developmental feedback notes so you can revise the draft yourself.",
+  },
+  {
+    q: "Do you support Australian referencing styles like AGLC4, APA 7th, and Harvard?",
+    a: "Yes. Our referencing coaches regularly review AGLC4 footnotes and bibliographies for law, APA 7th for nursing, psychology, and education, Australian Harvard for business and humanities, plus Chicago, IEEE, and Vancouver.",
+  },
+  {
+    q: "What happens in a feedback or tutoring session?",
+    a: "You share your assessment rubric, draft or topic outline, and key questions. A subject specialist reviews your work and delivers structured comments, annotated guidance, or a live walkthrough showing exactly how to strengthen analysis, evidence, and structure.",
+  },
+  {
+    q: "Do you support students across Australian time zones?",
+    a: `Yes. Our support team operates 24/7 across AEST, AEDT, ACST, and AWST, covering students in Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, Hobart, and Darwin. Reach us via our contact form or on ${SITE.phone}.`,
+  },
+  {
+    q: "How is pricing calculated in AUD?",
+    a: "Pricing is transparent in AUD and depends on your support type, word or slide count, academic level, and requested turnaround. Use the calculator on this page for an instant estimate before booking.",
+  },
+];
 
-// Subject areas popular in Australia
-const australianSubjects = [
-  { name: 'Nursing Assignment Help', slug: 'nursing-assignment-writing-service', icon: '🏥' },
-  { name: 'MBA Assignment Help', slug: 'mba-assignment-writing-service', icon: '💼' },
-  { name: 'Law Assignment Help', slug: 'law-assignment-writing-service', icon: '⚖️' },
-  { name: 'Engineering Assignment Help', slug: 'engineering-assignment-writing-service', icon: '🔧' },
-  { name: 'IT & Programming Help', slug: 'computer-science-assignment-writing-service', icon: '💻' },
-  { name: 'Medical Science Help', slug: 'medical-assignment-writing-service', icon: '🔬' },
-  { name: 'Accounting Assignment Help', slug: 'accounting-assignment-writing-service', icon: '📊' },
-  { name: 'Education Assignment Help', slug: 'coursework-help', icon: '📚' },
-]
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Ethical Academic Writing Support and Tutoring Australia",
+      serviceType: "Academic Tutoring, Proofreading, Essay Feedback & Referencing Support",
+      description:
+        "Ethical academic writing support for Australian university students, including 1-on-1 tutoring, draft feedback, proofreading, and AGLC4/APA 7 referencing coaching.",
+      url: PAGE_URL,
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Australia",
+      },
+      telephone: SITE.phone,
+      email: SITE.supportEmail,
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: SITE.rating.ratingValue,
+        reviewCount: SITE.rating.reviewCount,
+        bestRating: SITE.rating.bestRating,
+        worstRating: SITE.rating.worstRating,
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Australian Academic Support Services",
+        itemListElement: supportServices.map((s) => ({
+          "@type": "Offer",
+          url: `${SITE_URL}${s.href}`,
+          itemOffered: {
+            "@type": "Service",
+            name: s.title,
+            description: s.description,
+            url: `${SITE_URL}${s.href}`,
+          },
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Australia Academic Support",
+          item: PAGE_URL,
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: auFaqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
+        },
+      })),
+    },
+  ],
+};
 
-// Main Page Component - NOT async
 export default function AustralianHomePage() {
   return (
     <>
-      {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
-      />
-
-      {/* Navbar */}
       <Navbar />
 
       <main className={styles.main}>
-        {/* Hero Section - Above the Fold */}
+        {/* Hero */}
         <section className={styles.hero}>
           <div className={styles.heroBackground}>
             <div className={styles.heroPattern}></div>
             <div className={styles.heroOverlay}></div>
           </div>
-          
+
           <div className={styles.heroContent}>
             <div className={styles.container}>
               <div className={styles.heroGrid}>
                 <div className={styles.heroText}>
                   <div className={styles.badge}>
-                    <span className={styles.australiaFlag}>🇦🇺</span>
-                    <span className={styles.badgeText}>Australia's #1 Assignment Help Service</span>
+                    <span className={styles.australiaFlag} aria-hidden="true">🇦🇺</span>
+                    <span className={styles.badgeText}>
+                      Academic Support for Australian Universities
+                    </span>
                   </div>
-                  
+
                   <h1 className={styles.heroTitle}>
-                    Best Assignment Writing Service <span className={styles.highlight}>in Australia</span>
+                    Ethical Academic Writing Support{" "}
+                    <span className={styles.highlight}>for Australian Students</span>
                   </h1>
-                  
+
                   <p className={styles.heroDescription}>
-                    Trusted by 50,000+ Australian students across all Go8 universities. 
-                    Get HD grades with our expert assignment writing help. 
-                    PhD qualified writers, 100% plagiarism-free, on-time delivery guaranteed.
+                    Build stronger arguments, polish your own drafts, and master
+                    AGLC4, APA 7th, and Harvard referencing with 1-on-1 tutoring,
+                    essay feedback, and proofreading — designed around Australian
+                    university standards.
                   </p>
-                  
+
                   <div className={styles.heroStats}>
                     <div className={styles.statItem}>
-                      <span className={styles.statNumber}>50K+</span>
-                      <span className={styles.statLabel}>Happy Students</span>
+                      <span className={styles.statNumber}>{SITE.trustStats.studentsShort}</span>
+                      <span className={styles.statLabel}>Students Supported</span>
                     </div>
                     <div className={styles.statDivider}></div>
                     <div className={styles.statItem}>
-                      <span className={styles.statNumber}>5000+</span>
-                      <span className={styles.statLabel}>PhD Experts</span>
+                      <span className={styles.statNumber}>{SITE.trustStats.experts}</span>
+                      <span className={styles.statLabel}>Subject Specialists</span>
                     </div>
                     <div className={styles.statDivider}></div>
                     <div className={styles.statItem}>
-                      <span className={styles.statNumber}>4.9/5</span>
+                      <span className={styles.statNumber}>{SITE.trustStats.rating}</span>
                       <span className={styles.statLabel}>Student Rating</span>
                     </div>
                   </div>
-                  
+                  <p style={{ fontSize: "0.78rem", color: "var(--muted2)", marginTop: "-14px" }}>
+                    {SITE.trustStats.onTimeRate} on-time feedback delivery · {SITE.trustStats.updatedNote}
+                  </p>
+
                   <div className={styles.heroCta}>
                     <Link href="/contact" className={styles.primaryButton}>
-                      Get Instant Price Quote
+                      Book Support Session
                     </Link>
+                    <a href={SITE.phoneHref} className={styles.phoneButton}>
+                      Call {SITE.phone}
+                    </a>
                   </div>
-                  
+
                   <div className={styles.trustBadges}>
                     <div className={styles.trustItem}>
                       <span className={styles.trustIcon}>✓</span>
-                      <span>Australian Writers</span>
+                      <span>You Keep Authorship</span>
                     </div>
                     <div className={styles.trustItem}>
                       <span className={styles.trustIcon}>✓</span>
-                      <span>Plagiarism Free</span>
+                      <span>AGLC4 · APA 7 · Harvard</span>
                     </div>
                     <div className={styles.trustItem}>
                       <span className={styles.trustIcon}>✓</span>
-                      <span>Money Back Guarantee</span>
+                      <span>24/7 AEST / AEDT / AWST</span>
                     </div>
                   </div>
                 </div>
-                
+
                 <div className={styles.heroVisual}>
                   <div className={styles.calculatorWrapper}>
-                    <Suspense fallback={<div className={styles.calculatorSkeleton}>Loading calculator...</div>}>
+                    <Suspense
+                      fallback={
+                        <div className={styles.calculatorSkeleton}>
+                          Loading calculator...
+                        </div>
+                      }
+                    >
                       <PricingCalculator />
                     </Suspense>
                   </div>
@@ -416,10 +396,51 @@ export default function AustralianHomePage() {
           </div>
         </section>
 
-        {/* University Logos Section - Scrolling Social Proof */}
+        {/* Academic Integrity Statement */}
+        <section
+          aria-labelledby="integrity-heading"
+          style={{
+            padding: "48px 0",
+            background: "var(--bg2)",
+            borderTop: "1px solid var(--border)",
+            borderBottom: "1px solid var(--border)",
+          }}
+        >
+          <div className={styles.container}>
+            <div
+              style={{
+                maxWidth: "960px",
+                margin: "0 auto",
+                padding: "28px 32px",
+                borderRadius: "var(--radius-lg)",
+                background: "rgba(255,255,255,0.85)",
+                border: "1px solid rgba(99,91,255,0.22)",
+                boxShadow: "var(--shadow-sm)",
+              }}
+            >
+              <h2
+                id="integrity-heading"
+                style={{
+                  fontSize: "1.35rem",
+                  marginBottom: "10px",
+                  color: "var(--ink)",
+                }}
+              >
+                Our Academic Integrity Commitment
+              </h2>
+              <p style={{ color: "var(--muted)", fontSize: "0.95rem", lineHeight: 1.75 }}>
+                We provide <strong>tutoring, draft feedback, proofreading, referencing coaching, and study planning</strong> — never completed assessed work for submission. You remain the sole author of every essay, report, or presentation you hand in, so you can learn the material confidently and comply with your university&apos;s academic integrity policy.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* University Logos */}
         <section className={styles.universities}>
           <div className={styles.container}>
-            <p className={styles.universitiesTagline}>Trusted by students from Australia's leading universities</p>
+            <p className={styles.universitiesTagline}>
+              Supporting learners studying at universities across Australia
+            </p>
             <div className={styles.universitiesMarquee}>
               <div className={styles.universitiesTrack}>
                 {australianUniversities.map((uni, index) => (
@@ -429,12 +450,11 @@ export default function AustralianHomePage() {
                       alt={uni.alt}
                       width={120}
                       height={60}
-                      style={{ objectFit: 'contain' }}
+                      style={{ objectFit: "contain" }}
                       className={styles.universityImage}
                     />
                   </div>
                 ))}
-                {/* Duplicate for seamless loop */}
                 {australianUniversities.map((uni, index) => (
                   <div key={`dup-${index}`} className={styles.universityLogo}>
                     <Image
@@ -442,7 +462,7 @@ export default function AustralianHomePage() {
                       alt={uni.alt}
                       width={120}
                       height={60}
-                      style={{ objectFit: 'contain' }}
+                      style={{ objectFit: "contain" }}
                       className={styles.universityImage}
                     />
                   </div>
@@ -452,270 +472,123 @@ export default function AustralianHomePage() {
           </div>
         </section>
 
-        {/* Features Section */}
-        <section className={styles.features}>
+        {/* Dedicated AU Ethical Support Pages */}
+        <section className={styles.services} aria-labelledby="au-services-heading">
           <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>
-              Why Australian Students Choose Us
+            <h2 id="au-services-heading" className={styles.sectionTitle}>
+              Academic Support Services in Australia
             </h2>
             <p className={styles.sectionSubtitle}>
-              Premium assignment writing service tailored for Australian academic standards
+              Choose targeted, ethical support matched to where you are in your draft
             </p>
-            
-            <div className={styles.featuresGrid}>
-              <div className={styles.featureCard}>
-                <div className={styles.featureIcon}>🇦🇺</div>
-                <h3 className={styles.featureTitle}>Australian Writers</h3>
-                <p className={styles.featureDescription}>
-                  5000+ PhD qualified writers from Australian universities who understand local academic requirements
-                </p>
-              </div>
-              
-              <div className={styles.featureCard}>
-                <div className={styles.featureIcon}>⏱️</div>
-                <h3 className={styles.featureTitle}>On-Time Delivery</h3>
-                <p className={styles.featureDescription}>
-                  We respect your deadlines. 98% of our assignments are delivered before the due date
-                </p>
-              </div>
-              
-              <div className={styles.featureCard}>
-                <div className={styles.featureIcon}>🔍</div>
-                <h3 className={styles.featureTitle}>Plagiarism Free</h3>
-                <p className={styles.featureDescription}>
-                  Every assignment is checked with Turnitin and comes with a free plagiarism report
-                </p>
-              </div>
-              
-              <div className={styles.featureCard}>
-                <div className={styles.featureIcon}>💰</div>
-                <h3 className={styles.featureTitle}>Best Price Guarantee</h3>
-                <p className={styles.featureDescription}>
-                  Starting from just $16.5 AUD per page. We match any genuine Australian competitor quote
-                </p>
-              </div>
-              
-              <div className={styles.featureCard}>
-                <div className={styles.featureIcon}>🔄</div>
-                <h3 className={styles.featureTitle}>Unlimited Revisions</h3>
-                <p className={styles.featureDescription}>
-                  Free revisions until you're completely satisfied with your assignment
-                </p>
-              </div>
-              
-              <div className={styles.featureCard}>
-                <div className={styles.featureIcon}>🌙</div>
-                <h3 className={styles.featureTitle}>24/7 Support</h3>
-                <p className={styles.featureDescription}>
-                  Australian-based support team available 24/7 to help with your queries
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Pricing Calculator Anchor */}
-        <div id="pricing-calculator" className={styles.calculatorAnchor}></div>
-
-        {/* Services Section */}
-        <section className={styles.services}>
-          <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>
-              Comprehensive Assignment Writing Services
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              Expert help for every type of academic assignment
-            </p>
-            
             <div className={styles.servicesGrid}>
-              <Link href="/assignment-writing-service" className={styles.serviceCard}>
-                <h3 className={styles.serviceTitle}>Assignment Writing Service</h3>
-                <p className={styles.serviceDescription}>
-                  Complete assignment help from Australian experts
-                </p>
-                <span className={styles.servicePrice}>from $16.5 AUD</span>
-              </Link>
-              
-              <Link href="/essay-writing-service" className={styles.serviceCard}>
-                <h3 className={styles.serviceTitle}>Essay Writing Service</h3>
-                <p className={styles.serviceDescription}>
-                  High-quality essays tailored to Australian standards
-                </p>
-                <span className={styles.servicePrice}>from $18.15 AUD</span>
-              </Link>
-              
-              <Link href="/dissertation-writing-service" className={styles.serviceCard}>
-                <h3 className={styles.serviceTitle}>Dissertation Help</h3>
-                <p className={styles.serviceDescription}>
-                  PhD-level dissertation and thesis assistance
-                </p>
-                <span className={styles.servicePrice}>from $30.25 AUD</span>
-              </Link>
-              
-              <Link href="/urgent-essay-help" className={styles.serviceCard}>
-                <h3 className={styles.serviceTitle}>Urgent Assignment Help</h3>
-                <p className={styles.serviceDescription}>
-                  Last-minute assignments delivered in hours
-                </p>
-                <span className={styles.servicePrice}>24/7 Availability</span>
-              </Link>
-              
-              <Link href="/cheap-assignment-writing-service" className={styles.serviceCard}>
-                <h3 className={styles.serviceTitle}>Cheap Assignment Help</h3>
-                <p className={styles.serviceDescription}>
-                  Quality assignments at student-friendly prices
-                </p>
-                <span className={styles.servicePrice}>Budget Friendly</span>
-              </Link>
-              
-              <Link href="/online-assignment-help" className={styles.serviceCard}>
-                <h3 className={styles.serviceTitle}>Online Assignment Help</h3>
-                <p className={styles.serviceDescription}>
-                  Get help anytime, anywhere in Australia
-                </p>
-                <span className={styles.servicePrice}>24/7 Access</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Subject Areas */}
-        <section className={styles.subjects}>
-          <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>
-              Subject-Specific Assignment Help
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              Expert writers for every discipline
-            </p>
-            
-            <div className={styles.subjectsGrid}>
-              {australianSubjects.map((subject) => (
-                <Link 
-                  href={`/${subject.slug}`} 
-                  key={subject.slug}
-                  className={styles.subjectCard}
+              {supportServices.map((service) => (
+                <Link
+                  href={service.href}
+                  key={service.href}
+                  className={styles.serviceCard}
                 >
-                  <span className={styles.subjectIcon}>{subject.icon}</span>
-                  <h3 className={styles.subjectTitle}>{subject.name}</h3>
-                  <span className={styles.subjectLink}>Get Help →</span>
+                  <div style={{ fontSize: "1.6rem" }} aria-hidden="true">
+                    {service.icon}
+                  </div>
+                  <h3 className={styles.serviceTitle}>{service.title}</h3>
+                  <p className={styles.serviceDescription}>{service.description}</p>
+                  <span className={styles.servicePrice}>
+                    {service.tag} →
+                  </span>
                 </Link>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section className={styles.testimonials}>
+        {/* Who This Is For */}
+        <section className={styles.features} aria-labelledby="who-heading">
           <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>
-              What Australian Students Say
+            <h2 id="who-heading" className={styles.sectionTitle}>
+              Who This Is For
             </h2>
             <p className={styles.sectionSubtitle}>
-              Join 50,000+ happy students who aced their assignments
+              Practical coaching for real study goals across undergraduate and postgraduate degrees
             </p>
-            
-            <div className={styles.testimonialsGrid}>
-              <div className={styles.testimonialCard}>
-                <div className={styles.testimonialRating}>★★★★★</div>
-                <p className={styles.testimonialText}>
-                  "Got 85% on my nursing assignment from Uni of Melbourne. The writer understood Australian healthcare perfectly. Highly recommended!"
-                </p>
-                <div className={styles.testimonialAuthor}>
-                  <div className={styles.authorName}>Sarah Chen</div>
-                  <div className={styles.authorUni}>University of Melbourne</div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gap: "20px",
+              }}
+            >
+              {whoThisIsFor.map((item) => (
+                <div key={item.title} className={styles.featureCard}>
+                  <h3 className={styles.featureTitle}>{item.title}</h3>
+                  <p className={styles.featureDescription}>{item.desc}</p>
                 </div>
-              </div>
-              
-              <div className={styles.testimonialCard}>
-                <div className={styles.testimonialRating}>★★★★★</div>
-                <p className={styles.testimonialText}>
-                  "Needed urgent help with my UNSW law assignment. They delivered in 8 hours and it was perfect. AGLC referencing was spot on!"
-                </p>
-                <div className={styles.testimonialAuthor}>
-                  <div className={styles.authorName}>James Wilson</div>
-                  <div className={styles.authorUni}>UNSW Sydney</div>
-                </div>
-              </div>
-              
-              <div className={styles.testimonialCard}>
-                <div className={styles.testimonialRating}>★★★★★</div>
-                <p className={styles.testimonialText}>
-                  "Best assignment help in Australia. My MBA paper from Monash got distinction. Will definitely use again!"
-                </p>
-                <div className={styles.testimonialAuthor}>
-                  <div className={styles.authorName}>Priya Sharma</div>
-                  <div className={styles.authorUni}>Monash University</div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* FAQ Section */}
-        <section className={styles.faq}>
+        {/* Free Australian Study Guides */}
+        <section className={styles.services} aria-labelledby="au-guides-heading">
           <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>
+            <h2 id="au-guides-heading" className={styles.sectionTitle}>
+              Free Australian Study &amp; Referencing Guides
+            </h2>
+            <p className={styles.sectionSubtitle}>
+              Learn proven structures for Australian university assessments
+            </p>
+
+            <div className={styles.servicesGrid}>
+              {auGuides.map((guide) => (
+                <Link
+                  href={guide.href}
+                  key={guide.href}
+                  className={styles.serviceCard}
+                >
+                  <span
+                    style={{
+                      fontSize: "0.72rem",
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.08em",
+                      color: "var(--indigo)",
+                    }}
+                  >
+                    {guide.category} Guide
+                  </span>
+                  <h3 className={styles.serviceTitle}>{guide.title}</h3>
+                  <p className={styles.serviceDescription}>{guide.desc}</p>
+                  <span className={styles.servicePrice}>Read Guide →</span>
+                </Link>
+              ))}
+            </div>
+            <div style={{ textAlign: "center", marginTop: "32px" }}>
+              <Link href="/blog/how-to-improve-an-assignment-draft" className={styles.phoneButton}>
+                Also read: How to Improve an Assignment Draft →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className={styles.faq} aria-labelledby="au-faq-heading">
+          <div className={styles.container}>
+            <h2 id="au-faq-heading" className={styles.sectionTitle}>
               Frequently Asked Questions
             </h2>
             <p className={styles.sectionSubtitle}>
-              Everything you need to know about our Australian assignment writing service
+              Clear answers on ethics, proofreading boundaries, referencing, and support hours
             </p>
-            
+
             <div className={styles.faqGrid}>
-              <div className={styles.faqItem}>
-                <h3 className={styles.faqQuestion}>
-                  Is your assignment writing service legal in Australia?
-                </h3>
-                <p className={styles.faqAnswer}>
-                  Yes, our service is 100% legal in Australia. We provide reference materials and model answers to help Australian students understand complex topics and improve their academic writing skills.
-                </p>
-              </div>
-              
-              <div className={styles.faqItem}>
-                <h3 className={styles.faqQuestion}>
-                  Do you have Australian writers?
-                </h3>
-                <p className={styles.faqAnswer}>
-                  Absolutely! We have 5000+ PhD qualified writers across Australia, including experts from Group of Eight universities like University of Melbourne, ANU, University of Sydney, and UNSW.
-                </p>
-              </div>
-              
-              <div className={styles.faqItem}>
-                <h3 className={styles.faqQuestion}>
-                  What is the cost of assignment help in Australia?
-                </h3>
-                <p className={styles.faqAnswer}>
-                  Our prices start from just $16.5 AUD per page for high school assignments. Use our price calculator above for an instant, accurate quote based on your specific requirements.
-                </p>
-              </div>
-              
-              <div className={styles.faqItem}>
-                <h3 className={styles.faqQuestion}>
-                  Do you follow Australian academic guidelines?
-                </h3>
-                <p className={styles.faqAnswer}>
-                  Yes, all our writers are familiar with Australian academic standards, including AGLC, Harvard (Australian style), APA 7th, and specific requirements of Australian universities.
-                </p>
-              </div>
-              
-              <div className={styles.faqItem}>
-                <h3 className={styles.faqQuestion}>
-                  Can you handle urgent assignments in Australia?
-                </h3>
-                <p className={styles.faqAnswer}>
-                  Yes, we specialize in urgent assignments with deadlines as tight as 3 hours. Our Australian team works 24/7 to ensure your assignment is delivered on time, every time.
-                </p>
-              </div>
-              
-              <div className={styles.faqItem}>
-                <h3 className={styles.faqQuestion}>
-                  Do you provide Turnitin reports?
-                </h3>
-                <p className={styles.faqAnswer}>
-                  Yes, every assignment comes with a free Turnitin plagiarism report. We guarantee 100% original content tailored to your requirements.
-                </p>
-              </div>
+              {auFaqs.map((item) => (
+                <div key={item.q} className={styles.faqItem}>
+                  <h3 className={styles.faqQuestion}>{item.q}</h3>
+                  <p className={styles.faqAnswer}>{item.a}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -725,31 +598,32 @@ export default function AustralianHomePage() {
           <div className={styles.container}>
             <div className={styles.ctaContent}>
               <h2 className={styles.ctaTitle}>
-                Ready to Ace Your Australian Assignment?
+                Get Ethical Feedback on Your Next Draft
               </h2>
               <p className={styles.ctaText}>
-                Join 50,000+ Australian students who trust us with their grades. Get HD quality assignments from PhD experts.
+                Join {SITE.trustStats.students} students supported worldwide by{" "}
+                {SITE.trustStats.experts} subject specialists. International &amp; AU
+                Support Line (24/7 AEST/AEDT): {SITE.phone}.
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
-                  Get Your Free Quote
+                  Request Support
                 </Link>
-                <a href="tel:+61212345678" className={styles.ctaSecondary}>
-                  Call Us Now: +91 830 744 9029
+                <a href={SITE.phoneHref} className={styles.ctaSecondary}>
+                  Call {SITE.phone}
                 </a>
               </div>
               <div className={styles.ctaTrust}>
-                <span> 100% Money Back Guarantee</span>
-                <span> Free Plagiarism Report</span>
-                <span> Free Revisions</span>
+                <span>✓ You Retain Full Authorship</span>
+                <span>✓ {SITE.trustStats.onTimeRate} On-Time Feedback</span>
+                <span>✓ {SITE.trustStats.updatedNote}</span>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
       <Footer />
     </>
-  )
+  );
 }

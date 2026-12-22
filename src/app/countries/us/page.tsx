@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(baseUrl),
     title: 'Best Assignment Writing Service USA | Essay, Dissertation & Research Paper Help 🇺🇸',
-    description: '⭐ #1 Assignment Writing Service in USA. 5000+ US PhD experts. 100% plagiarism-free, on-time delivery. Get A+ grades with our US-based assignment help. Available 24/7!',
+    description: 'Academic writing support in the USA. 500+ qualified subject experts. 100% original research guidance, on-time delivery, 24/7 support.',
     keywords: [
       'dissertation writing services',
       'research paper writing services',
@@ -58,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       title: 'Best Assignment Writing Service USA | Expert Assignment Help 🇺🇸',
-      description: '🏆 America\'s Most Trusted Assignment Writing Service. 5000+ US PhD experts covering all American universities. Get your free quote today!',
+      description: 'Trusted academic writing support with 500+ qualified subject experts covering major American universities. Get a free quote today!',
       url: '/countries/us',
       siteName: 'US Assignment Help',
       images: [
@@ -89,12 +89,6 @@ export async function generateMetadata(): Promise<Metadata> {
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
-      },
-    },
-    verification: {
-      google: 'your-google-verification-code-us',
-      other: {
-        'facebook-domain-verification': ['your-facebook-verification-code-us'],
       },
     },
     category: 'education',
@@ -382,8 +376,8 @@ export default function USHomePage() {
                     </div>
                     <div className={styles.statDivider}></div>
                     <div className={styles.statItem}>
-                      <span className={styles.statNumber}>5000+</span>
-                      <span className={styles.statLabel}>PhD Experts</span>
+                      <span className={styles.statNumber}>500+</span>
+                      <span className={styles.statLabel}>Subject Experts</span>
                     </div>
                     <div className={styles.statDivider}></div>
                     <div className={styles.statItem}>
@@ -591,7 +585,7 @@ export default function USHomePage() {
                 <div className={styles.featureIcon}>⏰</div>
                 <h3 className={styles.featureTitle}>On-Time Delivery, Every Time</h3>
                 <p className={styles.featureDescription}>
-                  We respect your deadlines. 98.7% of our orders are delivered before the deadline. Need it in 24 hours? 12 hours? 6 hours? We've got you covered with our urgent delivery options.
+                  We respect your deadlines. 99% of our orders are delivered before the deadline. Need it in 24 hours? 12 hours? 6 hours? We've got you covered with our urgent delivery options.
                 </p>
               </div>
               

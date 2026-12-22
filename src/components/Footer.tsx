@@ -52,7 +52,7 @@ const Footer = () => {
               />
             </div>
             <p className={styles.brandDescription}>
-              Trusted by 100,000+ students worldwide. Expert academic support for every subject, every deadline.
+              Trusted by 50,000+ students worldwide. Ethical academic support, tutoring, and study guidance from 500+ subject specialists.
             </p>
             <div className={styles.socialLinks}>
               <a href="#" className={styles.socialLink} aria-label="Twitter">

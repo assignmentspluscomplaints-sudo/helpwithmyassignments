@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { SITE, SITE_URL } from '@/lib/siteConfig'
 import styles from './page.module.css'
 
 // SEO Metadata for Law Assignment Writing Service Page
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/law-assignment-writing-service',
+    canonical: `${SITE_URL}/law-assignment-writing-service`,
   },
   openGraph: {
     title: 'Law Assignment Writing Service | Expert Legal Assignment Help',
@@ -385,21 +386,59 @@ export default function LawAssignmentWritingServicePage() {
               </div>
               <div className={styles.stats}>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>300+</span>
-                  <span className={styles.statLabel}>Law Experts</span>
+                  <span className={styles.statNumber}>{SITE.trustStats.experts}</span>
+                  <span className={styles.statLabel}>Subject Specialists</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>4.9/5</span>
+                  <span className={styles.statNumber}>{SITE.trustStats.rating}</span>
                   <span className={styles.statLabel}>Student Rating</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>5000+</span>
-                  <span className={styles.statLabel}>Law Assignments</span>
+                  <span className={styles.statNumber}>{SITE.trustStats.onTimeRate}</span>
+                  <span className={styles.statLabel}>On-Time Support</span>
                 </div>
               </div>
+              <p style={{ marginTop: '14px', fontSize: '0.82rem', color: 'var(--muted)' }}>
+                Trusted by {SITE.trustStats.students} students across law, business, nursing &amp; IT · {SITE.trustStats.updatedNote}
+              </p>
             </div>
+          </div>
+        </section>
+
+        {/* Legal Study Resources & Who This Is For */}
+        <section style={{ padding: '64px 0', background: 'var(--bg2)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>Who This Is For &amp; Ethical Use</h2>
+            <p className={styles.sectionSubtitle}>
+              Built for LLB, JD, and LLM students who want stronger legal reasoning, accurate AGLC4/OSCOLA/Bluebook citations, and feedback on their own drafts
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '18px', marginBottom: '32px' }}>
+              <Link href="/countries/au/law-study-support" style={{ padding: '20px', borderRadius: 'var(--radius)', background: 'var(--white)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>Law Study Support Australia</strong>
+                <span style={{ color: 'var(--muted)', fontSize: '0.88rem' }}>Ethical IRAC coaching, statutory interpretation &amp; AGLC4 help for Australian LLB/JD students.</span>
+                <span style={{ color: 'var(--indigo)', fontWeight: 600, fontSize: '0.85rem' }}>Explore AU Law Support →</span>
+              </Link>
+              <Link href="/blog/how-to-write-a-law-essay-in-australia" style={{ padding: '20px', borderRadius: 'var(--radius)', background: 'var(--white)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>How to Write a Law Essay in Australia</strong>
+                <span style={{ color: 'var(--muted)', fontSize: '0.88rem' }}>Practical guide to thesis framing, High Court authorities &amp; critical evaluation.</span>
+                <span style={{ color: 'var(--indigo)', fontWeight: 600, fontSize: '0.85rem' }}>Read Law Essay Guide →</span>
+              </Link>
+              <Link href="/blog/aglc-referencing-guide" style={{ padding: '20px', borderRadius: 'var(--radius)', background: 'var(--white)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>AGLC4 Referencing Guide</strong>
+                <span style={{ color: 'var(--muted)', fontSize: '0.88rem' }}>Examples for citing Australian cases, statutes, pinpoints &amp; bibliographies.</span>
+                <span style={{ color: 'var(--indigo)', fontWeight: 600, fontSize: '0.85rem' }}>Read AGLC4 Guide →</span>
+              </Link>
+              <Link href="/countries/au" style={{ padding: '20px', borderRadius: 'var(--radius)', background: 'var(--white)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>Australia Academic Support Hub</strong>
+                <span style={{ color: 'var(--muted)', fontSize: '0.88rem' }}>Tutoring, proofreading, draft feedback &amp; referencing support across all subjects.</span>
+                <span style={{ color: 'var(--indigo)', fontWeight: 600, fontSize: '0.85rem' }}>Visit Australia Hub →</span>
+              </Link>
+            </div>
+            <p style={{ fontSize: '0.88rem', color: 'var(--muted)', textAlign: 'center', maxWidth: '820px', margin: '0 auto' }}>
+              Academic Integrity Note: We provide legal study guidance, IRAC frameworks, reference examples, and feedback to help you build your own work in line with your institution&apos;s policies.
+            </p>
           </div>
         </section>
 

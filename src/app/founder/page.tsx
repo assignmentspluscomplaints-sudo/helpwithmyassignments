@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE, SITE_URL } from "@/lib/siteConfig";
+import styles from "./page.module.css";
 
 const PAGE_URL = `${SITE_URL}/founder`;
 const IMAGE_URL = `${SITE_URL}/images/umesh-kumar-founder.webp`;
@@ -75,7 +76,7 @@ const experience = [
     org: "Stellar Consultancy 17",
     period: "Jul 2025 – Present",
     location: "India · Hybrid · Full-time",
-    skills: ["Search Engine Optimization (SEO)", "WordPress", "Digital Strategy"],
+    skills: ["Search Engine Optimization (SEO)", "WordPress", "Editorial Strategy"],
     summary:
       "Leading SEO-focused digital and editorial content strategy, WordPress publishing workflows, and structured business research content.",
   },
@@ -104,7 +105,8 @@ const education = [
     degree: "Master of Computer Applications (MCA) — Computer Engineering",
     institution: "Kurukshetra University (KUK)",
     period: "Postgraduate",
-    detail: "Technical foundation spanning C++, Python, software principles, and analytical problem-solving.",
+    detail:
+      "Technical foundation spanning C++, Python, software engineering principles, and analytical problem-solving.",
   },
   {
     degree: "Bachelor of Library Science (BLIS) — Library Science",
@@ -302,124 +304,61 @@ export default function FounderPage() {
       />
       <Navbar />
 
-      <main style={{ minHeight: "100vh", paddingTop: "104px" }}>
-        {/* Hero / Identity */}
-        <section
-          style={{
-            padding: "56px 0 72px",
-            borderBottom: "1px solid var(--border)",
-            background:
-              "radial-gradient(ellipse 70% 60% at 80% 15%, rgba(99,91,255,0.08) 0%, transparent 60%)",
-          }}
-        >
-          <div className="container" style={{ maxWidth: "1080px", margin: "0 auto" }}>
-            <nav
-              aria-label="Breadcrumb"
-              style={{
-                display: "flex",
-                gap: "8px",
-                fontSize: "0.84rem",
-                color: "var(--muted)",
-                marginBottom: "24px",
-                flexWrap: "wrap",
-              }}
-            >
+      <main className={styles.main}>
+        {/* Hero */}
+        <section className={styles.hero}>
+          <div className={styles.container}>
+            <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
               <Link href="/">Home</Link>
               <span aria-hidden="true">›</span>
               <Link href="/about">About</Link>
               <span aria-hidden="true">›</span>
-              <span style={{ color: "var(--ink)", fontWeight: 500 }}>Umesh Kumar</span>
+              <span className={styles.breadcrumbCurrent}>Umesh Kumar</span>
             </nav>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-                gap: "44px",
-                alignItems: "center",
-              }}
-            >
+            <div className={styles.heroGrid}>
               <div>
-                <span
-                  className="badge"
-                  style={{
-                    display: "inline-flex",
-                    marginBottom: "16px",
-                    background: "rgba(99,91,255,0.08)",
-                    color: "var(--indigo)",
-                    border: "1px solid rgba(99,91,255,0.22)",
-                  }}
-                >
-                  Founder Profile
+                <span className={`${styles.badge} ${styles.badgeGold}`}>
+                  <span className={styles.badgeDot} aria-hidden="true" />
+                  Official Founder Profile
                 </span>
 
-                <h1
-                  style={{
-                    fontSize: "clamp(2.5rem, 5vw, 4rem)",
-                    lineHeight: 1.05,
-                    marginBottom: "12px",
-                    letterSpacing: "-0.02em",
-                  }}
-                >
+                <h1 className={styles.heroTitle}>
                   Umesh <span className="text-gradient">Kumar</span>
                 </h1>
 
-                <p
-                  style={{
-                    fontSize: "1.12rem",
-                    fontWeight: 600,
-                    color: "var(--ink)",
-                    marginBottom: "14px",
-                    lineHeight: 1.5,
-                  }}
-                >
+                <p className={styles.heroRole}>
                   Founder of Help With My Assignments &amp; Assigments Plus · Senior Content Writer &amp; Business Analytics Specialist
                 </p>
 
-                <p
-                  style={{
-                    fontSize: "0.95rem",
-                    color: "var(--muted)",
-                    marginBottom: "20px",
-                    lineHeight: 1.75,
-                  }}
-                >
-                  Bhiwani, Haryana, India · Commerce, Management, Business Analytics (Power BI), SEO &amp; Web Technologies · He/Him
-                </p>
+                <div className={styles.metaRow}>
+                  <span className={styles.metaPill}>📍 Bhiwani, Haryana, India</span>
+                  <span className={styles.metaPill}>🎓 MCA (KUK) · BLIS (IGNOU)</span>
+                  <span className={styles.metaPill}>📊 Power BI &amp; SEO</span>
+                </div>
 
-                <p
-                  style={{
-                    fontSize: "1rem",
-                    color: "var(--ink2)",
-                    lineHeight: 1.78,
-                    marginBottom: "28px",
-                  }}
-                >
-                  Umesh Kumar is a Senior Content Writer and platform founder combining expertise in{" "}
+                <p className={styles.heroBio}>
+                  Umesh Kumar combines expertise in{" "}
                   <strong>Management, Commerce, and Business Analytics tools like Power BI</strong>{" "}
                   with a strong technical foundation in <strong>HTML, CSS, and JavaScript</strong>.
                   He founded{" "}
-                  <Link href="/" style={{ color: "var(--indigo)", fontWeight: 600 }}>
-                    Help With My Assignments
-                  </Link>{" "}
-                  and{" "}
+                  <Link href="/">Help With My Assignments</Link> and{" "}
                   <a
                     href={ASSIGMENTS_PLUS_URL}
                     target="_blank"
                     rel="me noopener noreferrer"
-                    style={{ color: "var(--indigo)", fontWeight: 600 }}
                   >
                     Assigments Plus
                   </a>{" "}
-                  to help learners build clearer research, stronger analytical writing, and better study outcomes.
+                  to help students build clearer research, stronger academic writing, and practical analytical insight.
                 </p>
 
-                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                <div className={styles.heroActions}>
                   <a
                     href={LINKEDIN_URL}
                     target="_blank"
                     rel="me noopener noreferrer"
-                    className="btn btn-primary btn-lg"
+                    className={styles.btnPrimary}
                   >
                     Connect on LinkedIn →
                   </a>
@@ -427,49 +366,49 @@ export default function FounderPage() {
                     href={ASSIGMENTS_PLUS_URL}
                     target="_blank"
                     rel="me noopener noreferrer"
-                    className="btn btn-outline btn-lg"
+                    className={styles.btnOutline}
                   >
                     Visit Assigments Plus
                   </a>
-                  <Link href="/about" className="btn btn-outline btn-lg">
-                    Back to About
+                  <Link href="/about" className={styles.btnOutline}>
+                    About the Platform
                   </Link>
+                </div>
+
+                <div className={styles.quickStats}>
+                  <div>
+                    <span className={styles.quickStatValue}>2</span>
+                    <span className={styles.quickStatLabel}>Founded Platforms</span>
+                  </div>
+                  <div>
+                    <span className={styles.quickStatValue}>4+ Yrs</span>
+                    <span className={styles.quickStatLabel}>Content Experience</span>
+                  </div>
+                  <div>
+                    <span className={styles.quickStatValue}>2026</span>
+                    <span className={styles.quickStatLabel}>PMI &amp; Excel AI Certs</span>
+                  </div>
                 </div>
               </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                }}
-              >
-                <div
-                  style={{
-                    position: "relative",
-                    width: "100%",
-                    maxWidth: "360px",
-                    aspectRatio: "2 / 3",
-                    borderRadius: "var(--radius-xl)",
-                    overflow: "hidden",
-                    background:
-                      "linear-gradient(160deg, #f3f2ff 0%, #eae6dc 55%, #e6e2ff 100%)",
-                    border: "1px solid var(--border-strong)",
-                    boxShadow: "var(--shadow-xl)",
-                  }}
-                >
+              <div className={styles.portraitWrap}>
+                <div className={styles.portraitBackdrop} aria-hidden="true" />
+                <div className={styles.portraitFrame}>
                   <Image
                     src="/images/umesh-kumar-founder.webp"
                     alt="Umesh Kumar, Founder of Help With My Assignments and Assigments Plus"
                     width={800}
                     height={1200}
                     priority
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      objectPosition: "top center",
-                    }}
+                    className={styles.portraitImage}
                   />
+                </div>
+                <div className={styles.portraitCard}>
+                  <div>
+                    <span className={styles.portraitCardName}>Umesh Kumar</span>
+                    <span className={styles.portraitCardSub}>He/Him · Founder</span>
+                  </div>
+                  <span className={styles.verifiedPill}>Verified Profile</span>
                 </div>
               </div>
             </div>
@@ -477,137 +416,118 @@ export default function FounderPage() {
         </section>
 
         {/* Platforms Founded */}
-        <section style={{ padding: "56px 0", background: "var(--bg2)", borderBottom: "1px solid var(--border)" }}>
-          <div className="container" style={{ maxWidth: "1080px", margin: "0 auto" }}>
-            <h2 style={{ fontSize: "1.9rem", marginBottom: "24px" }}>
-              Ventures Founded by Umesh Kumar
-            </h2>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
-                gap: "20px",
-              }}
-            >
-              <div
-                style={{
-                  padding: "26px",
-                  borderRadius: "var(--radius-lg)",
-                  background: "var(--white)",
-                  border: "1px solid var(--border)",
-                  boxShadow: "var(--shadow-sm)",
-                }}
-              >
-                <h3 style={{ fontSize: "1.25rem", marginBottom: "8px" }}>
-                  Help With My Assignments
-                </h3>
-                <p style={{ color: "var(--muted)", fontSize: "0.94rem", lineHeight: 1.7, marginBottom: "16px" }}>
-                  Global academic support platform offering ethical tutoring, proofreading, draft feedback, referencing coaching (AGLC4, APA 7th, Harvard), and free study guides.
-                </p>
-                <Link href="/" style={{ color: "var(--indigo)", fontWeight: 600, fontSize: "0.9rem" }}>
-                  helpwithmyassignments.com →
-                </Link>
-              </div>
+        <section className={styles.sectionAlt}>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.badge}>Founded Ventures</span>
+              <h2 className={styles.sectionTitle}>Platforms Built by Umesh Kumar</h2>
+              <p className={styles.sectionDesc}>
+                Two student-focused academic platforms centered on clarity, structured research, and ethical learning support.
+              </p>
+            </div>
 
-              <div
-                style={{
-                  padding: "26px",
-                  borderRadius: "var(--radius-lg)",
-                  background: "var(--white)",
-                  border: "1px solid var(--border)",
-                  boxShadow: "var(--shadow-sm)",
-                }}
-              >
-                <h3 style={{ fontSize: "1.25rem", marginBottom: "8px" }}>
-                  Assigments Plus
-                </h3>
-                <p style={{ color: "var(--muted)", fontSize: "0.94rem", lineHeight: 1.7, marginBottom: "16px" }}>
-                  Academic guidance and study-resource platform founded by Umesh Kumar to help students across India and internationally strengthen subject clarity and writing quality.
+            <div className={styles.venturesGrid}>
+              <article className={styles.ventureCard}>
+                <span className={styles.ventureTag}>Global Platform</span>
+                <h3 className={styles.ventureTitle}>Help With My Assignments</h3>
+                <p className={styles.ventureText}>
+                  Academic support platform offering ethical 1-on-1 tutoring, proofreading, draft feedback, referencing coaching (AGLC4, APA 7th, Harvard), and free study guides for university learners worldwide — including a dedicated Australian support hub.
+                </p>
+                <Link href="/" className={styles.ventureLink}>
+                  Visit helpwithmyassignments.com →
+                </Link>
+              </article>
+
+              <article className={`${styles.ventureCard} ${styles.ventureCardAlt}`}>
+                <span className={styles.ventureTag}>India &amp; Global</span>
+                <h3 className={styles.ventureTitle}>Assigments Plus</h3>
+                <p className={styles.ventureText}>
+                  Academic guidance and study-resource platform founded by Umesh Kumar to help students strengthen subject clarity, research organization, and analytical writing across business, commerce, and technology.
                 </p>
                 <a
                   href={ASSIGMENTS_PLUS_URL}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  style={{ color: "var(--indigo)", fontWeight: 600, fontSize: "0.9rem" }}
+                  className={styles.ventureLink}
                 >
-                  assigmentsplus.in →
+                  Visit assigmentsplus.in →
                 </a>
-              </div>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* About & Vision */}
-        <section style={{ padding: "64px 0" }}>
-          <div className="container" style={{ maxWidth: "1080px", margin: "0 auto" }}>
-            <h2 style={{ fontSize: "1.9rem", marginBottom: "16px" }}>
-              About Umesh Kumar
-            </h2>
-            <p style={{ color: "var(--ink2)", fontSize: "1rem", lineHeight: 1.82, maxWidth: "820px", marginBottom: "16px" }}>
-              Umesh Kumar&apos;s work sits at the intersection of analytical research, clear communication, and modern digital tools. He focuses on turning data-driven insights and storytelling into practical reports, guides, and structured learning resources across Commerce, Management, and Business Analytics.
-            </p>
-            <p style={{ color: "var(--muted)", fontSize: "0.98rem", lineHeight: 1.8, maxWidth: "820px" }}>
-              Committed to continuous learning and ethical academic support, Umesh helps platforms and students adopt emerging technologies — including Power BI, Microsoft Excel automation, and generative AI — responsibly while keeping human critical thinking and authorship at the centre of every project.
-            </p>
+        {/* About & Philosophy */}
+        <section className={styles.section}>
+          <div className={styles.container}>
+            <div className={styles.aboutCard}>
+              <div>
+                <span className={`${styles.badge} ${styles.badgeGold}`}>Background &amp; Approach</span>
+                <h2 className={styles.sectionTitle}>Where Analytics Meets Clear Writing</h2>
+                <p className={styles.aboutText}>
+                  Umesh Kumar&apos;s work sits at the intersection of analytical research, clear communication, and modern digital tools. He focuses on turning data-driven insights and structured storytelling into practical reports, guides, and learning resources across Commerce, Management, and Business Analytics.
+                </p>
+                <p className={styles.aboutText}>
+                  Committed to continuous learning and ethical academic support, Umesh integrates modern tools — including Power BI, Microsoft Excel automation, WordPress, SEO, and responsible generative AI workflows — while keeping human critical thinking and authorship at the centre of every project.
+                </p>
+              </div>
+
+              <aside className={styles.highlightPanel}>
+                <h3 className={styles.highlightPanelTitle}>Core Focus Areas</h3>
+                <ul className={styles.highlightList}>
+                  <li>
+                    <span className={styles.highlightCheck} aria-hidden="true">✦</span>
+                    <span>Commerce, Management &amp; Business Analytics research</span>
+                  </li>
+                  <li>
+                    <span className={styles.highlightCheck} aria-hidden="true">✦</span>
+                    <span>Data visualization &amp; automation with Power BI and Excel</span>
+                  </li>
+                  <li>
+                    <span className={styles.highlightCheck} aria-hidden="true">✦</span>
+                    <span>Search Engine Optimization (SEO), WordPress &amp; web technologies</span>
+                  </li>
+                  <li>
+                    <span className={styles.highlightCheck} aria-hidden="true">✦</span>
+                    <span>Information organization, digital archiving &amp; ethical study support</span>
+                  </li>
+                </ul>
+              </aside>
+            </div>
           </div>
         </section>
 
-        {/* Experience */}
-        <section style={{ padding: "64px 0", background: "var(--bg2)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-          <div className="container" style={{ maxWidth: "1080px", margin: "0 auto" }}>
-            <h2 style={{ fontSize: "1.9rem", marginBottom: "28px" }}>
-              Professional Experience
-            </h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        {/* Experience Timeline */}
+        <section className={styles.sectionAlt}>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.badge}>Career Journey</span>
+              <h2 className={styles.sectionTitle}>Professional Experience</h2>
+              <p className={styles.sectionDesc}>
+                Hands-on writing, SEO, and academic research experience supporting learners and organizations across India, Australia, and the United Kingdom.
+              </p>
+            </div>
+
+            <div className={styles.timeline}>
               {experience.map((item) => (
-                <article
-                  key={`${item.org}-${item.period}`}
-                  style={{
-                    padding: "24px 28px",
-                    borderRadius: "var(--radius-lg)",
-                    background: "var(--white)",
-                    border: "1px solid var(--border)",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      flexWrap: "wrap",
-                      gap: "8px",
-                      marginBottom: "6px",
-                    }}
-                  >
-                    <h3 style={{ fontSize: "1.2rem" }}>
-                      {item.role} — {item.org}
-                    </h3>
-                    <span style={{ fontSize: "0.86rem", color: "var(--indigo)", fontWeight: 600 }}>
-                      {item.period}
-                    </span>
-                  </div>
-                  <p style={{ fontSize: "0.84rem", color: "var(--muted)", marginBottom: "12px" }}>
-                    {item.location}
-                  </p>
-                  <p style={{ fontSize: "0.94rem", color: "var(--ink2)", lineHeight: 1.72, marginBottom: "14px" }}>
-                    {item.summary}
-                  </p>
-                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                    {item.skills.map((s) => (
-                      <span
-                        key={s}
-                        style={{
-                          fontSize: "0.76rem",
-                          padding: "4px 10px",
-                          borderRadius: "999px",
-                          background: "var(--bg2)",
-                          border: "1px solid var(--border)",
-                          color: "var(--ink2)",
-                          fontWeight: 500,
-                        }}
-                      >
-                        {s}
-                      </span>
-                    ))}
+                <article key={`${item.org}-${item.period}`} className={styles.timelineItem}>
+                  <span className={styles.timelineDot} aria-hidden="true" />
+                  <div className={styles.timelineCard}>
+                    <div className={styles.timelineTop}>
+                      <h3 className={styles.timelineRole}>
+                        {item.role} — {item.org}
+                      </h3>
+                      <span className={styles.timelinePeriod}>{item.period}</span>
+                    </div>
+                    <p className={styles.timelineMeta}>{item.location}</p>
+                    <p className={styles.timelineSummary}>{item.summary}</p>
+                    <div className={styles.tagRow}>
+                      {item.skills.map((s) => (
+                        <span key={s} className={styles.tag}>
+                          {s}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </article>
               ))}
@@ -616,67 +536,33 @@ export default function FounderPage() {
         </section>
 
         {/* Education & Certifications */}
-        <section style={{ padding: "64px 0" }}>
-          <div className="container" style={{ maxWidth: "1080px", margin: "0 auto" }}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-                gap: "32px",
-              }}
-            >
+        <section className={styles.section}>
+          <div className={styles.container}>
+            <div className={styles.twoCol}>
               <div>
-                <h2 style={{ fontSize: "1.8rem", marginBottom: "20px" }}>Education</h2>
-                <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <span className={styles.badge}>Academic Foundation</span>
+                <h2 className={styles.sectionTitle}>Education</h2>
+                <div className={styles.stack}>
                   {education.map((edu) => (
-                    <div
-                      key={edu.degree}
-                      style={{
-                        padding: "22px",
-                        borderRadius: "var(--radius)",
-                        background: "var(--surface)",
-                        border: "1px solid var(--border)",
-                      }}
-                    >
-                      <h3 style={{ fontSize: "1.06rem", marginBottom: "6px" }}>
-                        {edu.degree}
-                      </h3>
-                      <p style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--indigo)", marginBottom: "4px" }}>
-                        {edu.institution}
-                      </p>
-                      <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: "8px" }}>
-                        {edu.period}
-                      </p>
-                      <p style={{ fontSize: "0.9rem", color: "var(--ink2)", lineHeight: 1.65 }}>
-                        {edu.detail}
-                      </p>
+                    <div key={edu.degree} className={styles.credCard}>
+                      <h3 className={styles.credTitle}>{edu.degree}</h3>
+                      <p className={styles.credIssuer}>{edu.institution}</p>
+                      <p className={styles.credPeriod}>{edu.period}</p>
+                      <p className={styles.credDetail}>{edu.detail}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div>
-                <h2 style={{ fontSize: "1.8rem", marginBottom: "20px" }}>
-                  Licenses &amp; Certifications
-                </h2>
-                <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <span className={`${styles.badge} ${styles.badgeGold}`}>Verified Learning</span>
+                <h2 className={styles.sectionTitle}>Licenses &amp; Certifications</h2>
+                <div className={styles.stack}>
                   {certifications.map((cert) => (
-                    <div
-                      key={cert.title}
-                      style={{
-                        padding: "22px",
-                        borderRadius: "var(--radius)",
-                        background: "var(--surface)",
-                        border: "1px solid var(--border)",
-                      }}
-                    >
-                      <h3 style={{ fontSize: "1.06rem", marginBottom: "6px" }}>
-                        {cert.title}
-                      </h3>
-                      <p style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--indigo)", marginBottom: "4px" }}>
-                        {cert.issuer}
-                      </p>
-                      <p style={{ fontSize: "0.84rem", color: "var(--muted)" }}>
+                    <div key={cert.title} className={styles.credCard}>
+                      <h3 className={styles.credTitle}>{cert.title}</h3>
+                      <p className={styles.credIssuer}>{cert.issuer}</p>
+                      <p className={styles.credPeriod}>
                         {cert.issued}
                         {cert.credential ? ` · ${cert.credential}` : ""}
                       </p>
@@ -688,80 +574,73 @@ export default function FounderPage() {
           </div>
         </section>
 
-        {/* Core Skills & Causes */}
-        <section style={{ padding: "56px 0", background: "var(--bg2)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-          <div className="container" style={{ maxWidth: "1080px", margin: "0 auto" }}>
-            <h2 style={{ fontSize: "1.8rem", marginBottom: "18px" }}>
-              Core Expertise &amp; Technical Skills
-            </h2>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "36px" }}>
+        {/* Skills & Causes */}
+        <section className={styles.sectionAlt}>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.badge}>Capabilities</span>
+              <h2 className={styles.sectionTitle}>Core Expertise &amp; Technical Skills</h2>
+            </div>
+
+            <div className={styles.skillsGrid}>
               {skills.map((skill) => (
-                <span
-                  key={skill}
-                  style={{
-                    padding: "8px 14px",
-                    borderRadius: "999px",
-                    background: "var(--white)",
-                    border: "1px solid var(--border)",
-                    fontSize: "0.88rem",
-                    fontWeight: 500,
-                    color: "var(--ink)",
-                  }}
-                >
+                <span key={skill} className={styles.skillChip}>
                   {skill}
                 </span>
               ))}
             </div>
 
-            <h3 style={{ fontSize: "1.2rem", marginBottom: "12px" }}>
-              Causes Supported
-            </h3>
-            <p style={{ color: "var(--muted)", fontSize: "0.94rem", lineHeight: 1.7 }}>
-              {causes.join(" · ")}
-            </p>
+            <div className={styles.causesBox}>
+              <p className={styles.causesTitle}>Causes Supported</p>
+              <p className={styles.causesText}>{causes.join(" · ")}</p>
+            </div>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section style={{ padding: "64px 0" }}>
-          <div className="container" style={{ maxWidth: "1080px", margin: "0 auto" }}>
-            <h2 style={{ fontSize: "1.85rem", marginBottom: "24px" }}>
-              Frequently Asked Questions About Umesh Kumar
-            </h2>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-                gap: "18px",
-              }}
-            >
+        {/* FAQ + Dark Editorial CTA */}
+        <section className={styles.section}>
+          <div className={styles.container}>
+            <div className={`${styles.sectionHeader} ${styles.sectionHeaderCenter}`}>
+              <span className={styles.badge}>Profile FAQ</span>
+              <h2 className={styles.sectionTitle}>Frequently Asked Questions About Umesh Kumar</h2>
+            </div>
+
+            <div className={styles.faqGrid}>
               {faqs.map((f) => (
-                <div
-                  key={f.q}
-                  style={{
-                    padding: "22px",
-                    borderRadius: "var(--radius)",
-                    background: "var(--surface)",
-                    border: "1px solid var(--border)",
-                  }}
-                >
-                  <h3 style={{ fontSize: "1.05rem", marginBottom: "8px" }}>{f.q}</h3>
-                  <p style={{ color: "var(--muted)", fontSize: "0.92rem", lineHeight: 1.65 }}>
-                    {f.a}
-                  </p>
+                <div key={f.q} className={styles.faqCard}>
+                  <h3 className={styles.faqQ}>{f.q}</h3>
+                  <p className={styles.faqA}>{f.a}</p>
                 </div>
               ))}
             </div>
 
-            <p style={{ marginTop: "28px", fontSize: "0.82rem", color: "var(--muted)" }}>
+            <div className={styles.ctaCard}>
+              <h2 className={styles.ctaTitle}>Connect With Umesh Kumar &amp; Our Team</h2>
+              <p className={styles.ctaText}>
+                Have a question about ethical academic support, tutoring, draft feedback, or a collaboration? Reach out on LinkedIn or send a quick message through our contact page.
+              </p>
+              <div className={styles.ctaButtons}>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className={styles.ctaBtnLight}
+                >
+                  LinkedIn Profile →
+                </a>
+                <Link href="/contact" className={styles.ctaBtnGhost}>
+                  Contact Our Team
+                </Link>
+                <Link href="/countries/au" className={styles.ctaBtnGhost}>
+                  Australia Support Hub
+                </Link>
+              </div>
+            </div>
+
+            <p className={styles.verifiedFootnote}>
               Profile verified by {SITE.name} · Updated December 2026 ·{" "}
-              <Link href="/countries/au" style={{ color: "var(--indigo)", fontWeight: 600 }}>
-                Australia Academic Support Hub →
-              </Link>{" "}
-              ·{" "}
-              <Link href="/contact" style={{ color: "var(--indigo)", fontWeight: 600 }}>
-                Contact Our Team →
-              </Link>
+              <Link href="/about">About Help With My Assignments</Link> ·{" "}
+              <Link href="/assignment-writing-service">Academic Support Hub</Link>
             </p>
           </div>
         </section>

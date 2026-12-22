@@ -87,7 +87,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/law-assignment-writing-service",
   "name": "Law Assignment Writing Service",
-  "description": "Professional law assignment help from qualified legal experts. Comprehensive assistance with contract law, criminal law, tort law, constitutional law, business law, international law, and all legal disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to OSCOLA, Bluebook, AGLC, or other legal citation styles.",
+  "description": "Professional law assignment help from qualified legal experts. Comprehensive assistance with contract law, criminal law, tort law, constitutional law, business law, international law, and all legal disciplines. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to OSCOLA, Bluebook, AGLC, or other legal citation styles.",
   "url": "https://helpwithmyassignments.com/law-assignment-writing-service",
   "provider": {
     "@type": "Organization",
@@ -146,13 +146,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "3256",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -218,7 +211,7 @@ const faqData = {
       "name": "Is my law assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every law assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our legal research is thorough and properly cited."
+        "text": "Yes, every law assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our legal research is thorough and properly cited."
       }
     },
     {
@@ -374,14 +367,14 @@ export default function LawAssignmentWritingServicePage() {
                 Law Assignment <span className={styles.highlight}>Writing Service</span>
               </h1>
               <p className={styles.heroSubtitle}>
-                Need professional law assignment help? Our expert legal writers provide comprehensive assistance with contract law, criminal law, tort law, constitutional law, and more. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to OSCOLA, Bluebook, AGLC, or other legal citation styles.
+                Need professional law assignment help? Our expert legal writers provide comprehensive assistance with contract law, criminal law, tort law, constitutional law, and more. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to OSCOLA, Bluebook, AGLC, or other legal citation styles.
               </p>
               <div className={styles.heroCta}>
                 <Link href="#pricing" className={styles.primaryButton}>
                   View Law Services
                 </Link>
                 <Link href="/contact" className={styles.secondaryButton}>
-                  Order Your Law Assignment
+                  Request Law Study Support
                 </Link>
               </div>
               <div className={styles.stats}>
@@ -583,7 +576,7 @@ export default function LawAssignmentWritingServicePage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>100% Original Content</h3>
                 <p className={styles.featureDescription}>
-                  Every law assignment is crafted from scratch based on your requirements. We never resell or recycle papers. Free plagiarism report available.
+                  Every law assignment is tailored to your own brief and rubric based on your requirements. We keep every tutoring note and feedback report private. Referencing and citation-accuracy checks available.
                 </p>
               </div>
               
@@ -635,9 +628,9 @@ export default function LawAssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished law assignment. It's ready to submit and guaranteed to meet your requirements and academic standards.
+                  Download your final, polished law assignment. It's designed to help you revise and align with your requirements and academic standards.
                 </p>
               </div>
             </div>
@@ -696,7 +689,7 @@ export default function LawAssignmentWritingServicePage() {
                   Is my law assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every law assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our legal research is thorough and properly cited.
+                  Yes, every law assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our legal research is thorough and properly cited.
                 </p>
               </div>
               
@@ -724,15 +717,15 @@ export default function LawAssignmentWritingServicePage() {
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
-                  Order Your Law Assignment
+                  Request Law Study Support
                 </Link>
                 <Link href="#pricing" className={styles.ctaSecondary}>
                   View Law Subjects
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/services/article-writing-services',
+    canonical: 'https://helpwithmyassignments.com/article-writing-services',
   },
   openGraph: {
     title: 'Article Writing Services | Professional Article Writers',
@@ -149,13 +149,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "2567",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -219,7 +212,7 @@ const faqData = {
       "name": "Do you provide original, plagiarism-free content?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every article is crafted from scratch based on your requirements. We never resell or recycle content. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request."
+        "text": "Yes, every article is tailored to your own brief and rubric based on your requirements. We never resell or recycle content. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request."
       }
     },
     {
@@ -363,7 +356,7 @@ const features = [
   },
   {
     title: "100% Original",
-    description: "Every article is written from scratch. Free plagiarism report included with every order.",
+    description: "Every article is tailored as original study guidance and feedback. Clear referencing and academic-integrity checks included.",
     icon: "✅"
   },
   {
@@ -630,7 +623,7 @@ export default function ArticleWritingServicesPage() {
                   Do you provide original, plagiarism-free content?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every article is crafted from scratch based on your requirements. We never resell or recycle content. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request.
+                  Yes, every article is tailored to your own brief and rubric based on your requirements. We never resell or recycle content. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request.
                 </p>
               </div>
               

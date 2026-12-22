@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/accounting-assignment-writing-service',
+    canonical: 'https://helpwithmyassignments.com/accounting-assignment-writing-service',
   },
   openGraph: {
     title: 'Accounting Assignment Writing Service | Expert Accounting Help',
@@ -151,13 +151,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "4321",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -685,9 +678,9 @@ export default function AccountingAssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, accurate accounting assignment with all calculations and explanations. Ready to submit.
+                  Download your final, accurate accounting assignment with all calculations and explanations. ready for you to learn from and apply.
                 </p>
               </div>
             </div>

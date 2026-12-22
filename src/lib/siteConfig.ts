@@ -8,7 +8,7 @@ export const SITE = {
   legalName: "Help With My Assignments Ltd.",
   tagline: "Ethical Academic Support, Tutoring & Writing Guidance",
   description:
-    "Ethical academic writing support, tutoring, proofreading, essay feedback, and study guidance trusted by 50,000+ students worldwide. 500+ qualified subject specialists across law, nursing, MBA, IT, finance, and engineering. 24/7 confidential support.",
+    "Ethical academic writing support, 1-on-1 tutoring, proofreading, draft feedback, and referencing coaching across law, nursing, MBA, IT, finance, and engineering. You always retain authorship.",
   email: "help@helpwithmyassignments.com",
   supportEmail: "support@helpwithmyassignments.com",
   privacyEmail: "privacy@helpwithmyassignments.com",
@@ -348,24 +348,24 @@ export const CORE_PAGES = [
 
 export const HOMEPAGE_FAQS = [
   {
-    q: "Is using an assignment writing service academically ethical?",
-    a: "Our service provides academic support and reference material — similar to a tutor or study guide. We help students understand concepts and structure their work. It's your responsibility to use the work as a reference in accordance with your institution's policies.",
+    q: "How does your service support academic integrity?",
+    a: "We provide tutoring, draft feedback, proofreading, referencing coaching, and research planning. We do not complete assessed work for submission — you remain the sole author of your coursework and follow your institution's policies.",
   },
   {
-    q: "How quickly can you deliver my assignment?",
-    a: "We offer delivery within 3 hours for urgent requests, all the way up to 2 weeks for complex dissertations. Our turnaround depends on assignment type and length. Contact us for exact timelines.",
+    q: "How quickly can I get feedback on my draft?",
+    a: "Turnaround depends on word count, academic level, and subject complexity. Short drafts and referencing checks can be reviewed quickly, while longer theses and capstone reports receive scheduled feedback windows.",
   },
   {
     q: "Is my information kept confidential?",
-    a: "Absolutely. We never share your personal details with anyone. Our platform uses SSL encryption and we have a strict no-disclosure policy with all our writers.",
+    a: "Yes. We do not share your personal details or draft files with third parties. Contact submissions are encrypted over HTTPS.",
   },
   {
-    q: "What if I'm not satisfied with the work?",
-    a: "We offer unlimited free revisions until you're happy. If we truly can't meet your requirements, we have a refund policy in place. Your satisfaction is our guarantee.",
+    q: "What if I want follow-up clarification on feedback?",
+    a: "You can request clarification on any margin comment, structural suggestion, or citation note so you know exactly how to revise your draft yourself.",
   },
   {
-    q: "Do you cover all university levels?",
-    a: "Yes — from undergraduate to PhD level. We have specialist writers for every academic level and subject area.",
+    q: "Do you support all university levels?",
+    a: "Yes — we coach undergraduate, honours, postgraduate, MBA, and doctoral students across 100+ subject areas and 7+ major referencing styles.",
   },
 ];
 
@@ -457,11 +457,11 @@ export function calculateAssignmentQuote(params: {
     estimatedPrice: Number((discountedAud * currInfo.rate).toFixed(2)),
     discountPercent: params.referralDiscount ? 25 : 20,
     included: [
-      "Original work checked with Turnitin",
-      "Unlimited free revisions for 14 days",
-      "Direct communication with subject-matter writer",
-      "Proper referencing (APA, Harvard, MLA, OSCOLA, AGLC, IEEE)",
-      "24/7 confidential support",
+      "Rubric-aligned draft feedback & structure guidance",
+      "Clarification notes on every suggestion",
+      "Subject-matter specialist coaching",
+      "Referencing checks (APA 7, Harvard, MLA, OSCOLA, AGLC4, IEEE)",
+      "24/7 confidential support across AEST/AEDT/AWST",
     ],
     orderUrl: `${SITE_URL}/contact`,
   };
@@ -574,10 +574,6 @@ export function buildOrganizationJsonLd() {
             closes: "23:59",
           },
         ],
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ...SITE.rating,
-        },
         areaServed: COUNTRIES_CATALOG.map((c) => ({
           "@type": "Country",
           name: c.name,

@@ -12,7 +12,7 @@ import { HOMEPAGE_FAQS, SERVICES_CATALOG, SITE, SITE_URL } from "@/lib/siteConfi
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Best Assignment Writing Service | Expert Help Online",
+  title: "Ethical Academic Support, Tutoring & Proofreading Online",
   description: SITE.description,
   alternates: {
     canonical: SITE_URL,
@@ -22,33 +22,33 @@ export const metadata: Metadata = {
 const features = [
   {
     icon: "⚡",
-    title: "Instant Delivery",
-    desc: "Tight deadline? No stress. We deliver quality academic support within hours — even same-day for urgent requests.",
+    title: "Fast, Focused Feedback",
+    desc: "Share your draft or outline and get clear, structured comments aligned to your marking rubric and deadline.",
   },
   {
     icon: "🎓",
-    title: "PhD-Level Experts",
-    desc: "Our writers hold advanced degrees in 100+ subjects. Every assignment is handled by a subject-matter specialist.",
+    title: "Subject-Matter Tutors",
+    desc: "Work with specialists across 100+ university disciplines — from law and nursing to MBA, finance, and IT.",
   },
   {
     icon: "🔒",
-    title: "100% Confidential",
-    desc: "Your identity is never shared. We use bank-level encryption to protect your data and academic privacy.",
+    title: "Strictly Confidential",
+    desc: "Your personal details and drafts are kept private over encrypted HTTPS connections and never shared.",
   },
   {
     icon: "✅",
-    title: "Zero Plagiarism",
-    desc: "Every paper is original, checked with Turnitin before delivery. Your academic integrity stays intact.",
+    title: "Academic Integrity First",
+    desc: "Tutoring, proofreading, draft feedback, and citation coaching only — you always retain authorship of your work.",
   },
   {
     icon: "💬",
-    title: "24/7 Support",
-    desc: "Real humans, real help. Our support team is online around the clock to answer every question.",
+    title: "24/7 Student Support",
+    desc: "Friendly support around the clock across Australian (AEST/AEDT/AWST), UK, US, and international time zones.",
   },
   {
     icon: "💰",
-    title: "Best Price Match",
-    desc: "High quality doesn't mean high prices. Get expert academic support that won't drain your student budget.",
+    title: "Transparent Pricing",
+    desc: "See clear AUD, GBP, USD, CAD, NZD, and INR estimates upfront before booking a tutoring or feedback session.",
   },
 ];
 
@@ -96,28 +96,7 @@ const testimonials = [
   },
 ];
 
-const faqs = [
-  {
-    q: "Is using an assignment writing service academically ethical?",
-    a: "Our service provides academic support and reference material — similar to a tutor or study guide. We help students understand concepts and structure their work. It's your responsibility to use the work as a reference in accordance with your institution's policies.",
-  },
-  {
-    q: "How quickly can you deliver my assignment?",
-    a: "We offer delivery within 3 hours for urgent requests, all the way up to 2 weeks for complex dissertations. Our turnaround depends on assignment type and length. Contact us for exact timelines.",
-  },
-  {
-    q: "Is my information kept confidential?",
-    a: "Absolutely. We never share your personal details with anyone. Our platform uses SSL encryption and we have a strict no-disclosure policy with all our writers.",
-  },
-  {
-    q: "What if I'm not satisfied with the work?",
-    a: "We offer unlimited free revisions until you're happy. If we truly can't meet your requirements, we have a refund policy in place. Your satisfaction is our guarantee.",
-  },
-  {
-    q: "Do you cover all university levels?",
-    a: "Yes — from undergraduate to PhD level. We have specialist writers for every academic level and subject area.",
-  },
-];
+const faqs = HOMEPAGE_FAQS;
 
 export default async function HomePage() {
   // Fetch latest 3 post summaries (cached, no heavy content blobs)
@@ -277,26 +256,26 @@ export default async function HomePage() {
                       }}
                       aria-hidden="true"
                     />
-                    Trusted by 50,000+ Students
+                    Ethical Academic Support · You Keep Authorship
                   </span>
                 </div>
 
-                {/* Primary H1 with main keyword */}
+                {/* Primary H1 */}
                 <h1 className="hero-title">
-                  Top-Rated{" "}
-                  <span className="text-gradient">Assignment Writing</span>{" "}
-                  Service
+                  Ethical{" "}
+                  <span className="text-gradient">Academic Support</span>{" "}
+                  &amp; Tutoring
                 </h1>
 
                 <p className="hero-subtitle">
-                  Expert academic support for every subject, every deadline. Get
-                  plagiarism-free, high-quality work delivered by PhD writers — in
-                  hours, not days.
+                  Build stronger arguments and polish your own drafts with 1-on-1
+                  tutoring, essay feedback, proofreading, and referencing coaching
+                  (AGLC4, APA 7th, Harvard) — never completed work for submission.
                 </p>
 
                 <div className="hero-actions">
                   <Link href="/contact" className="btn btn-primary btn-lg">
-                    Order Assignment Help
+                    Book Tutoring or Feedback
                     <svg
                       width="16"
                       height="16"
@@ -309,16 +288,16 @@ export default async function HomePage() {
                       <path d="M5 12h14M12 5l7 7-7 7" />
                     </svg>
                   </Link>
-                  <Link href="/how-it-works" className="btn btn-outline btn-lg">
-                    How It Works
+                  <Link href="/countries/au" className="btn btn-outline btn-lg">
+                    Australia Support Hub
                   </Link>
                 </div>
 
                 <div className="hero-stats">
                   {[
-                    { value: SITE.trustStats.studentsShort, label: "Happy Students" },
-                    { value: SITE.trustStats.experts, label: "Subject Experts" },
-                    { value: SITE.trustStats.onTimeRate, label: "On-time Delivery" },
+                    { value: "24/7", label: "Student Support" },
+                    { value: "100+", label: "Subject Areas" },
+                    { value: "7+", label: "Citation Styles" },
                   ].map((s) => (
                     <div className="hero-stat" key={s.label}>
                       <span className="hero-stat-value">{s.value}</span>
@@ -327,7 +306,7 @@ export default async function HomePage() {
                   ))}
                 </div>
                 <p style={{ fontSize: "0.78rem", color: "var(--muted2)", marginTop: "8px" }}>
-                  {SITE.trustStats.rating} average student rating · {SITE.trustStats.updatedNote}
+                  International support line: {SITE.phone} · {SITE.trustStats.updatedNote}
                 </p>
               </div>
 
@@ -346,7 +325,7 @@ export default async function HomePage() {
                     </div>
                     <div>
                       <div style={{ color: "var(--lime)", fontSize: "0.9rem" }}>
-                        100% Original
+                        You Keep Authorship
                       </div>
                       <div
                         style={{
@@ -356,7 +335,7 @@ export default async function HomePage() {
                           fontFamily: "var(--font-body)",
                         }}
                       >
-                        Turnitin verified
+                        Ethical coaching only
                       </div>
                     </div>
                   </div>
@@ -369,7 +348,7 @@ export default async function HomePage() {
                     </div>
                     <div>
                       <div style={{ color: "var(--cyan)", fontSize: "0.9rem" }}>
-                        3hr Delivery
+                        24/7 Support
                       </div>
                       <div
                         style={{
@@ -379,7 +358,7 @@ export default async function HomePage() {
                           fontFamily: "var(--font-body)",
                         }}
                       >
-                        Urgent orders welcome
+                        AEST · AEDT · AWST
                       </div>
                     </div>
                   </div>
@@ -425,7 +404,7 @@ export default async function HomePage() {
                         gap: "8px",
                       }}
                     >
-                      {["Research", "Outline", "Writing", "Review"].map(
+                      {["Brief", "Outline", "Feedback", "Revise"].map(
                         (step, i) => (
                           <div
                             key={step}
@@ -531,7 +510,7 @@ export default async function HomePage() {
                           fontWeight: 600,
                         }}
                       >
-                        Expert assigned · Delivering in 2h 45m
+                        Tutor matched · Rubric review in progress
                       </span>
                     </div>
                   </div>
@@ -590,8 +569,9 @@ export default async function HomePage() {
                 <span className="text-gradient">Built Different</span>
               </h2>
               <p className="section-desc">
-                We're not another essay mill. We're a genuine academic support
-                service designed to help you understand, improve, and succeed.
+                We do not complete assessed work for submission. We help you
+                understand rubrics, strengthen analysis, polish your own drafts,
+                and cite sources accurately.
               </p>
             </div>
 
@@ -624,8 +604,8 @@ export default async function HomePage() {
             <div className="section-header center">
               <span className="badge">Simple Process</span>
               <h2 id="process-heading" className="section-title">
-                From Order to{" "}
-                <span style={{ color: "var(--lime)" }}>A-Grade</span> in 4 Steps
+                From Draft to{" "}
+                <span style={{ color: "var(--lime)" }}>Stronger Submission</span> in 4 Steps
               </h2>
             </div>
 
@@ -633,23 +613,23 @@ export default async function HomePage() {
               {[
                 {
                   n: "01",
-                  title: "Submit Your Brief",
-                  desc: "Tell us your subject, word count, deadline, and any specific requirements.",
+                  title: "Share Your Brief or Draft",
+                  desc: "Tell us your subject, rubric goals, referencing style, and deadline in our short 6-field form.",
                 },
                 {
                   n: "02",
-                  title: "Get Matched",
-                  desc: "We pair you with the most qualified expert for your subject instantly.",
+                  title: "Match With a Tutor",
+                  desc: "We pair you with a subject specialist familiar with your discipline and citation style.",
                 },
                 {
                   n: "03",
-                  title: "Expert Writes",
-                  desc: "Your writer crafts an original, well-researched piece just for you.",
+                  title: "Receive Feedback & Notes",
+                  desc: "Get structured coaching, margin comments, proofreading suggestions, and citation checks.",
                 },
                 {
                   n: "04",
-                  title: "Review & Download",
-                  desc: "Check the work, request revisions if needed, then download your final file.",
+                  title: "Revise Your Own Work",
+                  desc: "Apply the recommendations yourself so you learn the material and keep full authorship.",
                 },
               ].map((s) => (
                 <div className="step-card" key={s.n}>
@@ -740,10 +720,16 @@ export default async function HomePage() {
                   { href: "/law-assignment-writing-service", label: "Law Assignment & Legal Study Help" },
                   { href: "/countries/au", label: "Australia Academic Support Hub" },
                   { href: "/countries/au/tutoring", label: "Online Tutoring Australia" },
+                  { href: "/countries/au/academic-proofreading", label: "Academic Proofreading Australia" },
+                  { href: "/countries/au/essay-feedback", label: "Essay Draft Feedback Australia" },
                   { href: "/countries/au/referencing-help", label: "AGLC4 & APA 7 Referencing Help" },
+                  { href: "/countries/au/law-study-support", label: "Law Study Support Australia" },
+                  { href: "/countries/au/nursing-study-support", label: "Nursing Study Support Australia" },
                   { href: "/blog/how-to-write-a-law-essay-in-australia", label: "Law Essay Guide (Australia)" },
                   { href: "/blog/aglc-referencing-guide", label: "AGLC4 Referencing Guide" },
+                  { href: "/blog/apa-7-referencing-guide-australia", label: "APA 7th Referencing Guide (Australia)" },
                   { href: "/blog/how-to-structure-a-nursing-assignment", label: "Nursing Assignment Structure Guide" },
+                  { href: "/blog/academic-integrity-guide-australian-universities", label: "Academic Integrity Guide (Australia)" },
                 ].map((item) => (
                   <Link
                     key={item.href}
@@ -889,12 +875,12 @@ export default async function HomePage() {
           <div className="container">
             <div className="cta-card">
               <h2 id="cta-heading" className="cta-title">
-                Ready to Ace Your{" "}
-                <span className="text-gradient">Next Assignment?</span>
+                Ready for Feedback on{" "}
+                <span className="text-gradient">Your Next Draft?</span>
               </h2>
               <p className="cta-subtitle">
-                Join 50,000+ students who trust us for expert academic support.
-                Get started in under 2 minutes.
+                Book ethical 1-on-1 tutoring, proofreading, draft feedback, or
+                referencing coaching. You keep authorship of every submission.
               </p>
               <div
                 style={{
@@ -907,7 +893,7 @@ export default async function HomePage() {
                 }}
               >
                 <Link href="/contact" className="btn btn-primary btn-lg">
-                  Order Assignment Writing Help
+                  Book Tutoring or Feedback
                   <svg
                     width="16"
                     height="16"

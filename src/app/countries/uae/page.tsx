@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/countries/uae',
+    canonical: 'https://helpwithmyassignments.com/countries/uae',
   },
   openGraph: {
     title: 'Assignment Help in UAE – 24/7 Academic Writing Experts',
@@ -103,7 +103,7 @@ const structuredData = {
   "image": "https://helpwithmyassignments.com/images/uae/hero-uae-assignment-help.jpg",
   "priceRange": "AED",
   "telephone": "+971-50-123-4567",
-  "email": "help@helpassignments.ae",
+  "email": "help@helpwithmyassignments.com",
   "address": {
     "@type": "PostalAddress",
     "addressCountry": "AE",
@@ -126,8 +126,8 @@ const structuredData = {
     }
   ],
   "sameAs": [
-    "https://www.facebook.com/helpassignmentsuae",
-    "https://www.instagram.com/helpassignments_uae",
+    "https://www.facebook.com/helpwithmyassignments",
+    "https://www.instagram.com/helpwithmyassignments",
     "https://www.linkedin.com/company/helpwithmyassignments-uae"
   ],
   "hasOfferCatalog": {
@@ -167,17 +167,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "12453",
-    "bestRating": "5",
-    "worstRating": "1",
-    "itemReviewed": {
-      "@type": "Service",
-      "name": "Assignment Help UAE"
-    }
   }
 }
 
@@ -367,7 +356,7 @@ export default function UAETAssignmentHelpPage() {
                     </div>
                     <div className={styles.trustItem}>
                       <span className={styles.trustIcon}>✓</span>
-                      <span>Money Back Guarantee</span>
+                      <span>Transparent Support Policy</span>
                     </div>
                   </div>
                 </div>
@@ -481,7 +470,7 @@ export default function UAETAssignmentHelpPage() {
                 <div className={styles.featureIcon}>🔍</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Guarantee</h3>
                 <p className={styles.featureDescription}>
-                  Every assignment is written from scratch and checked with advanced plagiarism detection software. Free Turnitin report available on request.
+                  Every assignment is tailored as original study guidance and feedback and checked with advanced plagiarism detection software. Free Turnitin report available on request.
                 </p>
               </div>
               
@@ -709,8 +698,8 @@ export default function UAETAssignmentHelpPage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Free Revisions</span>
               </div>
             </div>

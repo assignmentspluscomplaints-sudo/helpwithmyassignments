@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/dissertation-writing-service',
+    canonical: 'https://helpwithmyassignments.com/dissertation-writing-service',
   },
   openGraph: {
     title: 'Dissertation Writing Services | Expert PhD Dissertation Help',
@@ -149,13 +149,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "2143",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 

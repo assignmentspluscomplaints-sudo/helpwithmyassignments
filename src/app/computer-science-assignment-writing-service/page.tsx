@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/computer-science-assignment-writing-service',
+    canonical: 'https://helpwithmyassignments.com/computer-science-assignment-writing-service',
   },
   openGraph: {
     title: 'Computer Science Assignment Writing Service | Expert CS Help',
@@ -149,13 +149,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "5234",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -197,7 +190,7 @@ const faqData = {
       "name": "Do you provide original, working code?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every programming assignment features original, working code written from scratch based on your requirements. We test all code to ensure it runs correctly and meets specifications. We never reuse or resell code, and we provide documentation and comments as needed."
+        "text": "Yes, every programming assignment features original, working code tailored as original study guidance and feedback based on your requirements. We test all code to ensure it runs correctly and meets specifications. We never reuse or resell code, and we provide documentation and comments as needed."
       }
     },
     {
@@ -593,7 +586,7 @@ export default function ComputerScienceAssignmentWritingServicePage() {
                 <div className={styles.featureIcon}>🔍</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Code</h3>
                 <p className={styles.featureDescription}>
-                  Every programming assignment is written from scratch. We never reuse or resell code. Originality guaranteed.
+                  Every programming assignment is tailored as original study guidance and feedback. We never reuse or resell code. Originality guaranteed.
                 </p>
               </div>
               
@@ -645,9 +638,9 @@ export default function ComputerScienceAssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, working code with documentation. Ready to submit and guaranteed to meet your requirements.
+                  Download your final, working code with documentation. designed to help you revise and align with your requirements.
                 </p>
               </div>
             </div>
@@ -727,7 +720,7 @@ export default function ComputerScienceAssignmentWritingServicePage() {
                   Do you provide original, working code?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every programming assignment features original, working code written from scratch based on your requirements. We test all code to ensure it runs correctly and meets specifications. We never reuse or resell code, and we provide documentation and comments as needed.
+                  Yes, every programming assignment features original, working code tailored as original study guidance and feedback based on your requirements. We test all code to ensure it runs correctly and meets specifications. We never reuse or resell code, and we provide documentation and comments as needed.
                 </p>
               </div>
               
@@ -789,8 +782,8 @@ export default function ComputerScienceAssignmentWritingServicePage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

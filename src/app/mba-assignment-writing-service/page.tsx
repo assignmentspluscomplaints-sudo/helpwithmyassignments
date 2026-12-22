@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/mba-assignment-writing-service',
+    canonical: 'https://helpwithmyassignments.com/mba-assignment-writing-service',
   },
   openGraph: {
     title: 'MBA Assignment Writing Service | Expert MBA Assignment Help',
@@ -87,7 +87,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/mba-assignment-writing-service",
   "name": "MBA Assignment Writing Service",
-  "description": "Professional MBA assignment help from qualified business professionals. Comprehensive assistance with marketing, finance, human resources, operations, strategy, business analytics, and all MBA disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to Harvard, APA, MLA, and other academic standards.",
+  "description": "Professional MBA assignment help from qualified business professionals. Comprehensive assistance with marketing, finance, human resources, operations, strategy, business analytics, and all MBA disciplines. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to Harvard, APA, MLA, and other academic standards.",
   "url": "https://helpwithmyassignments.com/mba-assignment-writing-service",
   "provider": {
     "@type": "Organization",
@@ -146,13 +146,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "5678",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -218,7 +211,7 @@ const faqData = {
       "name": "Is my MBA assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every MBA assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our business research is thorough and properly cited."
+        "text": "Yes, every MBA assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our business research is thorough and properly cited."
       }
     },
     {
@@ -394,7 +387,7 @@ export default function MBAAssignmentWritingServicePage() {
                 MBA Assignment <span className={styles.highlight}>Writing Service</span>
               </h1>
               <p className={styles.heroSubtitle}>
-                Need professional MBA assignment help? Our expert MBA writers provide comprehensive assistance with marketing, finance, HR, operations, strategy, and more. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to Harvard, APA, and other academic standards.
+                Need professional MBA assignment help? Our expert MBA writers provide comprehensive assistance with marketing, finance, HR, operations, strategy, and more. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to Harvard, APA, and other academic standards.
               </p>
               <div className={styles.heroCta}>
                 <Link href="#pricing" className={styles.primaryButton}>
@@ -564,7 +557,7 @@ export default function MBAAssignmentWritingServicePage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>100% Original Content</h3>
                 <p className={styles.featureDescription}>
-                  Every MBA assignment is crafted from scratch based on your requirements. We never resell or recycle papers. Free plagiarism report available.
+                  Every MBA assignment is tailored to your own brief and rubric based on your requirements. We keep every tutoring note and feedback report private. Referencing and citation-accuracy checks available.
                 </p>
               </div>
               
@@ -616,9 +609,9 @@ export default function MBAAssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished MBA assignment. It's ready to submit and guaranteed to meet your requirements and business school standards.
+                  Download your final, polished MBA assignment. It's designed to help you revise and align with your requirements and business school standards.
                 </p>
               </div>
             </div>
@@ -725,7 +718,7 @@ export default function MBAAssignmentWritingServicePage() {
                   Is my MBA assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every MBA assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our business research is thorough and properly cited.
+                  Yes, every MBA assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our business research is thorough and properly cited.
                 </p>
               </div>
               
@@ -760,8 +753,8 @@ export default function MBAAssignmentWritingServicePage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

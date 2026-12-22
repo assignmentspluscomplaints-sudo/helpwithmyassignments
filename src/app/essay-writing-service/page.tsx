@@ -9,7 +9,7 @@ import styles from './page.module.css'
 // SEO Metadata for Essay Writing Service Page
 export const metadata: Metadata = {
   title: 'Professional Essay Writing Service | Get Help from Expert Writers',
-  description: 'Need a compelling argumentative essay, reflective personal statement, or analytical literary analysis? Our essay writing services cover all types and formats. 100% original, plagiarism-free essays crafted from scratch. APA/MLA/Chicago style experts. 24/7 support.',
+  description: 'Need a compelling argumentative essay, reflective personal statement, or analytical literary analysis? Our essay writing services cover all types and formats. 100% original, plagiarism-free essays tailored to your own brief and rubric. APA/MLA/Chicago style experts. 24/7 support.',
   keywords: [
     'essay writing service',
     'professional essay writing',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/essay-writing-service',
+    canonical: 'https://helpwithmyassignments.com/essay-writing-service',
   },
   openGraph: {
     title: 'Professional Essay Writing Service | Expert Writers',
@@ -84,7 +84,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/essay-writing-service",
   "name": "Professional Essay Writing Service",
-  "description": "Need a compelling argumentative essay, a reflective personal statement, or an analytical literary analysis? Our essay writing services cover all types and formats. Each essay is crafted from scratch, follows your specific guidelines, and adheres to APA, MLA, or Chicago style.",
+  "description": "Need a compelling argumentative essay, a reflective personal statement, or an analytical literary analysis? Our essay writing services cover all types and formats. Each essay is tailored to your own brief and rubric, follows your specific guidelines, and adheres to APA, MLA, or Chicago style.",
   "url": "https://helpwithmyassignments.com/essay-writing-service",
   "provider": {
     "@type": "Organization",
@@ -136,13 +136,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "8754",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -200,7 +193,7 @@ const faqData = {
       "name": "Is my essay original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every essay is crafted from scratch based on your specific guidelines. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request."
+        "text": "Yes, every essay is tailored to your own brief and rubric based on your specific guidelines. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request."
       }
     },
     {
@@ -344,14 +337,14 @@ export default function EssayWritingServicePage() {
                 Professional <span className={styles.highlight}>Essay Writing Service</span>
               </h1>
               <p className={styles.heroSubtitle}>
-                Need a compelling argumentative essay, a reflective personal statement, or an analytical literary analysis? Our essay writing services cover all types and formats. Each essay is crafted from scratch, follows your specific guidelines, and adheres to APA, MLA, or Chicago style. Whether it's a 500-word college application essay or a 5000-word graduate-level analysis, we deliver excellence every time.
+                Need a compelling argumentative essay, a reflective personal statement, or an analytical literary analysis? Our essay writing services cover all types and formats. Each essay is tailored to your own brief and rubric, follows your specific guidelines, and adheres to APA, MLA, or Chicago style. Whether it's a 500-word college application essay or a 5000-word graduate-level analysis, we deliver excellence every time.
               </p>
               <div className={styles.heroCta}>
                 <Link href="#pricing" className={styles.primaryButton}>
                   View Pricing & Essay Types
                 </Link>
                 <Link href="/contact" className={styles.secondaryButton}>
-                  Order Your Essay Now
+                  Get Essay Feedback
                 </Link>
               </div>
               <div className={styles.stats}>
@@ -456,9 +449,9 @@ export default function EssayWritingServicePage() {
             <div className={styles.featuresGrid}>
               <div className={styles.featureCard}>
                 <div className={styles.featureIcon}>📝</div>
-                <h3 className={styles.featureTitle}>Crafted From Scratch</h3>
+                <h3 className={styles.featureTitle}>tailored to your own brief and rubric</h3>
                 <p className={styles.featureDescription}>
-                  Every essay is written from scratch based on your specific guidelines. We never resell or recycle papers.
+                  Every essay is tailored as original study guidance and feedback based on your specific guidelines. We keep every tutoring note and feedback report private.
                 </p>
               </div>
               
@@ -542,9 +535,9 @@ export default function EssayWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Download & Submit</h3>
+                <h3 className={styles.stepTitle}>Review & Apply Feedback</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished essay. It's ready to submit and guaranteed to meet your requirements.
+                  Download your final, polished essay. It's designed to help you revise and align with your requirements.
                 </p>
               </div>
             </div>
@@ -594,7 +587,7 @@ export default function EssayWritingServicePage() {
                   Is my essay original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every essay is crafted from scratch based on your specific guidelines. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request.
+                  Yes, every essay is tailored to your own brief and rubric based on your specific guidelines. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request.
                 </p>
               </div>
               
@@ -631,15 +624,15 @@ export default function EssayWritingServicePage() {
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
-                  Order Your Essay Now
+                  Get Essay Feedback
                 </Link>
                 <Link href="/pricing" className={styles.ctaSecondary}>
                   View Pricing
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/engineering-assignment-help',
+    canonical: 'https://helpwithmyassignments.com/engineering-assignment-writing-service',
   },
   openGraph: {
     title: 'Engineering Assignment Help | Expert Engineering Assignment Writing Service',
@@ -151,13 +151,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "5234",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -223,7 +216,7 @@ const faqData = {
       "name": "Is my engineering assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every engineering assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All calculations and solutions are original."
+        "text": "Yes, every engineering assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All calculations and solutions are original."
       }
     },
     {
@@ -584,7 +577,7 @@ export default function EngineeringAssignmentHelpPage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Work</h3>
                 <p className={styles.featureDescription}>
-                  Every engineering assignment is crafted from scratch based on your requirements. All calculations, solutions, and text are original. Free plagiarism report available.
+                  Every engineering assignment is tailored to your own brief and rubric based on your requirements. All calculations, solutions, and text are original. Referencing and citation-accuracy checks available.
                 </p>
               </div>
             </div>
@@ -628,9 +621,9 @@ export default function EngineeringAssignmentHelpPage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished engineering assignment with all components. Ready to submit and guaranteed to meet your requirements.
+                  Download your final, polished engineering assignment with all components. designed to help you revise and align with your requirements.
                 </p>
               </div>
             </div>
@@ -737,7 +730,7 @@ export default function EngineeringAssignmentHelpPage() {
                   Is my engineering assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every engineering assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All calculations and solutions are original.
+                  Yes, every engineering assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All calculations and solutions are original.
                 </p>
               </div>
               
@@ -772,8 +765,8 @@ export default function EngineeringAssignmentHelpPage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

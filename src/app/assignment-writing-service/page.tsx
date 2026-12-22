@@ -91,7 +91,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/assignment-writing-service",
   "name": "Assignment Writing Service",
-  "description": "Professional assignment help from qualified experts. Comprehensive assistance with essays, research papers, dissertations, case studies, and all academic assignments across every subject. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to required formatting styles.",
+  "description": "Professional assignment help from qualified experts. Comprehensive assistance with essays, research papers, dissertations, case studies, and all academic assignments across every subject. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to required formatting styles.",
   "url": "https://helpwithmyassignments.com/assignment-writing-service",
   "provider": {
     "@type": "Organization",
@@ -150,13 +150,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "8765",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -190,7 +183,7 @@ const faqData = {
       "name": "What types of assignments do you write?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We write all types of academic assignments including essays, research papers, dissertations, theses, case studies, coursework, homework, lab reports, presentations, term papers, capstone projects, literature reviews, annotated bibliographies, reflective journals, and more across all subjects and academic levels."
+        "text": "We support students with guidance, feedback, and proofreading across essays, research papers, dissertations, theses, case studies, coursework, homework, lab reports, presentations, term papers, capstone projects, literature reviews, annotated bibliographies, reflective journals, and more across all subjects and academic levels."
       }
     },
     {
@@ -214,7 +207,7 @@ const faqData = {
       "name": "Do you provide plagiarism-free work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request."
+        "text": "Yes, every assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request."
       }
     },
     {
@@ -349,7 +342,7 @@ const features = [
   },
   {
     title: "100% Original Content",
-    description: "Every assignment is written from scratch. Free plagiarism report included with every order.",
+    description: "Every assignment is tailored as original study guidance and feedback. Clear referencing and academic-integrity checks included.",
     icon: "✅"
   },
   {
@@ -420,14 +413,14 @@ export default function AssignmentWritingServicePage() {
                 Professional <span className={styles.highlight}>Assignment Writing Service</span>
               </h1>
               <p className={styles.heroSubtitle}>
-                Need expert help with your academic assignments? Our professional assignment writing service provides comprehensive assistance with essays, research papers, dissertations, case studies, and more across all subjects. Each assignment is <strong>crafted from scratch, thoroughly researched, and meticulously formatted</strong> to meet your specific requirements.
+                Need expert help with your academic assignments? Our professional assignment writing service provides comprehensive assistance with essays, research papers, dissertations, case studies, and more across all subjects. Each assignment is <strong>tailored to your own brief and rubric, thoroughly researched, and meticulously formatted</strong> to meet your specific requirements.
               </p>
               <div className={styles.heroCta}>
                 <Link href="#pricing" className={styles.primaryButton}>
                   Explore Our Services
                 </Link>
                 <Link href="/contact" className={styles.secondaryButton}>
-                  Order Your Assignment
+                  Book Tutoring or Feedback
                 </Link>
               </div>
               <div className={styles.stats}>
@@ -694,9 +687,9 @@ export default function AssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Download & Submit</h3>
+                <h3 className={styles.stepTitle}>Review & Apply Feedback</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished assignment. It's ready to submit and guaranteed to meet your requirements and academic standards.
+                  Download your final, polished assignment. It's designed to help you revise and align with your requirements and academic standards.
                 </p>
               </div>
             </div>
@@ -766,7 +759,7 @@ export default function AssignmentWritingServicePage() {
                   What types of assignments do you write?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  We write all types of academic assignments including essays, research papers, dissertations, theses, case studies, coursework, homework, lab reports, presentations, term papers, capstone projects, literature reviews, annotated bibliographies, reflective journals, and more across all subjects and academic levels.
+                  We support students with guidance, feedback, and proofreading across essays, research papers, dissertations, theses, case studies, coursework, homework, lab reports, presentations, term papers, capstone projects, literature reviews, annotated bibliographies, reflective journals, and more across all subjects and academic levels.
                 </p>
               </div>
               
@@ -793,7 +786,7 @@ export default function AssignmentWritingServicePage() {
                   Do you provide plagiarism-free work?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request.
+                  Yes, every assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request.
                 </p>
               </div>
               
@@ -830,15 +823,15 @@ export default function AssignmentWritingServicePage() {
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
-                  Order Your Assignment Now
+                  Book Tutoring or Feedback
                 </Link>
                 <Link href="#pricing" className={styles.ctaSecondary}>
                   View Assignment Types
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Revisions</span>
               </div>
             </div>

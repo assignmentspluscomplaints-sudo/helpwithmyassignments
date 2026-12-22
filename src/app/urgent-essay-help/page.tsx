@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/urgent-essay-help',
+    canonical: 'https://helpwithmyassignments.com/urgent-essay-help',
   },
   openGraph: {
     title: 'Urgent Essay Helper | 3-Hour Essay Writing Service',
@@ -142,13 +142,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "ratingCount": "4567",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 

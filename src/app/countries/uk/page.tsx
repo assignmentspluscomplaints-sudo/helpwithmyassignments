@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'UK Essay Writing Services | Trusted Academic Help for British Students',
     description: '🏆 Britain\'s most trusted academic writing service. Expert help for essays, assignments, dissertations, and more. Get top grades with our UK-based PhD writers.',
-    url: 'https://yourwebsite.com/countries/uk',
+    url: 'https://helpwithmyassignments.com/countries/uk',
     siteName: 'UK Academic Writing Services',
     locale: 'en_GB',
     images: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     creator: '@ukacademichelp',
   },
   alternates: {
-    canonical: '/countries/uk',
+    canonical: 'https://helpwithmyassignments.com/countries/uk',
     languages: {
       'en-GB': '/countries/uk',
     },
@@ -68,9 +68,9 @@ const structuredData = {
   '@type': 'ProfessionalService',
   name: 'UK Academic Writing Services',
   description: 'Premium academic writing services for UK students. Expert help from British qualified writers across all UK universities.',
-  url: 'https://yourwebsite.com/countries/uk',
-  logo: 'https://yourwebsite.com/images/uk/logo.png',
-  image: 'https://yourwebsite.com/images/uk/hero-uk-academic-help.jpg',
+  url: 'https://helpwithmyassignments.com/countries/uk',
+  logo: 'https://helpwithmyassignments.com/images/uk/logo.png',
+  image: 'https://helpwithmyassignments.com/images/uk/hero-uk-academic-help.jpg',
   priceRange: '££',
   telephone: '+44-20-1234-5678',
   email: 'help@ukacademicwriting.co.uk',
@@ -130,18 +130,7 @@ const structuredData = {
         },
       },
     ],
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '12754',
-    bestRating: '5',
-    worstRating: '1',
-    itemReviewed: {
-      '@type': 'Service',
-      name: 'UK Academic Writing Service',
-    },
-  },
+  }
 }
 
 const breadcrumbData = {
@@ -152,13 +141,13 @@ const breadcrumbData = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://yourwebsite.com',
+      item: 'https://helpwithmyassignments.com',
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'United Kingdom',
-      item: 'https://yourwebsite.com/countries/uk',
+      item: 'https://helpwithmyassignments.com/countries/uk',
     },
   ],
 }
@@ -590,7 +579,7 @@ export default function UKPage() {
               </div>
               <div className={styles.ctaTrust}>
                 <span>100% Money-Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Free Revisions</span>
               </div>
             </div>

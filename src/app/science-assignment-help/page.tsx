@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/science-assignment-help',
+    canonical: 'https://helpwithmyassignments.com/science-assignment-help',
   },
   openGraph: {
     title: 'Science Assignment Help | Expert Science Assignment Writing Service',
@@ -90,7 +90,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/science-assignment-help",
   "name": "Science Assignment Help",
-  "description": "Professional science assignment help from qualified scientists. Comprehensive assistance with biology, chemistry, physics, environmental science, and all scientific disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to academic standards including APA, MLA, and scientific formatting.",
+  "description": "Professional science assignment help from qualified scientists. Comprehensive assistance with biology, chemistry, physics, environmental science, and all scientific disciplines. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to academic standards including APA, MLA, and scientific formatting.",
   "url": "https://helpwithmyassignments.com/science-assignment-help",
   "provider": {
     "@type": "Organization",
@@ -149,13 +149,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "3987",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -221,7 +214,7 @@ const faqData = {
       "name": "Is my science assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every science assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All scientific content is original and properly cited."
+        "text": "Yes, every science assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All scientific content is original and properly cited."
       }
     },
     {
@@ -560,7 +553,7 @@ export default function ScienceAssignmentHelpPage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Content</h3>
                 <p className={styles.featureDescription}>
-                  Every science assignment is crafted from scratch. All content is original and properly cited. Free plagiarism report available.
+                  Every science assignment is tailored to your own brief and rubric. All content is original and properly cited. Referencing and citation-accuracy checks available.
                 </p>
               </div>
               
@@ -612,9 +605,9 @@ export default function ScienceAssignmentHelpPage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished science assignment with all components. Ready to submit and guaranteed to meet your requirements.
+                  Download your final, polished science assignment with all components. designed to help you revise and align with your requirements.
                 </p>
               </div>
             </div>
@@ -721,7 +714,7 @@ export default function ScienceAssignmentHelpPage() {
                   Is my science assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every science assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All scientific content is original and properly cited.
+                  Yes, every science assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All scientific content is original and properly cited.
                 </p>
               </div>
               
@@ -756,8 +749,8 @@ export default function ScienceAssignmentHelpPage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

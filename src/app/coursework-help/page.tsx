@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/coursework-help',
+    canonical: 'https://helpwithmyassignments.com/coursework-help',
   },
   openGraph: {
     title: 'Coursework Writing Services | Online Coursework Help',
@@ -151,13 +151,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "4125",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 

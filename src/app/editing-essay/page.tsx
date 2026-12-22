@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/editing-essay',
+    canonical: 'https://helpwithmyassignments.com/editing-essay',
   },
   openGraph: {
     title: 'Editing & Proofreading for Essays | Professional Essay Editing Service',
@@ -143,13 +143,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "3124",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 

@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/finance-assignment-writing-service',
+    canonical: 'https://helpwithmyassignments.com/finance-assignment-writing-service',
   },
   openGraph: {
     title: 'Finance Assignment Writing Service | Expert Finance Assignment Help',
@@ -88,7 +88,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/finance-assignment-writing-service",
   "name": "Finance Assignment Writing Service",
-  "description": "Professional finance assignment help from qualified finance professionals. Comprehensive assistance with corporate finance, investments, financial markets, accounting, derivatives, portfolio management, risk management, financial modeling, and all finance disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to academic standards.",
+  "description": "Professional finance assignment help from qualified finance professionals. Comprehensive assistance with corporate finance, investments, financial markets, accounting, derivatives, portfolio management, risk management, financial modeling, and all finance disciplines. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to academic standards.",
   "url": "https://helpwithmyassignments.com/finance-assignment-writing-service",
   "provider": {
     "@type": "Organization",
@@ -147,13 +147,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "4876",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -219,7 +212,7 @@ const faqData = {
       "name": "Is my finance assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every finance assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All calculations and analysis are original."
+        "text": "Yes, every finance assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All calculations and analysis are original."
       }
     },
     {
@@ -571,7 +564,7 @@ export default function FinanceAssignmentWritingServicePage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Work</h3>
                 <p className={styles.featureDescription}>
-                  Every finance assignment is crafted from scratch. All calculations, analysis, and text are original. Free plagiarism report available.
+                  Every finance assignment is tailored to your own brief and rubric. All calculations, analysis, and text are original. Referencing and citation-accuracy checks available.
                 </p>
               </div>
               
@@ -623,9 +616,9 @@ export default function FinanceAssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished finance assignment with all calculations, explanations, and references. Ready to submit.
+                  Download your final, polished finance assignment with all calculations, explanations, and references. ready for you to learn from and apply.
                 </p>
               </div>
             </div>
@@ -732,7 +725,7 @@ export default function FinanceAssignmentWritingServicePage() {
                   Is my finance assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every finance assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All calculations and analysis are original.
+                  Yes, every finance assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All calculations and analysis are original.
                 </p>
               </div>
               
@@ -767,8 +760,8 @@ export default function FinanceAssignmentWritingServicePage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

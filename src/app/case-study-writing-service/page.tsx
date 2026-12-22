@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/case-study-writing-service',
+    canonical: 'https://helpwithmyassignments.com/case-study-writing-service',
   },
   openGraph: {
     title: 'Case Study Writing Service | Expert Case Study Help',
@@ -149,13 +149,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "3456",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -604,7 +597,7 @@ export default function CaseStudyWritingServicePage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>Perfect Citations</h3>
                 <p className={styles.featureDescription}>
-                  All sources are properly cited in your required style with flawless in-text citations and reference lists. Free plagiarism report available.
+                  All sources are properly cited in your required style with flawless in-text citations and reference lists. Referencing and citation-accuracy checks available.
                 </p>
               </div>
             </div>

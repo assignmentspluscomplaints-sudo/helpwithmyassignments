@@ -10,6 +10,7 @@ import {
   stripHtml,
 } from "@/lib/posts";
 import { SITE, SITE_URL } from "@/lib/siteConfig";
+import { isIndexableGuideSlug, RELATED_GUIDE_MAP } from "@/lib/seoPolicy";
 
 export const dynamic = "force-dynamic";
 
@@ -31,11 +32,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `${SITE_URL}${post.coverImage}`
     : SITE.imageUrl;
 
+  const isGuide = isIndexableGuideSlug(post.slug);
+
   return {
     title,
     description,
-    keywords: post.focusKw ? [post.focusKw, post.category || "Assignment Help"] : undefined,
+    keywords: post.focusKw ? [post.focusKw, post.category || "Academic Support"] : undefined,
     alternates: { canonical },
+    robots: isGuide
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
       title,
       description,
@@ -130,13 +136,15 @@ export default async function BlogPostPage({ params }: Props) {
   const categoryLabel = post.category || "General";
   const allPosts = await getPublishedPosts();
   const related = allPosts
-    .filter((p) => p.slug !== post.slug && (p.category || "General") === categoryLabel)
+    .filter((p) => p.slug !== post.slug && isIndexableGuideSlug(p.slug))
     .slice(0, 3);
 
   const displayRelated =
     related.length > 0
       ? related
       : allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+  const mappedRelatedGuide = RELATED_GUIDE_MAP[post.slug];
 
   const date = new Date(post.createdAt).toLocaleDateString("en-US", {
     year: "numeric",
@@ -385,6 +393,11 @@ export default async function BlogPostPage({ params }: Props) {
                     <Link href={ctx.auHref} className="btn btn-outline btn-sm">
                       {ctx.auLabel} →
                     </Link>
+                    {mappedRelatedGuide && (
+                      <Link href={mappedRelatedGuide.href} className="btn btn-outline btn-sm">
+                        Read: {mappedRelatedGuide.label} →
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import BlogCard from "@/components/BlogCard";
 import { getPublishedPostSummaries } from "@/lib/posts";
 import { SITE, SITE_URL } from "@/lib/siteConfig";
+import { isIndexableGuideSlug } from "@/lib/seoPolicy";
 
 export const revalidate = 60;
 
@@ -38,6 +39,8 @@ export default async function BlogPage({
   ];
 
   const posts = await getPublishedPostSummaries({ category, query });
+  const featuredGuides = posts.filter((p) => isIndexableGuideSlug(p.slug));
+  const archivePosts = posts.filter((p) => !isIndexableGuideSlug(p.slug));
 
   const blogJsonLd = {
     "@context": "https://schema.org",
@@ -46,9 +49,9 @@ export default async function BlogPage({
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/blog#webpage`,
         url: `${SITE_URL}/blog`,
-        name: `Blog & Study Guides | ${SITE.name}`,
+        name: `Study Guides & Blog | ${SITE.name}`,
         description:
-          "Free guides, tips, and strategies from expert academics to help you write better, study smarter, and achieve HD+ grades.",
+          "Practical study guides on AGLC4, APA 7th, Australian law essays, nursing structure, MBA case studies, academic integrity, and draft revision.",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         inLanguage: "en",
       },
@@ -57,14 +60,14 @@ export default async function BlogPage({
         "@id": `${SITE_URL}/blog#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 2, name: "Study Guides & Blog", item: `${SITE_URL}/blog` },
         ],
       },
       {
         "@type": "ItemList",
-        "@id": `${SITE_URL}/blog#posts`,
-        name: "Published Blog Articles",
-        itemListElement: posts.map((post, index) => ({
+        "@id": `${SITE_URL}/blog#guides`,
+        name: "Featured Study Guides",
+        itemListElement: featuredGuides.map((post, index) => ({
           "@type": "ListItem",
           position: index + 1,
           url: `${SITE_URL}/blog/${post.slug}`,
@@ -181,13 +184,61 @@ export default async function BlogPage({
             </p>
           )}
 
-          {/* Posts grid */}
+          {/* Featured Study Guides + Assessment Brief Archive */}
           {posts.length > 0 ? (
-            <div className="grid-3">
-              {posts.map((post) => (
-                <BlogCard key={`${post.slug}-${post.id}`} {...post} />
-              ))}
-            </div>
+            <>
+              {featuredGuides.length > 0 && (
+                <section aria-labelledby="featured-guides-heading" style={{ marginBottom: "56px" }}>
+                  <h2
+                    id="featured-guides-heading"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      fontSize: "1.65rem",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    Featured Study &amp; Referencing Guides
+                  </h2>
+                  <p style={{ color: "var(--muted)", marginBottom: "24px", fontSize: "0.95rem" }}>
+                    Original guides covering AGLC4, APA 7th, Australian law essays, nursing structure, MBA case studies, academic integrity, and draft revision.
+                  </p>
+                  <div className="grid-3">
+                    {featuredGuides.map((post) => (
+                      <BlogCard key={`${post.slug}-${post.id}`} {...post} />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {archivePosts.length > 0 && (
+                <section
+                  aria-labelledby="archive-posts-heading"
+                  style={{
+                    paddingTop: featuredGuides.length > 0 ? "40px" : 0,
+                    borderTop: featuredGuides.length > 0 ? "1px solid var(--border)" : "none",
+                  }}
+                >
+                  <h2
+                    id="archive-posts-heading"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      fontSize: "1.4rem",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    Unit &amp; Assessment Brief Archive
+                  </h2>
+                  <p style={{ color: "var(--muted)", marginBottom: "24px", fontSize: "0.9rem" }}>
+                    Historical course-brief summaries retained for student reference.
+                  </p>
+                  <div className="grid-3">
+                    {archivePosts.map((post) => (
+                      <BlogCard key={`${post.slug}-${post.id}`} {...post} />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
           ) : (
             <div
               style={{

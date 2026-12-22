@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/nursing-assignment-writing-service',
+    canonical: 'https://helpwithmyassignments.com/nursing-assignment-writing-service',
   },
   openGraph: {
     title: 'Nursing Assignment Writing Service | Expert Nursing Assignment Help',
@@ -86,7 +86,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/nursing-assignment-writing-service",
   "name": "Nursing Assignment Writing Service",
-  "description": "Professional nursing assignment help from qualified nursing professionals. Comprehensive assistance with fundamentals of nursing, medical-surgical nursing, pediatric nursing, mental health nursing, community health nursing, and all nursing disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to APA 7th edition and other academic standards.",
+  "description": "Professional nursing assignment help from qualified nursing professionals. Comprehensive assistance with fundamentals of nursing, medical-surgical nursing, pediatric nursing, mental health nursing, community health nursing, and all nursing disciplines. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to APA 7th edition and other academic standards.",
   "url": "https://helpwithmyassignments.com/nursing-assignment-writing-service",
   "provider": {
     "@type": "Organization",
@@ -145,13 +145,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "4128",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -217,7 +210,7 @@ const faqData = {
       "name": "Is my nursing assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every nursing assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our nursing research is thorough and properly cited."
+        "text": "Yes, every nursing assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our nursing research is thorough and properly cited."
       }
     },
     {
@@ -369,7 +362,7 @@ export default function NursingAssignmentWritingServicePage() {
                 Nursing Assignment <span className={styles.highlight}>Writing Service</span>
               </h1>
               <p className={styles.heroSubtitle}>
-                Need professional nursing assignment help? Our expert nursing writers provide comprehensive assistance with fundamentals, medical-surgical, pediatric, mental health, community health, and more. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to APA 7th edition standards.
+                Need professional nursing assignment help? Our expert nursing writers provide comprehensive assistance with fundamentals, medical-surgical, pediatric, mental health, community health, and more. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to APA 7th edition standards.
               </p>
               <div className={styles.heroCta}>
                 <Link href="#pricing" className={styles.primaryButton}>
@@ -518,7 +511,7 @@ export default function NursingAssignmentWritingServicePage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>100% Original Content</h3>
                 <p className={styles.featureDescription}>
-                  Every nursing assignment is crafted from scratch based on your requirements. We never resell or recycle papers. Free plagiarism report available.
+                  Every nursing assignment is tailored to your own brief and rubric based on your requirements. We keep every tutoring note and feedback report private. Referencing and citation-accuracy checks available.
                 </p>
               </div>
               
@@ -570,9 +563,9 @@ export default function NursingAssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished nursing assignment. It's ready to submit and guaranteed to meet your requirements and academic standards.
+                  Download your final, polished nursing assignment. It's designed to help you revise and align with your requirements and academic standards.
                 </p>
               </div>
             </div>
@@ -679,7 +672,7 @@ export default function NursingAssignmentWritingServicePage() {
                   Is my nursing assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every nursing assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our nursing research is thorough and properly cited.
+                  Yes, every nursing assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. Our nursing research is thorough and properly cited.
                 </p>
               </div>
               
@@ -714,8 +707,8 @@ export default function NursingAssignmentWritingServicePage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

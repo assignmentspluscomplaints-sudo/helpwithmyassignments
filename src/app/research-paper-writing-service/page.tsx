@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/research-paper-writing-service',
+    canonical: 'https://helpwithmyassignments.com/research-paper-writing-service',
   },
   openGraph: {
     title: 'Research Paper Writing Services | Expert Academic Research Help',
@@ -151,13 +151,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "3678",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -656,7 +649,7 @@ export default function ResearchPaperWritingServicePage() {
                 <div className={styles.stepNumber}>4</div>
                 <h3 className={styles.stepTitle}>Receive Your Final Paper</h3>
                 <p className={styles.stepDescription}>
-                  Download your completed research paper, perfectly formatted and ready to submit. All sources are properly cited and verified.
+                  Download your completed research paper, perfectly formatted and ready for you to learn from and apply. All sources are properly cited and verified.
                 </p>
               </div>
             </div>

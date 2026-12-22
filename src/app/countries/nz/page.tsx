@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   creator: 'AssignmentsPlus New Zealand',
   publisher: 'AssignmentsPlus Academic Services',
   alternates: {
-    canonical: '/countries/nz',
+    canonical: 'https://helpwithmyassignments.com/countries/nz',
   },
   openGraph: {
     title: 'Assignment Help in New Zealand | Online Assignment Writing Service NZ',
@@ -106,14 +106,7 @@ const structuredData = {
       opens: '00:00',
       closes: '23:59',
     },
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '8247',
-    bestRating: '5',
-    worstRating: '1',
-  },
+  ]
 }
 
 const faqData = {

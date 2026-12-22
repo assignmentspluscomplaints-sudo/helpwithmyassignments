@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: `%s | ${SITE.name}`,
-    default: `${SITE.name} | Expert Academic Writing Service`,
+    default: `${SITE.name} | Ethical Academic Support, Tutoring & Proofreading`,
   },
   description: SITE.description,
   keywords: [
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${SITE.name} | Expert Academic Writing Service`,
+    title: `${SITE.name} | Ethical Academic Support, Tutoring & Proofreading`,
     description: SITE.description,
     url: SITE_URL,
     siteName: SITE.name,
@@ -111,7 +111,7 @@ export const metadata: Metadata = {
         url: "/logo.png",
         width: 512,
         height: 512,
-        alt: `${SITE.name} - Expert Academic Writing Service`,
+        alt: `${SITE.name} - Ethical Academic Support & Tutoring`,
       },
     ],
     locale: "en_US",
@@ -119,27 +119,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} | Expert Academic Writing Service`,
+    title: `${SITE.name} | Ethical Academic Support, Tutoring & Proofreading`,
     description: SITE.description,
     images: ["/logo.png"],
     creator: "@helpwithmyassignments",
     site: "@helpwithmyassignments",
   },
   alternates: {
-    canonical: SITE_URL,
     types: {
       "application/rss+xml": `${SITE_URL}/rss.xml`,
       "text/markdown": `${SITE_URL}/index.md`,
-    },
-    languages: {
-      "x-default": SITE_URL,
-      "en-US": `${SITE_URL}/countries/us`,
-      "en-AU": `${SITE_URL}/countries/au`,
-      "en-GB": `${SITE_URL}/countries/uk`,
-      "en-CA": `${SITE_URL}/countries/ca`,
-      "en-NZ": `${SITE_URL}/countries/nz`,
-      "en-AE": `${SITE_URL}/countries/uae`,
-      "en-IN": `${SITE_URL}/countries/in`,
     },
   },
   ...(Object.keys(verification).length > 0 ? { verification } : {}),

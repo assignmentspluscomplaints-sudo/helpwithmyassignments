@@ -149,7 +149,19 @@ const auGuides = [
     href: "/blog/how-to-structure-a-nursing-assignment",
     category: "Nursing",
     title: "How to Structure a Nursing Assignment Using Clinical Evidence",
-    desc: "How to align care plans, Gibb's reflective cycles, and literature reviews with Australian marking rubrics.",
+    desc: "How to align care plans, Gibbs' reflective cycle, and literature reviews with Australian marking rubrics.",
+  },
+  {
+    href: "/blog/apa-7-referencing-guide-australia",
+    category: "Referencing",
+    title: "APA 7th Referencing Guide for Australian University Students",
+    desc: "Practical rules for in-text citations, corporate authors, clinical guidelines, and reference lists.",
+  },
+  {
+    href: "/blog/academic-integrity-guide-australian-universities",
+    category: "Academic Integrity",
+    title: "Academic Integrity Guide for Australian Universities",
+    desc: "Clear guide on ethical tutoring, proofreading boundaries, referencing, and responsible AI disclosures.",
   },
 ];
 
@@ -238,13 +250,6 @@ const jsonLd = {
       },
       telephone: SITE.phone,
       email: SITE.supportEmail,
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: SITE.rating.ratingValue,
-        reviewCount: SITE.rating.reviewCount,
-        bestRating: SITE.rating.bestRating,
-        worstRating: SITE.rating.worstRating,
-      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Australian Academic Support Services",
@@ -335,22 +340,22 @@ export default function AustralianHomePage() {
 
                   <div className={styles.heroStats}>
                     <div className={styles.statItem}>
-                      <span className={styles.statNumber}>{SITE.trustStats.studentsShort}</span>
-                      <span className={styles.statLabel}>Students Supported</span>
+                      <span className={styles.statNumber}>24/7</span>
+                      <span className={styles.statLabel}>AEST / AWST Support</span>
                     </div>
                     <div className={styles.statDivider}></div>
                     <div className={styles.statItem}>
-                      <span className={styles.statNumber}>{SITE.trustStats.experts}</span>
-                      <span className={styles.statLabel}>Subject Specialists</span>
+                      <span className={styles.statNumber}>100+</span>
+                      <span className={styles.statLabel}>Subject Areas</span>
                     </div>
                     <div className={styles.statDivider}></div>
                     <div className={styles.statItem}>
-                      <span className={styles.statNumber}>{SITE.trustStats.rating}</span>
-                      <span className={styles.statLabel}>Student Rating</span>
+                      <span className={styles.statNumber}>7+</span>
+                      <span className={styles.statLabel}>Citation Styles</span>
                     </div>
                   </div>
                   <p style={{ fontSize: "0.78rem", color: "var(--muted2)", marginTop: "-14px" }}>
-                    {SITE.trustStats.onTimeRate} on-time feedback delivery · {SITE.trustStats.updatedNote}
+                    International support line (English, 24/7 AEST/AEDT/AWST) · {SITE.trustStats.updatedNote}
                   </p>
 
                   <div className={styles.heroCta}>
@@ -601,13 +606,13 @@ export default function AustralianHomePage() {
                 Get Ethical Feedback on Your Next Draft
               </h2>
               <p className={styles.ctaText}>
-                Join {SITE.trustStats.students} students supported worldwide by{" "}
-                {SITE.trustStats.experts} subject specialists. International &amp; AU
-                Support Line (24/7 AEST/AEDT): {SITE.phone}.
+                Book ethical tutoring, draft feedback, proofreading, or AGLC4/APA 7
+                referencing coaching. International Support Line (24/7 AEST/AEDT/AWST):{" "}
+                {SITE.phone}.
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
-                  Request Support
+                  Book Tutoring or Feedback
                 </Link>
                 <a href={SITE.phoneHref} className={styles.ctaSecondary}>
                   Call {SITE.phone}
@@ -615,7 +620,7 @@ export default function AustralianHomePage() {
               </div>
               <div className={styles.ctaTrust}>
                 <span>✓ You Retain Full Authorship</span>
-                <span>✓ {SITE.trustStats.onTimeRate} On-Time Feedback</span>
+                <span>✓ Ethical Proofreading &amp; Feedback</span>
                 <span>✓ {SITE.trustStats.updatedNote}</span>
               </div>
             </div>

@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/medical-assignment-writing-service',
+    canonical: 'https://helpwithmyassignments.com/medical-assignment-writing-service',
   },
   openGraph: {
     title: 'Medical Assignment Writing Service | Expert Medical Assignment Help',
@@ -90,7 +90,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/medical-assignment-writing-service",
   "name": "Medical Assignment Writing Service",
-  "description": "Professional medical assignment help from qualified healthcare professionals. Comprehensive assistance with nursing, medicine, pharmacology, anatomy, physiology, pathology, and all medical disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to medical writing standards including AMA, APA, and Vancouver citation styles.",
+  "description": "Professional medical assignment help from qualified healthcare professionals. Comprehensive assistance with nursing, medicine, pharmacology, anatomy, physiology, pathology, and all medical disciplines. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to medical writing standards including AMA, APA, and Vancouver citation styles.",
   "url": "https://helpwithmyassignments.com/medical-assignment-writing-service",
   "provider": {
     "@type": "Organization",
@@ -149,13 +149,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "4123",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -221,7 +214,7 @@ const faqData = {
       "name": "Is my medical assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every medical assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All medical content is accurate and properly cited from reputable sources."
+        "text": "Yes, every medical assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All medical content is accurate and properly cited from reputable sources."
       }
     },
     {
@@ -605,7 +598,7 @@ export default function MedicalAssignmentWritingServicePage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Work</h3>
                 <p className={styles.featureDescription}>
-                  Every medical assignment is crafted from scratch. All content is original and properly cited. Free plagiarism report available.
+                  Every medical assignment is tailored to your own brief and rubric. All content is original and properly cited. Referencing and citation-accuracy checks available.
                 </p>
               </div>
             </div>
@@ -649,9 +642,9 @@ export default function MedicalAssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished medical assignment. Ready to submit and guaranteed to meet your requirements and academic standards.
+                  Download your final, polished medical assignment. designed to help you revise and align with your requirements and academic standards.
                 </p>
               </div>
             </div>
@@ -758,7 +751,7 @@ export default function MedicalAssignmentWritingServicePage() {
                   Is my medical assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every medical assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All medical content is accurate and properly cited from reputable sources.
+                  Yes, every medical assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All medical content is accurate and properly cited from reputable sources.
                 </p>
               </div>
               
@@ -793,8 +786,8 @@ export default function MedicalAssignmentWritingServicePage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

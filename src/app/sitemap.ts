@@ -6,6 +6,7 @@ import {
   SERVICES_CATALOG,
   SITE_URL,
 } from "@/lib/siteConfig";
+import { isIndexableGuideSlug } from "@/lib/seoPolicy";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -48,7 +49,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => {
+  const indexablePosts = posts.filter((post) => isIndexableGuideSlug(post.slug));
+
+  const blogRoutes: MetadataRoute.Sitemap = indexablePosts.map((post) => {
     const updated = new Date(post.updatedAt);
     return {
       url: `${SITE_URL}/blog/${post.slug}`,

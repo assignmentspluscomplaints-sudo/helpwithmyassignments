@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
     },
     alternates: {
-      canonical: '/how-it-works',
+      canonical: 'https://helpwithmyassignments.com/how-it-works',
       languages: {
         'en-US': '/how-it-works',
         'en-GB': '/countries/uk',
@@ -580,7 +580,7 @@ export default function HowItWorksPage() {
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
-                  Order Your Assignment Now
+                  Book Tutoring or Feedback
                   <span className={styles.ctaArrow}>→</span>
                 </Link>
                 <Link href="/pricing" className={styles.ctaSecondary}>

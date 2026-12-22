@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/services/research-paper-writing',
+    canonical: 'https://helpwithmyassignments.com/research-paper-writing',
   },
   openGraph: {
     title: 'Research Paper Writing Service | Expert Academic Research Help',
@@ -91,7 +91,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/research-paper-writing",
   "name": "Research Paper Writing Service",
-  "description": "Professional research paper writing help from qualified academics. Comprehensive assistance with term papers, capstone projects, journal articles, literature reviews, research proposals, and all types of research papers across every academic discipline. Each paper is crafted from scratch, follows your specific guidelines, and adheres to required formatting styles.",
+  "description": "Professional research paper writing help from qualified academics. Comprehensive assistance with term papers, capstone projects, journal articles, literature reviews, research proposals, and all types of research papers across every academic discipline. Each paper is tailored to your own brief and rubric, follows your specific guidelines, and adheres to required formatting styles.",
   "url": "https://helpwithmyassignments.com/research-paper-writing",
   "provider": {
     "@type": "Organization",
@@ -150,13 +150,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "3678",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -228,7 +221,7 @@ const faqData = {
       "name": "Do you provide plagiarism-free work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every research paper is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request."
+        "text": "Yes, every research paper is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request."
       }
     },
     {
@@ -394,7 +387,7 @@ const features = [
   },
   {
     title: "100% Original Content",
-    description: "Every paper is written from scratch. Free plagiarism report included.",
+    description: "Every paper is tailored as original study guidance and feedback. Free plagiarism report included.",
     icon: "✅"
   },
   {
@@ -693,7 +686,7 @@ export default function ResearchPaperWritingPage() {
                   Do you provide plagiarism-free work?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every research paper is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request.
+                  Yes, every research paper is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request.
                 </p>
               </div>
               

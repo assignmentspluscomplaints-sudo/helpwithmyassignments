@@ -9,16 +9,16 @@ import styles from './page.module.css'
 
 // SEO Title: Essay Writing Services in Canada | Paper & Research Help
 // Meta Description: Need essay writing services in Canada? Get expert paper writers, plagiarism-free research papers & 24/7 student support. Affordable CAD pricing.
-// URL: /essay-writing-services-canada
+// URL: /countries/ca
 
 // Dynamic metadata for Canadian market
 export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://yourcanadianessays.com'
+  const baseUrl = 'https://helpwithmyassignments.com'
   
   return {
     metadataBase: new URL(baseUrl),
     title: 'Essay Writing Services in Canada | Paper & Research Help 🇨🇦',
-    description: 'Need essay writing services in Canada? Get expert paper writers, plagiarism-free research papers & 24/7 student support. Affordable CAD pricing. Trusted by 35,000+ Canadian students.',
+    description: 'Need essay writing services in Canada? Get expert paper writers, plagiarism-free research papers & 24/7 student support. Affordable CAD pricing. Supporting Canadian university students.',
     keywords: [
       'essay writing services',
       'essay writing service',
@@ -55,16 +55,16 @@ export async function generateMetadata(): Promise<Metadata> {
       telephone: true,
     },
     alternates: {
-      canonical: '/essay-writing-services-canada',
+      canonical: 'https://helpwithmyassignments.com/countries/ca',
       languages: {
-        'en-CA': '/essay-writing-services-canada',
+        'en-CA': '/countries/ca',
         'fr-CA': '/fr/services-redaction-dissertation-canada',
       },
     },
     openGraph: {
       title: 'Essay Writing Services in Canada | Paper & Research Help 🇨🇦',
       description: '🏆 Canada\'s Most Trusted Essay Writing Service. 2500+ Canadian PhD experts covering all Canadian universities. Get your free quote today!',
-      url: '/essay-writing-services-canada',
+      url: '/countries/ca',
       siteName: 'Canadian Essay Help',
       images: [
         {
@@ -80,7 +80,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: 'Essay Writing Services in Canada 🇨🇦',
-      description: '🏆 #1 Essay Help in Canada. Trusted by 35,000+ Canadian students. Get HD grades now!',
+      description: '🏆 #1 Essay Help in Canada. Supporting Canadian university students. Get HD grades now!',
       images: ['/images/ca/twitter-canadian-essay-help.jpg'],
       creator: '@canadianessays',
       site: '@canadianessays',
@@ -111,12 +111,12 @@ export async function generateMetadata(): Promise<Metadata> {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://yourcanadianessays.com/essay-writing-services-canada",
+  "@id": "https://helpwithmyassignments.com/countries/ca",
   "name": "Canadian Essay Writing Service",
   "description": "Premium essay writing service for Canadian students. Expert help from PhD qualified writers across all Canadian universities. Specializing in essay writing services, paper writing service, and research paper writing service.",
-  "url": "https://yourcanadianessays.com/essay-writing-services-canada",
-  "logo": "https://yourcanadianessays.com/images/ca/logo.png",
-  "image": "https://yourcanadianessays.com/images/ca/hero-canadian-essay-help.jpg",
+  "url": "https://helpwithmyassignments.com/countries/ca",
+  "logo": "https://helpwithmyassignments.com/images/ca/logo.png",
+  "image": "https://helpwithmyassignments.com/images/ca/hero-canadian-essay-help.jpg",
   "priceRange": "$$",
   "telephone": "+1-416-123-4567",
   "email": "help@canadianessays.ca",
@@ -184,33 +184,7 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "12543",
-    "bestRating": "5",
-    "worstRating": "1",
-    "itemReviewed": {
-      "@type": "Service",
-      "name": "Canadian Essay Writing Service"
-    }
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Emily Chen"
-      },
-      "reviewBody": "Best essay writing service in Canada! Got A+ for my University of Toronto assignment."
-    }
-  ]
+  }
 }
 
 // Breadcrumb structured data
@@ -222,13 +196,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://yourcanadianessays.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Essay Writing Services Canada",
-      "item": "https://yourcanadianessays.com/essay-writing-services-canada"
+      "item": "https://helpwithmyassignments.com/countries/ca"
     }
   ]
 }
@@ -389,7 +363,7 @@ export default function CanadianEssayServicesPage() {
                   </h1>
                   
                   <p className={styles.heroDescription}>
-                    Trusted by 35,000+ Canadian students across all major universities. Get HD grades with our expert essay writing service. PhD qualified paper writers, 100% plagiarism-free, on-time delivery guaranteed. Pay in CAD with confidence.
+                    Supporting Canadian university students across all major universities. Get HD grades with our expert essay writing service. PhD qualified paper writers, 100% plagiarism-free, on-time delivery guaranteed. Pay in CAD with confidence.
                   </p>
                   
                   <div className={styles.heroStats}>
@@ -426,7 +400,7 @@ export default function CanadianEssayServicesPage() {
                     </div>
                     <div className={styles.trustItem}>
                       <span className={styles.trustIcon}>✓</span>
-                      <span>Money Back Guarantee</span>
+                      <span>Transparent Support Policy</span>
                     </div>
                   </div>
                 </div>
@@ -529,7 +503,7 @@ export default function CanadianEssayServicesPage() {
                 <div className={styles.featureIcon}>🔍</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Guarantee</h3>
                 <p className={styles.featureDescription}>
-                  Every essay and research paper is written from scratch and checked with advanced plagiarism detection software. Free Turnitin report available.
+                  Every essay and research paper is tailored as original study guidance and feedback and checked with advanced plagiarism detection software. Free Turnitin report available.
                 </p>
               </div>
               
@@ -708,7 +682,7 @@ export default function CanadianEssayServicesPage() {
               <div className={styles.serviceCard}>
                 <h3 className={styles.serviceTitle}>✨ Original Content</h3>
                 <p className={styles.serviceDescription}>
-                  Every essay is written from scratch based on your requirements. We never resell or recycle papers. You get unique content every time.
+                  Every essay is tailored as original study guidance and feedback based on your requirements. We keep every tutoring note and feedback report private. You get unique content every time.
                 </p>
               </div>
               
@@ -822,7 +796,7 @@ export default function CanadianEssayServicesPage() {
               What Canadian Students Say
             </h2>
             <p className={styles.sectionSubtitle}>
-              Join 35,000+ happy students who improved their grades
+              Practical academic support across Canadian universities
             </p>
             
             <div className={styles.testimonialsGrid}>
@@ -938,7 +912,7 @@ export default function CanadianEssayServicesPage() {
                 Ready to Ace Your Canadian Essay?
               </h2>
               <p className={styles.ctaText}>
-                Join 35,000+ Canadian students who trust us with their grades. Get HD quality essays from PhD experts. Pay in CAD securely.
+                Get ethical tutoring, draft feedback, and citation coaching tailored to Canadian universities. Get HD quality essays from PhD experts. Pay in CAD securely.
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
@@ -949,8 +923,8 @@ export default function CanadianEssayServicesPage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Free Revisions</span>
               </div>
             </div>

@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/psychology-assignment-writing-service',
+    canonical: 'https://helpwithmyassignments.com/psychology-assignment-writing-service',
   },
   openGraph: {
     title: 'Psychology Assignment Writing Service | Expert Psychology Help',
@@ -149,13 +149,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "3876",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -229,7 +222,7 @@ const faqData = {
       "name": "Is my psychology assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every psychology assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All psychological content is original and properly cited from peer-reviewed sources."
+        "text": "Yes, every psychology assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All psychological content is original and properly cited from peer-reviewed sources."
       }
     }
   ]
@@ -644,7 +637,7 @@ export default function PsychologyAssignmentWritingServicePage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Work</h3>
                 <p className={styles.featureDescription}>
-                  Every psychology assignment is crafted from scratch. All content is original and properly cited from peer-reviewed sources. Free plagiarism report available.
+                  Every psychology assignment is tailored to your own brief and rubric. All content is original and properly cited from peer-reviewed sources. Referencing and citation-accuracy checks available.
                 </p>
               </div>
             </div>
@@ -688,9 +681,9 @@ export default function PsychologyAssignmentWritingServicePage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished psychology assignment in perfect APA format. Ready to submit and guaranteed to meet your requirements.
+                  Download your final, polished psychology assignment in perfect APA format. designed to help you revise and align with your requirements.
                 </p>
               </div>
             </div>
@@ -806,7 +799,7 @@ export default function PsychologyAssignmentWritingServicePage() {
                   Is my psychology assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every psychology assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All psychological content is original and properly cited from peer-reviewed sources.
+                  Yes, every psychology assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All psychological content is original and properly cited from peer-reviewed sources.
                 </p>
               </div>
             </div>
@@ -834,7 +827,7 @@ export default function PsychologyAssignmentWritingServicePage() {
               <div className={styles.ctaTrust}>
                 <span>APA 7th Edition Compliant</span>
                 <span>DSM-5 Accurate</span>
-                <span>Free Plagiarism Report</span>
+                <span>Citation & Integrity Checks</span>
               </div>
             </div>
           </div>

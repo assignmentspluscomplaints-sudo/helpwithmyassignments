@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/cheap-assignment-writing-service',
+    canonical: 'https://helpwithmyassignments.com/cheap-assignment-writing-service',
   },
   openGraph: {
     title: 'Cheap Assignment Help | Affordable Assignment Writing Service',
@@ -141,13 +141,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "ratingCount": "9876",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -283,7 +276,7 @@ const valueFeatures = [
     icon: "🔄"
   },
   {
-    title: "Free Plagiarism Report",
+    title: "Citation & Integrity Checks",
     description: "Every order includes a free plagiarism report to guarantee originality.",
     icon: "✅"
   },

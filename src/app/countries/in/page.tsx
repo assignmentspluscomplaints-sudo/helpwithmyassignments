@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/countries/in',
+    canonical: 'https://helpwithmyassignments.com/countries/in',
   },
   openGraph: {
     title: 'Assignment Help in India – 24/7 Academic Writing Experts',
@@ -100,7 +100,7 @@ const structuredData = {
   "image": "https://helpwithmyassignments.com/images/in/hero-india-assignment-help.jpg",
   "priceRange": "₹₹",
   "telephone": "+91-98765-43210",
-  "email": "help@helpassignments.in",
+  "email": "help@helpwithmyassignments.com",
   "address": {
     "@type": "PostalAddress",
     "addressCountry": "IN",
@@ -123,8 +123,8 @@ const structuredData = {
     }
   ],
   "sameAs": [
-    "https://www.facebook.com/helpassignmentsindia",
-    "https://www.instagram.com/helpassignments_india",
+    "https://www.facebook.com/helpwithmyassignments",
+    "https://www.instagram.com/helpwithmyassignments",
     "https://www.linkedin.com/company/helpwithmyassignments-india"
   ],
   "hasOfferCatalog": {
@@ -164,17 +164,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "18743",
-    "bestRating": "5",
-    "worstRating": "1",
-    "itemReviewed": {
-      "@type": "Service",
-      "name": "Assignment Help India"
-    }
   }
 }
 
@@ -370,7 +359,7 @@ export default function IndiaAssignmentHelpPage() {
                     </div>
                     <div className={styles.trustItem}>
                       <span className={styles.trustIcon}>✓</span>
-                      <span>Money Back Guarantee</span>
+                      <span>Transparent Support Policy</span>
                     </div>
                   </div>
                 </div>
@@ -484,7 +473,7 @@ export default function IndiaAssignmentHelpPage() {
                 <div className={styles.featureIcon}>🔍</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Guarantee</h3>
                 <p className={styles.featureDescription}>
-                  Every assignment is written from scratch and checked with advanced plagiarism detection software. Free Turnitin report available on request.
+                  Every assignment is tailored as original study guidance and feedback and checked with advanced plagiarism detection software. Free Turnitin report available on request.
                 </p>
               </div>
               
@@ -737,8 +726,8 @@ export default function IndiaAssignmentHelpPage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Free Revisions</span>
               </div>
             </div>

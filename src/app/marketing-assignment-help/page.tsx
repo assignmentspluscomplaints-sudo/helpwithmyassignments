@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   alternates: {
-    canonical: '/marketing-assignment-help',
+    canonical: 'https://helpwithmyassignments.com/marketing-assignment-help',
   },
   openGraph: {
     title: 'Marketing Assignment Help | Expert Marketing Assignment Writing Service',
@@ -89,7 +89,7 @@ const structuredData = {
   "@type": "Service",
   "@id": "https://helpwithmyassignments.com/marketing-assignment-help",
   "name": "Marketing Assignment Help",
-  "description": "Professional marketing assignment help from qualified marketing professionals. Comprehensive assistance with digital marketing, consumer behavior, market research, branding, social media marketing, marketing strategy, and all marketing disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to academic standards including APA, MLA, and Harvard formatting.",
+  "description": "Professional marketing assignment help from qualified marketing professionals. Comprehensive assistance with digital marketing, consumer behavior, market research, branding, social media marketing, marketing strategy, and all marketing disciplines. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to academic standards including APA, MLA, and Harvard formatting.",
   "url": "https://helpwithmyassignments.com/marketing-assignment-help",
   "provider": {
     "@type": "Organization",
@@ -148,13 +148,6 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "4567",
-    "bestRating": "5",
-    "worstRating": "1"
   }
 }
 
@@ -220,7 +213,7 @@ const faqData = {
       "name": "Is my marketing assignment original and plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, every marketing assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All marketing research is original and properly cited."
+        "text": "Yes, every marketing assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All marketing research is original and properly cited."
       }
     },
     {
@@ -592,7 +585,7 @@ export default function MarketingAssignmentHelpPage() {
                 <div className={styles.featureIcon}>✅</div>
                 <h3 className={styles.featureTitle}>Plagiarism-Free Content</h3>
                 <p className={styles.featureDescription}>
-                  Every marketing assignment is crafted from scratch based on your requirements. We never resell or recycle papers. Free plagiarism report available.
+                  Every marketing assignment is tailored to your own brief and rubric based on your requirements. We keep every tutoring note and feedback report private. Referencing and citation-accuracy checks available.
                 </p>
               </div>
               
@@ -644,9 +637,9 @@ export default function MarketingAssignmentHelpPage() {
               
               <div className={styles.stepCard}>
                 <div className={styles.stepNumber}>4</div>
-                <h3 className={styles.stepTitle}>Submit with Confidence</h3>
+                <h3 className={styles.stepTitle}>Revise With Confidence</h3>
                 <p className={styles.stepDescription}>
-                  Download your final, polished marketing assignment with all components. Ready to submit and guaranteed to meet your requirements.
+                  Download your final, polished marketing assignment with all components. designed to help you revise and align with your requirements.
                 </p>
               </div>
             </div>
@@ -753,7 +746,7 @@ export default function MarketingAssignmentHelpPage() {
                   Is my marketing assignment original and plagiarism-free?
                 </h3>
                 <p className={styles.faqAnswer}>
-                  Yes, every marketing assignment is crafted from scratch based on your specific requirements. We never resell or recycle papers. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All marketing research is original and properly cited.
+                  Yes, every marketing assignment is tailored to your own brief and rubric based on your specific requirements. We keep every tutoring note and feedback report private. All work is checked with advanced plagiarism detection software, and we provide a free plagiarism report upon request. All marketing research is original and properly cited.
                 </p>
               </div>
               
@@ -788,8 +781,8 @@ export default function MarketingAssignmentHelpPage() {
                 </Link>
               </div>
               <div className={styles.ctaTrust}>
-                <span>100% Money Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Transparent Support Policy</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Free Revisions</span>
               </div>
             </div>

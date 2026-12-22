@@ -9,7 +9,7 @@ import styles from './page.module.css'
 
 // Dynamic metadata for US market
 export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://yourassignmentservice.com'
+  const baseUrl = 'https://helpwithmyassignments.com'
   
   return {
     metadataBase: new URL(baseUrl),
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
       telephone: true,
     },
     alternates: {
-      canonical: '/countries/us',
+      canonical: 'https://helpwithmyassignments.com/countries/us',
       languages: {
         'en-US': '/countries/us',
       },
@@ -106,12 +106,12 @@ export async function generateMetadata(): Promise<Metadata> {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://yourassignmentservice.com/countries/us",
+  "@id": "https://helpwithmyassignments.com/countries/us",
   "name": "US Assignment Writing Service",
   "description": "Premium assignment writing service for American students. Expert help from PhD qualified writers across all US universities including Ivy League institutions.",
-  "url": "https://yourassignmentservice.com/countries/us",
-  "logo": "https://yourassignmentservice.com/images/us/logo.png",
-  "image": "https://yourassignmentservice.com/images/us/hero-us-assignment-help.jpg",
+  "url": "https://helpwithmyassignments.com/countries/us",
+  "logo": "https://helpwithmyassignments.com/images/us/logo.png",
+  "image": "https://helpwithmyassignments.com/images/us/hero-us-assignment-help.jpg",
   "priceRange": "$$",
   "telephone": "+1-212-123-4567",
   "email": "help@usassignments.com",
@@ -171,33 +171,7 @@ const structuredData = {
         }
       }
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "18427",
-    "bestRating": "5",
-    "worstRating": "1",
-    "itemReviewed": {
-      "@type": "Service",
-      "name": "US Assignment Writing Service"
-    }
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Jessica Williams"
-      },
-      "reviewBody": "Best dissertation writing service! Got A+ on my Harvard PhD dissertation."
-    }
-  ]
+  }
 }
 
 // Breadcrumb structured data
@@ -209,13 +183,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://yourassignmentservice.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "USA",
-      "item": "https://yourassignmentservice.com/countries/us"
+      "item": "https://helpwithmyassignments.com/countries/us"
     }
   ]
 }
@@ -246,7 +220,7 @@ const faqData = {
       "name": "Is it plagiarism-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "100%. Every assignment is written from scratch and checked with Turnitin and Copyscape before delivery. You'll receive a free plagiarism report with your order. We guarantee original work or your money back."
+        "text": "100%. Every assignment is tailored as original study guidance and feedback and checked with Turnitin and Copyscape before delivery. You'll receive a free plagiarism report with your order. We guarantee original work or your money back."
       }
     },
     {
@@ -479,7 +453,7 @@ export default function USHomePage() {
                 <div className={styles.serviceIcon}>📝</div>
                 <h3 className={styles.serviceTitleDetailed}>Essay Writing Services</h3>
                 <p className={styles.serviceDescriptionDetailed}>
-                  Need a compelling argumentative essay, a reflective personal statement, or a analytical literary analysis? Our <strong>essay writing services</strong> cover all types and formats. Each essay is crafted from scratch, follows your specific guidelines, and adheres to APA, MLA, or Chicago style. Whether it's a 500-word college application essay or a 5000-word graduate-level analysis, we deliver excellence every time. <Link href="/essay-writing-service" className={styles.internalLink}>Learn more about our essay writing services →</Link>
+                  Need a compelling argumentative essay, a reflective personal statement, or a analytical literary analysis? Our <strong>essay writing services</strong> cover all types and formats. Each essay is tailored to your own brief and rubric, follows your specific guidelines, and adheres to APA, MLA, or Chicago style. Whether it's a 500-word college application essay or a 5000-word graduate-level analysis, we deliver excellence every time. <Link href="/essay-writing-service" className={styles.internalLink}>Learn more about our essay writing services →</Link>
                 </p>
               </div>
 
@@ -756,7 +730,7 @@ export default function USHomePage() {
               
               <div className={styles.guaranteeItem}>
                 <div className={styles.guaranteeIcon}>📋</div>
-                <h4 className={styles.guaranteeTitle}>Free Plagiarism Report</h4>
+                <h4 className={styles.guaranteeTitle}>Citation & Integrity Checks</h4>
                 <p className={styles.guaranteeText}>Verify originality with your Turnitin report.</p>
               </div>
             </div>
@@ -877,7 +851,7 @@ export default function USHomePage() {
               <div className={styles.faqItem}>
                 <h3 className={styles.faqQuestion}>Is it plagiarism-free?</h3>
                 <p className={styles.faqAnswer}>
-                  100%. Every assignment is written from scratch and checked with Turnitin and Copyscape before delivery. You'll receive a free plagiarism report with your order. We guarantee original work or your money back.
+                  100%. Every assignment is tailored as original study guidance and feedback and checked with Turnitin and Copyscape before delivery. You'll receive a free plagiarism report with your order. We guarantee original work or your money back.
                 </p>
               </div>
               
@@ -925,7 +899,7 @@ export default function USHomePage() {
               </div>
               <div className={styles.ctaTrust}>
                 <span>100% Money-Back Guarantee</span>
-                <span>Free Plagiarism Report</span>
+                <span>Citation & Integrity Checks</span>
                 <span>Unlimited Revisions</span>
                 <span>24/7 Support</span>
               </div>

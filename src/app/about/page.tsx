@@ -633,7 +633,7 @@ export default function AboutPage() {
             </div>
             <p className={styles.ctaTrustBadge}>
               <span>🔒 100% Confidential</span>
-              <span>📋 Free Plagiarism Report</span>
+              <span>📋 Citation & Integrity Checks</span>
               <span>🔄 Unlimited Revisions</span>
             </p>
           </div>

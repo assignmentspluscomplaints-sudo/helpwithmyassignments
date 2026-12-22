@@ -333,6 +333,7 @@ export const CORE_PAGES = [
   { href: "/how-it-works", title: "How It Works", priority: 0.85, changeFrequency: "weekly" as const },
   { href: "/blog", title: "Blog & Study Guides", priority: 0.9, changeFrequency: "daily" as const },
   { href: "/about", title: "About Us", priority: 0.7, changeFrequency: "monthly" as const },
+  { href: "/founder", title: "Umesh Kumar — Founder", priority: 0.85, changeFrequency: "monthly" as const },
   { href: "/contact", title: "Contact & Submit Project", priority: 0.8, changeFrequency: "monthly" as const },
   { href: "/countries/au", title: "Academic Support Australia", priority: 0.9, changeFrequency: "weekly" as const },
   { href: "/countries/au/tutoring", title: "Online Tutoring Australia", priority: 0.85, changeFrequency: "weekly" as const },
@@ -504,6 +505,18 @@ export function buildOrganizationJsonLd() {
         image: SITE.imageUrl,
         description: SITE.description,
         foundingDate: SITE.foundingDate,
+        founder: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/founder#person`,
+          name: "Umesh Kumar",
+          alternateName: "Umesh Kumar Malik",
+          url: `${SITE_URL}/founder`,
+          image: `${SITE_URL}/images/umesh-kumar-founder.webp`,
+          sameAs: [
+            "https://www.linkedin.com/in/umeshkumarmalik/",
+            "https://assigmentsplus.in/",
+          ],
+        },
         email: SITE.email,
         telephone: SITE.phone,
         address: {

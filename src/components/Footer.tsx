@@ -27,7 +27,8 @@ const Footer = () => {
 
   const company = [
     { name: 'About Us', path: '/about' },
-    { name: 'Blog', path: '/blog' },
+    { name: 'Founder — Umesh Kumar', path: '/founder' },
+    { name: 'Study Guides & Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' },
     { name: 'Privacy Policy', path: '/privacy-policy' },
     { name: 'Terms of Service', path: '/terms' },
@@ -52,7 +53,7 @@ const Footer = () => {
               />
             </div>
             <p className={styles.brandDescription}>
-              Trusted by 50,000+ students worldwide. Ethical academic support, tutoring, and study guidance from 500+ subject specialists.
+              Ethical academic support, 1-on-1 tutoring, proofreading, draft feedback, and referencing guidance. Founded by Umesh Kumar.
             </p>
             <div className={styles.socialLinks}>
               <a href="#" className={styles.socialLink} aria-label="Twitter">

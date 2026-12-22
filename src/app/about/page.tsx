@@ -104,6 +104,15 @@ export default function AboutPage() {
                 <span className={styles.heroStatLabel}>Countries</span>
               </div>
             </div>
+            <div style={{ marginTop: "28px", display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
+              <Link href="/founder" className="btn btn-primary btn-lg">
+                Meet Founder — Umesh Kumar
+                <ArrowRightIcon />
+              </Link>
+              <Link href="/countries/au" className="btn btn-outline btn-lg">
+                Australia Support Hub
+              </Link>
+            </div>
           </div>
         </div>
         <div className={styles.heroBg}>
@@ -114,6 +123,59 @@ export default function AboutPage() {
       </section>
 
       {/* Our Mission */}
+      <section style={{ padding: "56px 0", background: "var(--bg2)", borderBottom: "1px solid var(--border)" }} aria-labelledby="founder-spotlight-heading">
+        <div className={styles.container}>
+          <div
+            style={{
+              maxWidth: "960px",
+              margin: "0 auto",
+              padding: "32px",
+              borderRadius: "var(--radius-xl)",
+              background: "var(--white)",
+              border: "1px solid var(--border)",
+              boxShadow: "var(--shadow-md)",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "28px",
+              alignItems: "center",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <div
+                style={{
+                  width: "210px",
+                  height: "260px",
+                  borderRadius: "var(--radius-lg)",
+                  overflow: "hidden",
+                  background: "linear-gradient(160deg, #f3f2ff 0%, #eae6dc 100%)",
+                  border: "1px solid var(--border)",
+                }}
+              >
+                <Image
+                  src="/images/umesh-kumar-founder.webp"
+                  alt="Umesh Kumar, Founder of Help With My Assignments"
+                  width={420}
+                  height={520}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
+                />
+              </div>
+            </div>
+            <div>
+              <span className={styles.badge}>Leadership</span>
+              <h2 id="founder-spotlight-heading" className={styles.sectionTitle} style={{ marginTop: "10px", marginBottom: "10px" }}>
+                Founded by Umesh Kumar
+              </h2>
+              <p className={styles.missionText} style={{ marginBottom: "18px" }}>
+                Umesh Kumar is the founder of Help With My Assignments and Assigments Plus. A Senior Content Writer specializing in Management, Commerce, Business Analytics (Power BI), SEO, and web technologies, he holds an MCA from Kurukshetra University (KUK) and a BLIS from IGNOU, Delhi.
+              </p>
+              <Link href="/founder" className="btn btn-primary">
+                View Founder Profile (Umesh Kumar) →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.missionSection}>
         <div className={styles.container}>
           <div className={styles.missionGrid}>

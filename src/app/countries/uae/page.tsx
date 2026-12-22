@@ -101,12 +101,12 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://helpassignments.com/countries/uae",
+  "@id": "https://helpwithmyassignments.com/countries/uae",
   "name": "Assignment Help UAE",
   "description": "Premium assignment writing service for UAE students. Expert help from PhD qualified writers across all UAE universities (UAEU, AUS, Zayed University, University of Dubai). Specializing in MBA, engineering, and thesis writing services.",
-  "url": "https://helpassignments.com/countries/uae",
-  "logo": "https://helpassignments.com/images/uae/logo.png",
-  "image": "https://helpassignments.com/images/uae/hero-uae-assignment-help.jpg",
+  "url": "https://helpwithmyassignments.com/countries/uae",
+  "logo": "https://helpwithmyassignments.com/images/uae/logo.png",
+  "image": "https://helpwithmyassignments.com/images/uae/hero-uae-assignment-help.jpg",
   "priceRange": "AED",
   "telephone": "+971-50-123-4567",
   "email": "help@helpassignments.ae",
@@ -196,13 +196,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Assignment Help UAE",
-      "item": "https://helpassignments.com/countries/uae"
+      "item": "https://helpwithmyassignments.com/countries/uae"
     }
   ]
 }

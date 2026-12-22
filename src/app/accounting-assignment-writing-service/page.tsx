@@ -90,14 +90,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/accounting-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/accounting-assignment-writing-service",
   "name": "Accounting Assignment Writing Service",
   "description": "Professional accounting assignment help from qualified accountants. Comprehensive assistance with financial accounting, managerial accounting, cost accounting, auditing, taxation, and all accounting disciplines. Each assignment features accurate calculations, detailed explanations, and proper formatting following accounting standards.",
-  "url": "https://helpassignments.com/accounting-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/accounting-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Accounting Assignment Writing Service",
   "areaServed": {
@@ -170,13 +170,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Accounting Assignment Writing Service",
-      "item": "https://helpassignments.com/accounting-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/accounting-assignment-writing-service"
     }
   ]
 }

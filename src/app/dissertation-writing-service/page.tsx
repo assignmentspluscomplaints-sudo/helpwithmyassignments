@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/dissertation-writing-service",
+  "@id": "https://helpwithmyassignments.com/dissertation-writing-service",
   "name": "Dissertation Writing Services",
   "description": "Your dissertation defines your academic career. Don't leave it to chance. Our dissertation writing services pair you with PhD experts who've successfully defended their own dissertations at top US universities. From proposal to literature review, methodology to discussion, and conclusion to defense preparation, we guide you through every chapter. We understand IRB requirements, statistical analysis, and what your committee expects.",
-  "url": "https://helpassignments.com/dissertation-writing-service",
+  "url": "https://helpwithmyassignments.com/dissertation-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Dissertation Writing Service",
   "areaServed": {
@@ -168,13 +168,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Dissertation Writing Services",
-      "item": "https://helpassignments.com/dissertation-writing-service"
+      "item": "https://helpwithmyassignments.com/dissertation-writing-service"
     }
   ]
 }

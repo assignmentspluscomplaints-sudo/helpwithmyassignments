@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/computer-science-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/computer-science-assignment-writing-service",
   "name": "Computer Science Assignment Writing Service",
   "description": "Professional computer science assignment help from qualified CS professionals. Comprehensive assistance with programming, algorithms, data structures, databases, networking, artificial intelligence, machine learning, and all computer science disciplines. Each assignment features original, well-documented code and clear explanations following your specific requirements.",
-  "url": "https://helpassignments.com/computer-science-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/computer-science-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Computer Science Assignment Writing Service",
   "areaServed": {
@@ -168,13 +168,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Computer Science Assignment Writing Service",
-      "item": "https://helpassignments.com/computer-science-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/computer-science-assignment-writing-service"
     }
   ]
 }

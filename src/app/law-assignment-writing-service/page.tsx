@@ -84,14 +84,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/law-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/law-assignment-writing-service",
   "name": "Law Assignment Writing Service",
   "description": "Professional law assignment help from qualified legal experts. Comprehensive assistance with contract law, criminal law, tort law, constitutional law, business law, international law, and all legal disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to OSCOLA, Bluebook, AGLC, or other legal citation styles.",
-  "url": "https://helpassignments.com/law-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/law-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Law Assignment Writing Service",
   "areaServed": {
@@ -164,13 +164,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Law Assignment Writing Service",
-      "item": "https://helpassignments.com/law-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/law-assignment-writing-service"
     }
   ]
 }

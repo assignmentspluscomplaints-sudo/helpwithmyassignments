@@ -87,14 +87,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/marketing-assignment-help",
+  "@id": "https://helpwithmyassignments.com/marketing-assignment-help",
   "name": "Marketing Assignment Help",
   "description": "Professional marketing assignment help from qualified marketing professionals. Comprehensive assistance with digital marketing, consumer behavior, market research, branding, social media marketing, marketing strategy, and all marketing disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to academic standards including APA, MLA, and Harvard formatting.",
-  "url": "https://helpassignments.com/marketing-assignment-help",
+  "url": "https://helpwithmyassignments.com/marketing-assignment-help",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Marketing Assignment Help",
   "areaServed": {
@@ -167,13 +167,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Marketing Assignment Help",
-      "item": "https://helpassignments.com/marketing-assignment-help"
+      "item": "https://helpwithmyassignments.com/marketing-assignment-help"
     }
   ]
 }

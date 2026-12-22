@@ -90,14 +90,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/research-paper-writing-service",
+  "@id": "https://helpwithmyassignments.com/research-paper-writing-service",
   "name": "Research Paper Writing Services",
   "description": "Research papers require critical thinking, credible sources, and proper structure. Our research paper writing services deliver all three. We help you develop strong thesis statements, find peer-reviewed sources through academic databases, and present findings coherently. Whether it's a term paper, capstone project, or journal article, our writers ensure your work stands out.",
-  "url": "https://helpassignments.com/research-paper-writing-service",
+  "url": "https://helpwithmyassignments.com/research-paper-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Research Paper Writing Service",
   "areaServed": {
@@ -170,13 +170,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Research Paper Writing Services",
-      "item": "https://helpassignments.com/research-paper-writing-service"
+      "item": "https://helpwithmyassignments.com/research-paper-writing-service"
     }
   ]
 }

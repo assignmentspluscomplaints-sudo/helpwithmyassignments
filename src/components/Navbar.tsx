@@ -11,15 +11,15 @@ const COUNTRIES = [
   { code: "ca", name: "Canada", flag: "🇨🇦", path: "/countries/ca" },
   { code: "au", name: "Australia", flag: "🇦🇺", path: "/countries/au" },
   { code: "nz", name: "New Zealand", flag: "🇳🇿", path: "/countries/nz" },
-  { code: "au", name: "India", flag: "🇮🇳", path: "/countries/in" },
-  { code: "nz", name: "United Arab Emirates", flag: "🇦🇪", path: "/countries/uae" },
+  { code: "in", name: "India", flag: "🇮🇳", path: "/countries/in" },
+  { code: "ae", name: "United Arab Emirates", flag: "🇦🇪", path: "/countries/uae" },
 ];
 
 const SERVICES = [
-  { name: "Essay Writing", path: "/services/essay-writing" },
-  { name: "Dissertation Help", path: "/services/dissertation" },
-  { name: "Assignment Help", path: "/services/assignment" },
-  { name: "Coursework Help", path: "/services/coursework" },
+  { name: "Essay Writing", path: "/essay-writing-service" },
+  { name: "Dissertation Help", path: "/dissertation-writing-service" },
+  { name: "Assignment Help", path: "/assignment-writing-service" },
+  { name: "Coursework Help", path: "/coursework-help" },
 ];
 
 const SITE = {

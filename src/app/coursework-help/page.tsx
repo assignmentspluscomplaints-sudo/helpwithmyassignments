@@ -90,14 +90,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/coursework-help",
+  "@id": "https://helpwithmyassignments.com/coursework-help",
   "name": "Coursework Writing Services",
   "description": "Juggling multiple courses? Our online coursework help and coursework writing service ensures you never miss a deadline. We handle everything from weekly discussion posts and response papers to lab reports and presentations. Get consistent, high-quality work across all your classes while you focus on what matters most.",
-  "url": "https://helpassignments.com/coursework-help",
+  "url": "https://helpwithmyassignments.com/coursework-help",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Coursework Help",
   "areaServed": {
@@ -170,13 +170,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Coursework Help",
-      "item": "https://helpassignments.com/coursework-help"
+      "item": "https://helpwithmyassignments.com/coursework-help"
     }
   ]
 }

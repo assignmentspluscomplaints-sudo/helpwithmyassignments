@@ -239,7 +239,7 @@ export default function TermsPage() {
                 If you have any questions about these Terms, please contact us at:
               </p>
               <div className={styles.contactInfo}>
-                <p><strong>Email:</strong> <a href="mailto:legal@helpassignments.com" className={styles.link}>legal@helpassignments.com</a></p>
+                <p><strong>Email:</strong> <a href="mailto:legal@helpwithmyassignments.com" className={styles.link}>legal@helpwithmyassignments.com</a></p>
                 <p><strong>Address:</strong> 123 Academic Way, Suite 100, Education City, ST 12345</p>
                 <p><strong>Phone:</strong> +1 (800) 123-4567</p>
               </div>

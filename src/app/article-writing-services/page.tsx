@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/services/article-writing-services",
+  "@id": "https://helpwithmyassignments.com/article-writing-services",
   "name": "Article Writing Services",
   "description": "Professional article writing services from expert writers. We create engaging, well-researched articles for blogs, websites, magazines, and academic publications. Each article is SEO-optimized, 100% original, and tailored to your target audience.",
-  "url": "https://helpassignments.com/services/article-writing-services",
+  "url": "https://helpwithmyassignments.com/article-writing-services",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Article Writing Service",
   "areaServed": {
@@ -168,19 +168,19 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Services",
-      "item": "https://helpassignments.com/services"
+      "item": "https://helpwithmyassignments.com/services"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Article Writing Services",
-      "item": "https://helpassignments.com/services/article-writing-services"
+      "item": "https://helpwithmyassignments.com/article-writing-services"
     }
   ]
 }

@@ -4,101 +4,71 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { prisma } from "@/lib/prisma";
 import {
-  getPostBySlugFromFiles,
-  getPublishedPostsFromFiles,
-} from "@/lib/blogContentStore";
+  getPublishedPostBySlug,
+  getPublishedPosts,
+  stripHtml,
+} from "@/lib/posts";
+import { SITE, SITE_URL } from "@/lib/siteConfig";
+
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: { slug: string };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  let post;
-  try {
-    // Prefer JSON content so builds work without a DB.
-    post = getPostBySlugFromFiles(params.slug);
-    if (!post || !post.published) post = null;
-
-    if (!post) {
-      post = await prisma.post.findUnique({
-        where: { slug: params.slug, published: true },
-        select: { title: true, excerpt: true, coverImage: true },
-      });
-    }
-  } catch {
-    return {};
-  }
-
+  const post = await getPublishedPostBySlug(params.slug);
   if (!post) return {};
 
-  const title = `${post.title} | HelpWithMyAssignments`;
-  const description = post.excerpt ?? undefined;
+  const title = post.metaTitle || `${post.title} | ${SITE.shortName}`;
+  const description = post.metaDesc || post.excerpt || SITE.description;
+  const canonical = `${SITE_URL}/blog/${post.slug}`;
+  const imageUrl = post.coverImage
+    ? post.coverImage.startsWith("http")
+      ? post.coverImage
+      : `${SITE_URL}${post.coverImage}`
+    : SITE.imageUrl;
 
   return {
     title,
     description,
-    alternates: { canonical: `/blog/${params.slug}` },
+    keywords: post.focusKw ? [post.focusKw, post.category || "Assignment Help"] : undefined,
+    alternates: { canonical },
     openGraph: {
       title,
       description,
+      url: canonical,
       type: "article",
-      images: post.coverImage ? [post.coverImage] : [],
+      publishedTime: new Date(post.createdAt).toISOString(),
+      modifiedTime: new Date(post.updatedAt).toISOString(),
+      authors: [post.author || SITE.name],
+      section: post.category || "General",
+      images: [{ url: imageUrl, alt: post.title }],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
   };
 }
 
-export async function generateStaticParams() {
-  try {
-    const filePosts = getPublishedPostsFromFiles();
-    if (filePosts.length > 0) return filePosts.map((p) => ({ slug: p.slug }));
-
-    const posts = await prisma.post.findMany({
-      where: { published: true },
-      select: { slug: true },
-    });
-    return posts.map((p) => ({ slug: p.slug }));
-  } catch {
-    return [];
-  }
-}
-
 export default async function BlogPostPage({ params }: Props) {
-  let post;
-  try {
-    post = getPostBySlugFromFiles(params.slug);
-    if (!post || !post.published) post = null;
-
-    if (!post) {
-      post = await prisma.post.findUnique({
-        where: { slug: params.slug, published: true },
-      });
-    }
-  } catch {
-    notFound();
-  }
-
+  const post = await getPublishedPostBySlug(params.slug);
   if (!post) notFound();
 
-  // Related posts
-  let related: Array<{ title: string; slug: string; category: string | null; readTime: number | null }> = [];
-  try {
-    const filePosts = getPublishedPostsFromFiles();
-    if (filePosts.length > 0) {
-      related = filePosts
-        .filter((p) => p.category === post.category && p.id !== post.id)
-        .slice(0, 3)
-        .map((p) => ({ title: p.title, slug: p.slug, category: p.category, readTime: p.readTime }));
-    } else {
-      related = await prisma.post.findMany({
-        where: { published: true, category: post.category, NOT: { id: post.id } },
-        take: 3,
-        select: { title: true, slug: true, category: true, readTime: true },
-      });
-    }
-  } catch {}
+  const categoryLabel = post.category || "General";
+  const allPosts = await getPublishedPosts();
+  const related = allPosts
+    .filter((p) => p.slug !== post.slug && (p.category || "General") === categoryLabel)
+    .slice(0, 3);
+
+  const displayRelated =
+    related.length > 0
+      ? related
+      : allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   const date = new Date(post.createdAt).toLocaleDateString("en-US", {
     year: "numeric",
@@ -106,27 +76,74 @@ export default async function BlogPostPage({ params }: Props) {
     day: "numeric",
   });
 
-  const articleJsonLd = {
+  const plainText = stripHtml(post.content);
+  const wordCount = plainText ? plainText.split(/\s+/).length : 0;
+  const postUrl = `${SITE_URL}/blog/${post.slug}`;
+  const coverUrl = post.coverImage
+    ? post.coverImage.startsWith("http")
+      ? post.coverImage
+      : `${SITE_URL}${post.coverImage}`
+    : SITE.imageUrl;
+
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.excerpt,
-    author: { "@type": "Person", name: post.author ?? "Unknown" },
-    datePublished: new Date(post.createdAt).toISOString(),
-    dateModified: new Date(post.updatedAt).toISOString(),
-    image: post.coverImage,
-    publisher: {
-      "@type": "Organization",
-      name: "HelpWithMyAssignments",
-      logo: { "@type": "ImageObject", url: "/logo.svg" },
-    },
+    "@graph": [
+      {
+        "@type": ["BlogPosting", "Article"],
+        "@id": `${postUrl}#article`,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": postUrl,
+        },
+        headline: post.title,
+        description: post.metaDesc || post.excerpt || "",
+        articleSection: categoryLabel,
+        wordCount,
+        author: {
+          "@type": "Person",
+          name: post.author ?? SITE.name,
+        },
+        datePublished: new Date(post.createdAt).toISOString(),
+        dateModified: new Date(post.updatedAt).toISOString(),
+        image: [coverUrl],
+        keywords: post.focusKw || categoryLabel,
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${postUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${SITE_URL}/blog`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: postUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
       <main>
@@ -154,7 +171,7 @@ export default async function BlogPostPage({ params }: Props) {
                   Blog
                 </Link>
                 <span>›</span>
-                <span style={{ color: "var(--muted)" }}>{post.category}</span>
+                <span style={{ color: "var(--muted)" }}>{categoryLabel}</span>
               </nav>
 
               <div
@@ -165,9 +182,9 @@ export default async function BlogPostPage({ params }: Props) {
                   marginBottom: "20px",
                 }}
               >
-                <span className="badge">{post.category}</span>
+                <span className="badge">{categoryLabel}</span>
                 <span style={{ color: "var(--muted2)", fontSize: "0.85rem" }}>
-                  {post.readTime} min read
+                  {post.readTime ?? 5} min read
                 </span>
               </div>
 
@@ -183,16 +200,18 @@ export default async function BlogPostPage({ params }: Props) {
                 {post.title}
               </h1>
 
-              <p
-                style={{
-                  fontSize: "1.1rem",
-                  color: "var(--muted)",
-                  lineHeight: 1.7,
-                  marginBottom: "28px",
-                }}
-              >
-                {post.excerpt}
-              </p>
+              {post.excerpt && (
+                <p
+                  style={{
+                    fontSize: "1.1rem",
+                    color: "var(--muted)",
+                    lineHeight: 1.7,
+                    marginBottom: "28px",
+                  }}
+                >
+                  {post.excerpt}
+                </p>
+              )}
 
               <div
                 style={{
@@ -222,11 +241,11 @@ export default async function BlogPostPage({ params }: Props) {
                     flexShrink: 0,
                   }}
                 >
-                  {post.author?.charAt(0).toUpperCase() ?? "?"}
+                  {(post.author || "A").charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <span style={{ color: "var(--white)", fontWeight: 600 }}>
-                    {post.author ?? "Unknown"}
+                    {post.author ?? "Admin"}
                   </span>
                   <span style={{ margin: "0 8px" }}>·</span>
                   <span>{date}</span>
@@ -262,13 +281,11 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Article content */}
         <article className="article-content">
-          <div
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+          <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </article>
 
         {/* Related posts */}
-        {related.length > 0 && (
+        {displayRelated.length > 0 && (
           <section
             style={{
               borderTop: "1px solid var(--border)",
@@ -294,7 +311,7 @@ export default async function BlogPostPage({ params }: Props) {
                   gap: "16px",
                 }}
               >
-                {related.map((r) => (
+                {displayRelated.map((r) => (
                   <Link
                     key={r.slug}
                     href={`/blog/${r.slug}`}
@@ -309,7 +326,7 @@ export default async function BlogPostPage({ params }: Props) {
                     }}
                   >
                     <span className="badge" style={{ alignSelf: "flex-start" }}>
-                      {r.category}
+                      {r.category || "General"}
                     </span>
                     <span
                       style={{
@@ -321,10 +338,8 @@ export default async function BlogPostPage({ params }: Props) {
                     >
                       {r.title}
                     </span>
-                    <span
-                      style={{ fontSize: "0.8rem", color: "var(--muted2)" }}
-                    >
-                      {r.readTime} min read
+                    <span style={{ fontSize: "0.8rem", color: "var(--muted2)" }}>
+                      {r.readTime ?? 5} min read
                     </span>
                   </Link>
                 ))}

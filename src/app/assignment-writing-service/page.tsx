@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/assignment-writing-service",
   "name": "Assignment Writing Service",
   "description": "Professional assignment help from qualified experts. Comprehensive assistance with essays, research papers, dissertations, case studies, and all academic assignments across every subject. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to required formatting styles.",
-  "url": "https://helpassignments.com/assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Assignment Writing Service",
   "areaServed": {
@@ -168,13 +168,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Assignment Writing Service",
-      "item": "https://helpassignments.com/assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/assignment-writing-service"
     }
   ]
 }

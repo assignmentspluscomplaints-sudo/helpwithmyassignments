@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/case-study-writing-service",
+  "@id": "https://helpwithmyassignments.com/case-study-writing-service",
   "name": "Case Study Writing Service",
   "description": "Business, psychology, nursing, or law case studies require specific analytical frameworks. Our case study writing service delivers comprehensive analyses that apply relevant theories, examine multiple perspectives, and provide actionable recommendations. We follow your discipline's specific case study format and citation style.",
-  "url": "https://helpassignments.com/case-study-writing-service",
+  "url": "https://helpwithmyassignments.com/case-study-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Case Study Writing Service",
   "areaServed": {
@@ -168,13 +168,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Case Study Writing Service",
-      "item": "https://helpassignments.com/case-study-writing-service"
+      "item": "https://helpwithmyassignments.com/case-study-writing-service"
     }
   ]
 }

@@ -89,14 +89,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/services/research-paper-writing",
+  "@id": "https://helpwithmyassignments.com/research-paper-writing",
   "name": "Research Paper Writing Service",
   "description": "Professional research paper writing help from qualified academics. Comprehensive assistance with term papers, capstone projects, journal articles, literature reviews, research proposals, and all types of research papers across every academic discipline. Each paper is crafted from scratch, follows your specific guidelines, and adheres to required formatting styles.",
-  "url": "https://helpassignments.com/services/research-paper-writing",
+  "url": "https://helpwithmyassignments.com/research-paper-writing",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Research Paper Writing Service",
   "areaServed": {
@@ -169,19 +169,19 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Services",
-      "item": "https://helpassignments.com/services"
+      "item": "https://helpwithmyassignments.com/services"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Research Paper Writing",
-      "item": "https://helpassignments.com/services/research-paper-writing"
+      "item": "https://helpwithmyassignments.com/research-paper-writing"
     }
   ]
 }

@@ -132,7 +132,7 @@ export default function PrivacyPolicyPage() {
                 <li>Withdrawal of consent</li>
               </ul>
               <p className={styles.text}>
-                To exercise these rights, please contact us at <a href="mailto:privacy@helpassignments.com" className={styles.link}>privacy@helpassignments.com</a>.
+                To exercise these rights, please contact us at <a href="mailto:privacy@helpwithmyassignments.com" className={styles.link}>privacy@helpwithmyassignments.com</a>.
               </p>
             </section>
 
@@ -186,7 +186,7 @@ export default function PrivacyPolicyPage() {
                 If you have any questions or concerns about this Privacy Policy or our data practices, please contact us at:
               </p>
               <div className={styles.contactInfo}>
-                <p><strong>Email:</strong> <a href="mailto:privacy@helpassignments.com" className={styles.link}>privacy@helpassignments.com</a></p>
+                <p><strong>Email:</strong> <a href="mailto:privacy@helpwithmyassignments.com" className={styles.link}>privacy@helpwithmyassignments.com</a></p>
                 <p><strong>Address:</strong> 123 Academic Way, Suite 100, Education City, ST 12345</p>
                 <p><strong>Phone:</strong> +1 (800) 123-4567</p>
               </div>

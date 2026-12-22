@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/urgent-essay-help",
+  "@id": "https://helpwithmyassignments.com/urgent-essay-help",
   "name": "Urgent Essay Helper",
   "description": "Need an essay helper right now? Our urgent service handles deadlines as tight as 3 hours. Whether it's a last-minute assignment or an emergency revision, our writers are ready to help you submit on time. 24/7 Availability.",
-  "url": "https://helpassignments.com/urgent-essay-help",
+  "url": "https://helpwithmyassignments.com/urgent-essay-help",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Urgent Essay Writing Service",
   "areaServed": {
@@ -161,13 +161,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Urgent Essay Help",
-      "item": "https://helpassignments.com/urgent-essay-help"
+      "item": "https://helpwithmyassignments.com/urgent-essay-help"
     }
   ]
 }

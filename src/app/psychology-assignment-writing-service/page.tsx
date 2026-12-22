@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/psychology-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/psychology-assignment-writing-service",
   "name": "Psychology Assignment Writing Service",
   "description": "Professional psychology assignment help from qualified psychologists. Comprehensive assistance with clinical psychology, cognitive psychology, developmental psychology, social psychology, abnormal psychology, and all psychology disciplines. Each assignment features accurate application of psychological theories, proper research methodology, and APA 7th edition formatting.",
-  "url": "https://helpassignments.com/psychology-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/psychology-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Psychology Assignment Writing Service",
   "areaServed": {
@@ -168,13 +168,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Psychology Assignment Writing Service",
-      "item": "https://helpassignments.com/psychology-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/psychology-assignment-writing-service"
     }
   ]
 }

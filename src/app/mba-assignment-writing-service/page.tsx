@@ -85,14 +85,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/mba-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/mba-assignment-writing-service",
   "name": "MBA Assignment Writing Service",
   "description": "Professional MBA assignment help from qualified business professionals. Comprehensive assistance with marketing, finance, human resources, operations, strategy, business analytics, and all MBA disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to Harvard, APA, MLA, and other academic standards.",
-  "url": "https://helpassignments.com/mba-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/mba-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "MBA Assignment Writing Service",
   "areaServed": {
@@ -165,13 +165,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "MBA Assignment Writing Service",
-      "item": "https://helpassignments.com/mba-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/mba-assignment-writing-service"
     }
   ]
 }

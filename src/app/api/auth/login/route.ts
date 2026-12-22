@@ -17,17 +17,16 @@ export async function POST(request: NextRequest) {
     }
 
     const token = signToken({ id: 1, email: ADMIN_EMAIL });
-    const isProduction = process.env.NODE_ENV === "production";
+    const proto = request.headers.get("x-forwarded-proto") || "";
+    const isHttps = proto.includes("https") || request.url.startsWith("https://");
 
     const response = NextResponse.json({ success: true, email: ADMIN_EMAIL });
 
-    // ✅ Cookie name: "admin_token" (underscore) — must match getAdminFromCookie() in lib/auth.ts
-    // ✅ sameSite: "lax" — correct for same-domain on Hostinger (not "strict" which can block
-    //    cookies on top-level navigations, not "none" which requires a cross-origin context)
-    // ✅ secure: only true in production (requires HTTPS)
+    // Cookie name: "admin_token" (underscore) — matches middleware and lib/auth.ts.
+    // Set Secure only on HTTPS requests so both Hostinger HTTPS and local HTTP work.
     response.cookies.set("admin_token", token, {
       httpOnly: true,
-      secure: isProduction,
+      secure: isHttps,
       sameSite: "lax",
       maxAge: 60 * 60 * 24 * 7, // 7 days
       path: "/",

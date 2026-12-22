@@ -9,6 +9,8 @@ interface PriceConfig {
   levelMultipliers: Record<string, number>
   deadlineMultipliers: Record<string, number>
   wordCountBase: number
+  pptSlideBaseInr: number
+  inrPerAud: number
 }
 
 interface CountryConfig {
@@ -21,7 +23,7 @@ interface CountryConfig {
 }
 
 interface PricingCalculatorProps {
-  currency?: 'AUD' | 'NZD' | 'GBP' | 'USD' | 'CAD'
+  currency?: 'AUD' | 'NZD' | 'GBP' | 'USD' | 'CAD' | 'INR'
 }
 
 const PricingCalculator = ({ currency }: PricingCalculatorProps) => {
@@ -48,7 +50,8 @@ const PricingCalculator = ({ currency }: PricingCalculatorProps) => {
     { code: 'NZ', name: 'New Zealand', currency: 'NZD', symbol: '$', conversionRate: 1.07, flag: '🇳🇿' },
     { code: 'GB', name: 'United Kingdom', currency: 'GBP', symbol: '£', conversionRate: 0.52, flag: '🇬🇧' },
     { code: 'US', name: 'United States', currency: 'USD', symbol: '$', conversionRate: 0.66, flag: '🇺🇸' },
-    { code: 'CA', name: 'Canada', currency: 'CAD', symbol: '$', conversionRate: 0.9, flag: '🇨🇦' }
+    { code: 'CA', name: 'Canada', currency: 'CAD', symbol: '$', conversionRate: 0.9, flag: '🇨🇦' },
+    { code: 'IN', name: 'India', currency: 'INR', symbol: '₹', conversionRate: 55.0, flag: '🇮🇳' }
   ]
 
   useEffect(() => {
@@ -77,8 +80,12 @@ const PricingCalculator = ({ currency }: PricingCalculatorProps) => {
       '24_hours': 1.6, '48_hours': 1.4, '3_days': 1.3,
       '5_days': 1.2, '7_days': 1.1, '14_days': 1.0, '21_days': 0.95
     },
-    wordCountBase: 1000
+    wordCountBase: 1000,
+    pptSlideBaseInr: 120,
+    inrPerAud: 55.0
   }
+
+  const isPresentation = formData.assignmentType === 'ppt_presentation'
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target
@@ -103,15 +110,22 @@ const PricingCalculator = ({ currency }: PricingCalculatorProps) => {
 
     setTimeout(() => {
       try {
-        const basePrice = config.basePrices[formData.assignmentType]
         const levelMultiplier = config.levelMultipliers[formData.academicLevel]
         const deadlineMultiplier = config.deadlineMultipliers[formData.deadline]
-        const wordCount = parseInt(formData.wordCount)
+        const unitCount = parseInt(formData.wordCount, 10)
 
-        let calculatedPrice = basePrice * levelMultiplier * deadlineMultiplier * (wordCount / config.wordCountBase)
+        let calculatedPrice: number
+        if (formData.assignmentType === 'ppt_presentation') {
+          // ₹120 INR per slide converted into base AUD, then multiplied by selected currency rate
+          const perSlideAud = config.pptSlideBaseInr / config.inrPerAud
+          calculatedPrice = perSlideAud * levelMultiplier * deadlineMultiplier * unitCount
+        } else {
+          const basePrice = config.basePrices[formData.assignmentType]
+          calculatedPrice = basePrice * levelMultiplier * deadlineMultiplier * (unitCount / config.wordCountBase)
+        }
 
         const displayOriginalPrice = calculatedPrice * 1.25
-        let finalPrice = calculatedPrice
+        let finalPrice = formData.referralDiscount ? calculatedPrice * 0.95 : calculatedPrice
         let discountPercent = formData.referralDiscount ? 25 : 20
 
         const selectedCountry = countries.find(c => c.code === formData.country) || countries[0]
@@ -167,7 +181,12 @@ const PricingCalculator = ({ currency }: PricingCalculatorProps) => {
       </div>
 
       {/* Main Form */}
-      <form onSubmit={calculatePrice} className={styles.form}>
+      <form
+        onSubmit={calculatePrice}
+        className={styles.form}
+        toolname="calculate_assignment_price"
+        tooldescription="Calculate an instant assignment writing quote in AUD, NZD, GBP, USD, or CAD by selecting assignment type, academic level, word count, deadline, and optional referral discount."
+      >
         <div className={styles.formGroup}>
           <label className={styles.label}>Assignment Type</label>
           <select
@@ -184,6 +203,7 @@ const PricingCalculator = ({ currency }: PricingCalculatorProps) => {
             <option value="case_study">Case Study</option>
             <option value="programming">Programming</option>
             <option value="nursing">Nursing</option>
+            <option value="ppt_presentation">PPT Presentation</option>
           </select>
         </div>
 
@@ -206,19 +226,25 @@ const PricingCalculator = ({ currency }: PricingCalculatorProps) => {
           </div>
 
           <div className={styles.formGroup}>
-            <label className={styles.label}>Words</label>
+            <label className={styles.label}>{isPresentation ? 'Slide Count' : 'Words'}</label>
             <input
               type="number"
               name="wordCount"
               value={formData.wordCount}
               onChange={handleInputChange}
               className={styles.input}
-              placeholder="e.g., 2000"
-              min="250"
+              placeholder={isPresentation ? 'e.g., 10' : 'e.g., 2000'}
+              min={isPresentation ? '1' : '250'}
               required
             />
           </div>
         </div>
+
+        {isPresentation && (
+          <p style={{ fontSize: '0.78rem', color: 'var(--muted2)', marginTop: '-6px', marginBottom: '4px' }}>
+            Base rate: ₹120 INR / slide ({selectedCountry.symbol}{(120 / config.inrPerAud * selectedCountry.conversionRate).toFixed(2)} {selectedCountry.currency} / slide)
+          </p>
+        )}
 
         <div className={styles.formGroup}>
           <label className={styles.label}>Deadline</label>

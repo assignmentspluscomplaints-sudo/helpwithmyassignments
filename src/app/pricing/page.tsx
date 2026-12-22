@@ -114,7 +114,7 @@ export default function PricingPage() {
                     <h3>Can I pay in my currency?</h3>
                     <p>
                       Yes! Use the currency selector above the calculator to see prices 
-                      in AUD, NZD, GBP, or USD.
+                      in AUD, NZD, GBP, USD, CAD, or INR.
                     </p>
                   </div>
                 </div>

@@ -4,7 +4,9 @@
 import React, { useState } from 'react';
 import styles from './contact.module.css';
 
-interface FormData {
+const WEB3FORMS_ACCESS_KEY = 'e9c615c5-d640-4bc4-9af7-23f8bc824888';
+
+interface FormDataState {
   fullName: string;
   email: string;
   phone: string;
@@ -17,33 +19,29 @@ interface FormData {
   wordCount: string;
   citationStyle: string;
   description: string;
-  budget: string;
-  referral: string;
 }
 
 interface FormErrors {
   [key: string]: string;
 }
 
-export default function ContactForm() {
-  const [formData, setFormData] = useState<FormData>({
-    fullName: '',
-    email: '',
-    phone: '',
-    studentId: '',
-    university: '',
-    course: '',
-    projectType: '',
-    projectTitle: '',
-    deadline: '',
-    wordCount: '',
-    citationStyle: '',
-    description: '',
-    budget: '',
-    referral: '',
-  });
+const INITIAL_FORM_DATA: FormDataState = {
+  fullName: '',
+  email: '',
+  phone: '',
+  studentId: '',
+  university: '',
+  course: '',
+  projectType: '',
+  projectTitle: '',
+  deadline: '',
+  wordCount: '',
+  citationStyle: '',
+  description: '',
+};
 
-  const [files, setFiles] = useState<File[]>([]);
+export default function ContactForm() {
+  const [formData, setFormData] = useState<FormDataState>(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
@@ -104,27 +102,6 @@ export default function ContactForm() {
     }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const newFiles = Array.from(e.target.files);
-      const validFiles = newFiles.filter(file => file.size <= 25 * 1024 * 1024);
-      const invalidFiles = newFiles.filter(file => file.size > 25 * 1024 * 1024);
-      
-      if (invalidFiles.length > 0) {
-        setSubmitStatus({
-          type: 'error',
-          message: 'Some files exceed the 25MB limit and were not added.',
-        });
-      }
-      
-      setFiles((prev) => [...prev, ...validFiles]);
-    }
-  };
-
-  const removeFile = (index: number) => {
-    setFiles((prev) => prev.filter((_, i) => i !== index));
-  };
-
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
@@ -159,6 +136,7 @@ export default function ContactForm() {
     } else {
       const selectedDate = new Date(formData.deadline);
       const today = new Date();
+      today.setHours(0, 0, 0, 0);
       if (selectedDate < today) {
         newErrors.deadline = 'Deadline cannot be in the past';
       }
@@ -174,9 +152,9 @@ export default function ContactForm() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
     if (!validateForm()) {
       setSubmitStatus({
         type: 'error',
@@ -188,75 +166,51 @@ export default function ContactForm() {
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: '' });
 
-    const submitData = new FormData();
-    
-    Object.entries(formData).forEach(([key, value]) => {
-      submitData.append(key, value);
-    });
-
-    files.forEach((file, index) => {
-      submitData.append(`file-${index}`, file);
-    });
-
-    submitData.append('submittedAt', new Date().toISOString());
-
     try {
-      const emailBody = `
-        New Project Submission
-        
-        PERSONAL INFORMATION:
-        --------------------
-        Full Name: ${formData.fullName}
-        Email: ${formData.email}
-        Phone: ${formData.phone}
-        Student ID: ${formData.studentId || 'Not provided'}
-        University: ${formData.university}
-        Course/Program: ${formData.course || 'Not provided'}
-        
-        PROJECT DETAILS:
-        ---------------
-        Project Type: ${formData.projectType}
-        Project Title: ${formData.projectTitle}
-        Deadline: ${formData.deadline}
-        Word Count: ${formData.wordCount || 'Not specified'}
-        Citation Style: ${formData.citationStyle || 'Not specified'}
-        
-        PROJECT DESCRIPTION:
-        -------------------
-        ${formData.description}
-        
-        ADDITIONAL INFORMATION:
-        ----------------------
-        Budget: ${formData.budget || 'Not specified'}
-        How did you hear about us? ${formData.referral || 'Not specified'}
-        
-        FILES ATTACHED:
-        --------------
-        ${files.length > 0 
-          ? files.map(f => `- ${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB)`).join('\n')
-          : 'No files attached'}
-        
-        Submitted: ${new Date().toLocaleString()}
-      `;
+      const payload = new FormData();
+      payload.append('access_key', WEB3FORMS_ACCESS_KEY);
+      payload.append('subject', `New Project Submission: ${formData.projectTitle}`);
+      payload.append('from_name', formData.fullName);
+      payload.append('replyto', formData.email);
+      payload.append('Full Name', formData.fullName);
+      payload.append('Email', formData.email);
+      payload.append('Phone', formData.phone);
+      payload.append('Student ID', formData.studentId || 'Not provided');
+      payload.append('University', formData.university);
+      payload.append('Course/Program', formData.course || 'Not provided');
+      payload.append('Project Type', formData.projectType);
+      payload.append('Project Title', formData.projectTitle);
+      payload.append('Deadline', formData.deadline);
+      payload.append('Word Count', formData.wordCount || 'Not specified');
+      payload.append('Citation Style', formData.citationStyle || 'Not specified');
+      payload.append('Project Description', formData.description);
+      payload.append('Submitted At', new Date().toISOString());
 
-      const mailtoLink = `mailto:assignmentsplus@assigmentsplus.in?subject=New Project Submission: ${encodeURIComponent(formData.projectTitle)}&body=${encodeURIComponent(emailBody)}`;
-      
-      window.location.href = mailtoLink;
-
-      setSubmitStatus({
-        type: 'success',
-        message: 'Form prepared successfully! Your email client will open to send the details. Please check and send the email.',
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: payload,
       });
 
-      setTimeout(() => {
-        setSubmitStatus({ type: null, message: '' });
-      }, 10000);
+      const data = await response.json();
 
+      if (response.ok && data.success) {
+        setSubmitStatus({
+          type: 'success',
+          message: 'Success! Your project request has been sent. Our team will get back to you shortly.',
+        });
+        setFormData(INITIAL_FORM_DATA);
+        setErrors({});
+      } else {
+        setSubmitStatus({
+          type: 'error',
+          message: data.message || 'There was an error submitting your request. Please try again.',
+        });
+      }
     } catch (error) {
       console.error('Error submitting form:', error);
       setSubmitStatus({
         type: 'error',
-        message: 'There was an error preparing your submission. Please try again or email us directly.',
+        message: 'Something went wrong while sending your request. Please try again or email us directly.',
       });
     } finally {
       setIsSubmitting(false);
@@ -264,7 +218,15 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form
+      onSubmit={handleSubmit}
+      className={styles.form}
+      toolname="submit_assignment_inquiry"
+      tooldescription="Submit an assignment help project inquiry with subject, deadline, word count, citation style, and project description."
+    >
+      {/* Hidden Web3Forms access key */}
+      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+
       {/* Personal Information Section */}
       <div className={styles.formSection}>
         <h3 className={styles.sectionTitle}>Personal Information</h3>
@@ -477,93 +439,6 @@ export default function ContactForm() {
         </div>
       </div>
 
-      {/* File Upload Section */}
-      <div className={styles.formSection}>
-        <h3 className={styles.sectionTitle}>Upload Assessment Files</h3>
-        <div className={styles.fileUploadArea}>
-          <input
-            type="file"
-            id="fileUpload"
-            multiple
-            onChange={handleFileChange}
-            className={styles.fileInput}
-            accept=".pdf,.doc,.docx,.txt,.zip,.rar,.jpg,.jpeg,.png"
-          />
-          <label htmlFor="fileUpload" className={styles.fileUploadLabel}>
-            <div className={styles.fileUploadIcon}>📎</div>
-            <div className={styles.fileUploadText}>
-              <span className={styles.fileUploadTitle}>Click to upload</span>
-              <span className={styles.fileUploadHint}>
-                or drag and drop (PDF, DOC, DOCX, ZIP, Images)
-              </span>
-              <span className={styles.fileUploadLimit}>Maximum file size: 25MB</span>
-            </div>
-          </label>
-        </div>
-
-        {files.length > 0 && (
-          <div className={styles.fileList}>
-            <h4 className={styles.fileListTitle}>Selected Files:</h4>
-            {files.map((file, index) => (
-              <div key={index} className={styles.fileItem}>
-                <span className={styles.fileItemName}>
-                  {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)
-                </span>
-                <button
-                  type="button"
-                  onClick={() => removeFile(index)}
-                  className={styles.fileRemoveBtn}
-                >
-                  ✕
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Additional Information */}
-      <div className={styles.formSection}>
-        <h3 className={styles.sectionTitle}>Additional Information</h3>
-        <div className={styles.formGrid}>
-          <div className={styles.formGroup}>
-            <label htmlFor="budget" className={styles.label}>
-              Budget (USD)
-            </label>
-            <input
-              type="text"
-              id="budget"
-              name="budget"
-              value={formData.budget}
-              onChange={handleInputChange}
-              className={styles.input}
-              placeholder="e.g., $100-200"
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="referral" className={styles.label}>
-              How did you hear about us?
-            </label>
-            <select
-              id="referral"
-              name="referral"
-              value={formData.referral}
-              onChange={handleInputChange}
-              className={styles.select}
-            >
-              <option value="">Select an option</option>
-              <option value="Search Engine">Search Engine</option>
-              <option value="Social Media">Social Media</option>
-              <option value="Friend/Classmate">Friend/Classmate</option>
-              <option value="Professor">Professor</option>
-              <option value="Advertisement">Advertisement</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
       {/* Submit Status */}
       {submitStatus.type && (
         <div className={`${styles.statusMessage} ${styles[submitStatus.type]}`}>
@@ -581,7 +456,7 @@ export default function ContactForm() {
           {isSubmitting ? (
             <>
               <span className={styles.spinner}></span>
-              Preparing...
+              Sending...
             </>
           ) : (
             <>
@@ -593,9 +468,9 @@ export default function ContactForm() {
         <p className={styles.formNote}>
           By submitting this form, you agree to our{' '}
           <a href="/terms" className={styles.link}>Terms of Service</a> and{' '}
-          <a href="/privacy" className={styles.link}>Privacy Policy</a>.
-          Your information will be sent directly to{' '}
-          <strong>assignmentsplus@assigmentsplus.in</strong>
+          <a href="/privacy-policy" className={styles.link}>Privacy Policy</a>.
+          Your information will be sent securely to{' '}
+          <strong>help@helpwithmyassignments.com</strong>
         </p>
       </div>
     </form>

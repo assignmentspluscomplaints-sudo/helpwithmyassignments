@@ -5,16 +5,17 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LocationLink from "@/components/LocationLink";
 import FaqItem from "@/components/FaqItem";
-import { prisma } from "@/lib/prisma";
-import { getPublishedPostsFromFiles } from "@/lib/blogContentStore";
+import { getPublishedPostSummaries } from "@/lib/posts";
 import BlogCard from "@/components/BlogCard";
-import Script from "next/script";
+import { HOMEPAGE_FAQS, SERVICES_CATALOG, SITE, SITE_URL } from "@/lib/siteConfig";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Best Assignment Writing Service | Expert Help Online",
-  description: "Top-rated assignment writing service trusted by 50,000+ students. Get expert help with essays, dissertations, coursework & more. 24/7 support. Plagiarism-free guaranteed.",
+  description: SITE.description,
   alternates: {
-    canonical: "https://yourdomain.com",
+    canonical: SITE_URL,
   },
 };
 
@@ -119,78 +120,105 @@ const faqs = [
 ];
 
 export default async function HomePage() {
-  // Fetch latest 3 posts for homepage
-  let latestPosts: Array<{
-    id: number;
-    title: string;
-    slug: string;
-    excerpt: string | null;
-    coverImage: string | null;
-    category: string | null;
-    author: string | null;
-    readTime: number | null;
-    createdAt: Date | string;
-  }> = [];
+  // Fetch latest 3 post summaries (cached, no heavy content blobs)
+  const latestPosts = await getPublishedPostSummaries({ limit: 3 });
 
-  try {
-    const filePosts = getPublishedPostsFromFiles();
-    if (filePosts.length > 0) {
-      latestPosts = filePosts.slice(0, 3);
-    } else {
-      latestPosts = await prisma.post.findMany({
-        where: { published: true },
-        orderBy: { createdAt: "desc" },
-        take: 3,
-        select: {
-          id: true,
-          title: true,
-          slug: true,
-          excerpt: true,
-          coverImage: true,
-          category: true,
-          author: true,
-          readTime: true,
-          createdAt: true,
-        },
-      });
-    }
-  } catch {
-    // DB might not be set up yet
-  }
-
-  // Service schema for this page
-  const serviceSchema = {
+  // Complete SSR JSON-LD graph covering WebPage, Service, OfferCatalog, Offer, FAQPage, BreadcrumbList & ItemList
+  const homepageJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "Assignment Writing Service",
-    "provider": {
-      "@type": "Organization",
-      "name": "Expert Assignment Help",
-      "url": "https://yourdomain.com"
-    },
-    "areaServed": ["US", "GB", "AU", "CA", "AE", "IN"],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Academic Writing Services",
-      "itemListElement": subjects.map((subject, index) => ({
-        "@type": "Offer",
-        "position": index + 1,
-        "itemOffered": {
-          "@type": "Service",
-          "name": subject.name,
-          "description": subject.description,
-          "url": `https://yourdomain.com${subject.href}`
-        }
-      }))
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/#webpage`,
+        url: SITE_URL,
+        name: `${SITE.name} | Best Assignment Writing Service`,
+        description: SITE.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        dateModified: new Date().toISOString(),
+        inLanguage: "en",
+      },
+      {
+        "@type": "Service",
+        "@id": `${SITE_URL}/#service`,
+        name: "Assignment Writing Service",
+        serviceType: "Academic Writing & Tutoring Support",
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: ["US", "GB", "AU", "CA", "NZ", "AE", "IN"],
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "AUD",
+          lowPrice: "12.00",
+          highPrice: "33.00",
+          offerCount: SERVICES_CATALOG.length,
+          availability: "https://schema.org/InStock",
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Academic Writing Services",
+          itemListElement: SERVICES_CATALOG.slice(0, 12).map((service, index) => ({
+            "@type": "Offer",
+            position: index + 1,
+            priceCurrency: "AUD",
+            price: service.startingPriceAud.toFixed(2),
+            availability: "https://schema.org/InStock",
+            url: `${SITE_URL}${service.href}`,
+            itemOffered: {
+              "@type": "Service",
+              name: service.name,
+              description: service.description,
+              url: `${SITE_URL}${service.href}`,
+            },
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: HOMEPAGE_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+        ],
+      },
+      ...(latestPosts.length > 0
+        ? [
+            {
+              "@type": "ItemList",
+              "@id": `${SITE_URL}/#latest-posts`,
+              name: "Latest Study Guides & Blog Articles",
+              itemListElement: latestPosts.map((post, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                url: `${SITE_URL}/blog/${post.slug}`,
+                name: post.title,
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   return (
     <>
-      <Script
-        id="service-schema"
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }}
       />
       
       <Navbar />

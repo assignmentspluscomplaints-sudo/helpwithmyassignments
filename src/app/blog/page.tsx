@@ -3,88 +3,86 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/BlogCard";
-import { prisma } from "@/lib/prisma";
-import { getPublishedPostsFromFiles } from "@/lib/blogContentStore";
+import { getPublishedPostSummaries } from "@/lib/posts";
+import { SITE, SITE_URL } from "@/lib/siteConfig";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Blog | Academic Tips, Study Guides & Assignment Help",
   description:
     "Expert articles on assignment writing, study strategies, academic success tips, and subject-specific guides. Free resources for students worldwide.",
-  alternates: { canonical: "/blog" },
-  openGraph: { title: "Blog | HelpWithMyAssignments", url: "/blog" },
+  alternates: { canonical: `${SITE_URL}/blog` },
+  openGraph: {
+    title: `Blog | ${SITE.shortName}`,
+    url: `${SITE_URL}/blog`,
+    type: "website",
+  },
 };
 
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: { category?: string };
+  searchParams: { category?: string; q?: string };
 }) {
   const category = searchParams?.category || "All";
+  const query = searchParams?.q?.trim() || "";
 
-  let posts: Array<{
-    id: number;
-    title: string;
-    slug: string;
-    excerpt: string | null;
-    coverImage: string | null;
-    category: string | null;
-    author: string | null;
-    readTime: number | null;
-    createdAt: Date | string;
-  }> = [];
+  const allPosts = await getPublishedPostSummaries();
+  const categories = [
+    "All",
+    ...Array.from(
+      new Set(allPosts.map((p) => p.category || "General").filter(Boolean))
+    ),
+  ];
 
-  let categories: string[] = ["All"];
+  const posts = await getPublishedPostSummaries({ category, query });
 
-  try {
-    const filePosts = getPublishedPostsFromFiles();
-
-    if (filePosts.length > 0) {
-      // Get unique categories (filter out null)
-      const cats = Array.from(
-        new Set(filePosts.map((p) => p.category).filter((c): c is string => c != null))
-      );
-      categories = ["All", ...cats];
-      posts = category === "All" ? filePosts : filePosts.filter((p) => p.category === category);
-    } else {
-      // Fallback for dev environments where JSON exports haven't been generated yet.
-      const allPosts = await prisma.post.findMany({
-        where: { published: true },
-        orderBy: { createdAt: "desc" },
-        select: {
-          id: true,
-          title: true,
-          slug: true,
-          excerpt: true,
-          coverImage: true,
-          category: true,
-          author: true,
-          readTime: true,
-          createdAt: true,
-        },
-      });
-
-      // Get unique categories (filter out null)
-      const cats = Array.from(
-        new Set(
-          allPosts.map((p) => p.category).filter((c): c is string => c != null)
-        )
-      );
-      categories = ["All", ...cats];
-
-      // Filter by category
-      posts = category === "All" ? allPosts : allPosts.filter((p) => p.category === category);
-    }
-  } catch {
-    // DB not set up yet
-  }
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/blog#webpage`,
+        url: `${SITE_URL}/blog`,
+        name: `Blog & Study Guides | ${SITE.name}`,
+        description:
+          "Free guides, tips, and strategies from expert academics to help you write better, study smarter, and achieve HD+ grades.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/blog#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/blog#posts`,
+        name: "Published Blog Articles",
+        itemListElement: posts.map((post, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${SITE_URL}/blog/${post.slug}`,
+          name: post.title,
+        })),
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+      />
       <Navbar />
       <main>
         {/* Hero */}
         <section className="blog-hero">
-          {/* BG orbs */}
           <div
             style={{
               position: "absolute",
@@ -105,7 +103,7 @@ export default async function BlogPage({
                 display: "flex",
                 flexDirection: "column",
                 gap: "16px",
-                maxWidth: "640px",
+                maxWidth: "680px",
               }}
             >
               <span className="badge">Knowledge Hub</span>
@@ -124,6 +122,35 @@ export default async function BlogPage({
                 Free guides, tips, and strategies from expert academics to help
                 you write better, study smarter, and achieve more.
               </p>
+
+              {/* Search form (matches WebSite SearchAction schema) */}
+              <form
+                action="/blog"
+                method="GET"
+                role="search"
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  marginTop: "8px",
+                  maxWidth: "480px",
+                }}
+              >
+                {category !== "All" && (
+                  <input type="hidden" name="category" value={category} />
+                )}
+                <input
+                  type="search"
+                  name="q"
+                  defaultValue={query}
+                  placeholder="Search study guides & SEO articles..."
+                  aria-label="Search blog articles"
+                  className="form-input"
+                  style={{ flex: 1 }}
+                />
+                <button type="submit" className="btn btn-primary btn-sm">
+                  Search
+                </button>
+              </form>
             </div>
           </div>
         </section>
@@ -134,7 +161,7 @@ export default async function BlogPage({
             {categories.map((cat) => (
               <Link
                 key={cat}
-                href={cat === "All" ? "/blog" : `/blog?category=${cat}`}
+                href={cat === "All" ? "/blog" : `/blog?category=${encodeURIComponent(cat)}`}
                 className={`filter-btn ${category === cat ? "active" : ""}`}
               >
                 {cat}
@@ -142,11 +169,22 @@ export default async function BlogPage({
             ))}
           </div>
 
+          {query && (
+            <p style={{ color: "var(--muted)", marginBottom: "24px", fontSize: "0.95rem" }}>
+              Showing {posts.length} result{posts.length === 1 ? "" : "s"} for{" "}
+              <strong style={{ color: "var(--white)" }}>&ldquo;{query}&rdquo;</strong>{" "}
+              ·{" "}
+              <Link href="/blog" style={{ color: "var(--lime)" }}>
+                Clear search
+              </Link>
+            </p>
+          )}
+
           {/* Posts grid */}
           {posts.length > 0 ? (
             <div className="grid-3">
               {posts.map((post) => (
-                <BlogCard key={post.id} {...post} />
+                <BlogCard key={`${post.slug}-${post.id}`} {...post} />
               ))}
             </div>
           ) : (
@@ -167,13 +205,15 @@ export default async function BlogPage({
                   color: "var(--white)",
                 }}
               >
-                No posts yet
+                {query ? "No matching posts found" : "No posts yet"}
               </h2>
               <p style={{ marginBottom: "24px" }}>
-                Check back soon — we&apos;re publishing new content weekly.
+                {query
+                  ? "Try a different keyword or browse all categories."
+                  : "Check back soon — we're publishing new content weekly."}
               </p>
               <Link href="/admin/create" className="btn btn-primary">
-                Add First Post (Admin)
+                Add New Post (Admin)
               </Link>
             </div>
           )}

@@ -86,14 +86,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/finance-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/finance-assignment-writing-service",
   "name": "Finance Assignment Writing Service",
   "description": "Professional finance assignment help from qualified finance professionals. Comprehensive assistance with corporate finance, investments, financial markets, accounting, derivatives, portfolio management, risk management, financial modeling, and all finance disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to academic standards.",
-  "url": "https://helpassignments.com/finance-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/finance-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Finance Assignment Writing Service",
   "areaServed": {
@@ -166,13 +166,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Finance Assignment Writing Service",
-      "item": "https://helpassignments.com/finance-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/finance-assignment-writing-service"
     }
   ]
 }

@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/science-assignment-help",
+  "@id": "https://helpwithmyassignments.com/science-assignment-help",
   "name": "Science Assignment Help",
   "description": "Professional science assignment help from qualified scientists. Comprehensive assistance with biology, chemistry, physics, environmental science, and all scientific disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to academic standards including APA, MLA, and scientific formatting.",
-  "url": "https://helpassignments.com/science-assignment-help",
+  "url": "https://helpwithmyassignments.com/science-assignment-help",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Science Assignment Help",
   "areaServed": {
@@ -168,13 +168,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Science Assignment Help",
-      "item": "https://helpassignments.com/science-assignment-help"
+      "item": "https://helpwithmyassignments.com/science-assignment-help"
     }
   ]
 }

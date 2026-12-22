@@ -1,40 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getAdminFromCookie } from "@/lib/auth";
 import { upsertPostFile } from "@/lib/blogContentStore";
+import { getAllPostsAdmin, getPublishedPostSummaries, invalidatePostsCache } from "@/lib/posts";
 
-// GET /api/posts — public listing
+// GET /api/posts — public listing (or admin listing with ?admin=true)
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const admin = searchParams.get("admin") === "true";
-    const category = searchParams.get("category");
-    const take = parseInt(searchParams.get("take") || "50");
+    const category = searchParams.get("category") || undefined;
+    const query = searchParams.get("q") || undefined;
+    const takeRaw = parseInt(searchParams.get("take") || "50", 10);
+    const take = Number.isFinite(takeRaw) ? Math.min(Math.max(takeRaw, 1), 100) : 50;
 
-    const where: Record<string, unknown> = {};
-    if (!admin) where.published = true;
-    if (category && category !== "All") where.category = category;
+    if (admin) {
+      const session = await getAdminFromCookie();
+      if (!session) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
+      const posts = await getAllPostsAdmin();
+      return NextResponse.json({ posts: posts.slice(0, take) });
+    }
 
-    const posts = await prisma.post.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      take,
-      select: {
-        id: true,
-        title: true,
-        slug: true,
-        excerpt: true,
-        coverImage: true,
-        category: true,
-        author: true,
-        readTime: true,
-        published: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    });
-
+    const posts = await getPublishedPostSummaries({ category, query, limit: take });
     return NextResponse.json({ posts });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch posts" }, { status: 500 });
   }
 }
@@ -42,31 +33,63 @@ export async function GET(request: NextRequest) {
 // POST /api/posts — create (admin only)
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { title, slug, excerpt, content, coverImage, published, category, readTime, author } = body;
-
-    if (!title || !slug || !excerpt || !content) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    const session = await getAdminFromCookie();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // Auto-generate slug if not provided
-    const finalSlug = slug || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    const body = await request.json();
+    const {
+      title,
+      slug,
+      excerpt,
+      content,
+      coverImage,
+      published,
+      category,
+      readTime,
+      author,
+      metaTitle,
+      metaDesc,
+      focusKw,
+    } = body;
+
+    if (!title || !excerpt || !content) {
+      return NextResponse.json(
+        { error: "Title, excerpt, and content are required" },
+        { status: 400 }
+      );
+    }
+
+    const finalSlug =
+      (typeof slug === "string" && slug.trim()) ||
+      String(title)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+
+    const parsedReadTime =
+      Number.isFinite(Number(readTime)) && Number(readTime) > 0
+        ? Math.round(Number(readTime))
+        : 5;
 
     const post = await prisma.post.create({
       data: {
-        title,
+        title: String(title).trim(),
         slug: finalSlug,
-        excerpt,
-        content,
+        excerpt: String(excerpt).trim(),
+        content: String(content),
         coverImage: coverImage || null,
-        published: published || false,
+        published: Boolean(published),
         category: category || "General",
-        readTime: readTime || 5,
+        readTime: parsedReadTime,
         author: author || "Admin",
+        metaTitle: metaTitle || null,
+        metaDesc: metaDesc || null,
+        focusKw: focusKw || null,
       },
     });
 
-    // Also write a static JSON copy so the blog can be built without a DB.
     try {
       upsertPostFile({
         id: post.id,
@@ -86,9 +109,15 @@ export async function POST(request: NextRequest) {
       // Non-fatal: DB write already succeeded.
     }
 
+    invalidatePostsCache();
     return NextResponse.json({ post }, { status: 201 });
   } catch (error: unknown) {
-    if (error && typeof error === "object" && "code" in error && (error as Record<string, unknown>).code === "P2002") {
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      (error as Record<string, unknown>).code === "P2002"
+    ) {
       return NextResponse.json({ error: "Slug already exists" }, { status: 409 });
     }
     return NextResponse.json({ error: "Failed to create post" }, { status: 500 });

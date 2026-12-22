@@ -1,8 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./page.module.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { SITE, SITE_URL } from "@/lib/siteConfig";
+
+export const metadata: Metadata = {
+  title: "About Us | Global Academic Writing Experts",
+  description:
+    "Learn about Help With My Assignments — founded in 2015 by PhD graduates, trusted by 100,000+ students across Australia, UK, US, Canada, New Zealand, UAE, and India.",
+  alternates: { canonical: `${SITE_URL}/about` },
+  openGraph: {
+    title: `About Us | ${SITE.name}`,
+    url: `${SITE_URL}/about`,
+    type: "website",
+  },
+};
 
 // Icons as simple components (you can replace with your preferred icon library)
 const AwardIcon = () => (

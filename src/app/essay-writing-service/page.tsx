@@ -82,14 +82,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/essay-writing-service",
+  "@id": "https://helpwithmyassignments.com/essay-writing-service",
   "name": "Professional Essay Writing Service",
   "description": "Need a compelling argumentative essay, a reflective personal statement, or an analytical literary analysis? Our essay writing services cover all types and formats. Each essay is crafted from scratch, follows your specific guidelines, and adheres to APA, MLA, or Chicago style.",
-  "url": "https://helpassignments.com/essay-writing-service",
+  "url": "https://helpwithmyassignments.com/essay-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Essay Writing Service",
   "areaServed": {
@@ -155,13 +155,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Essay Writing Service",
-      "item": "https://helpassignments.com/essay-writing-service"
+      "item": "https://helpwithmyassignments.com/essay-writing-service"
     }
   ]
 }

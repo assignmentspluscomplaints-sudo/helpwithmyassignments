@@ -122,6 +122,17 @@ export default function AdminPosts() {
           <Link href="/admin/create" className="btn btn-primary btn-sm">+ New Post</Link>
         </div>
 
+        <div className="glass" style={{ padding: "16px 20px", marginBottom: "24px", borderColor: "rgba(180,255,80,0.2)" }}>
+          <p style={{ fontSize: "0.85rem", color: "var(--muted)", margin: 0 }}>
+            ✅ <strong style={{ color: "var(--lime)" }}>Auto-SEO &amp; AI Indexing Active:</strong> Every published post automatically appears in{" "}
+            <Link href="/blog" style={{ color: "var(--lime)" }}>/blog</Link>,{" "}
+            <Link href="/sitemap.xml" target="_blank" style={{ color: "var(--lime)" }}>/sitemap.xml</Link>,{" "}
+            <Link href="/rss.xml" target="_blank" style={{ color: "var(--lime)" }}>/rss.xml</Link>,{" "}
+            <Link href="/llms.txt" target="_blank" style={{ color: "var(--lime)" }}>/llms.txt</Link>,{" "}
+            <Link href="/llms-full.txt" target="_blank" style={{ color: "var(--lime)" }}>/llms-full.txt</Link>, and MCP search tools.
+          </p>
+        </div>
+
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "16px", marginBottom: "32px" }}>
           {[
             { label: "Total Posts", value: posts.length, icon: "📄" },

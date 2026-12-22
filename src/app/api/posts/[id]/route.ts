@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getAdminFromCookie } from "@/lib/auth";
 import { deletePostFileBySlug, upsertPostFile } from "@/lib/blogContentStore";
+import { invalidatePostsCache } from "@/lib/posts";
 
 interface RouteParams {
   params: { id: string };
@@ -9,10 +11,19 @@ interface RouteParams {
 // GET /api/posts/[id]
 export async function GET(_: NextRequest, { params }: RouteParams) {
   try {
-    const post = await prisma.post.findUnique({
-      where: { id: parseInt(params.id) },
-    });
+    const id = parseInt(params.id, 10);
+    if (!Number.isFinite(id)) {
+      return NextResponse.json({ error: "Invalid post ID" }, { status: 400 });
+    }
+    const post = await prisma.post.findUnique({ where: { id } });
     if (!post) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    if (!post.published) {
+      const session = await getAdminFromCookie();
+      if (!session) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
+    }
+    invalidatePostsCache();
     return NextResponse.json({ post });
   } catch {
     return NextResponse.json({ error: "Failed to fetch post" }, { status: 500 });
@@ -21,29 +32,58 @@ export async function GET(_: NextRequest, { params }: RouteParams) {
 
 // PUT /api/posts/[id]
 export async function PUT(request: NextRequest, { params }: RouteParams) {
+  const session = await getAdminFromCookie();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const body = await request.json();
-    const { title, slug, excerpt, content, coverImage, published, category, readTime, author } = body;
+    const {
+      title,
+      slug,
+      excerpt,
+      content,
+      coverImage,
+      published,
+      category,
+      readTime,
+      author,
+      metaTitle,
+      metaDesc,
+      focusKw,
+    } = body;
 
-    const id = parseInt(params.id);
+    const id = parseInt(params.id, 10);
+    if (!Number.isFinite(id)) {
+      return NextResponse.json({ error: "Invalid post ID" }, { status: 400 });
+    }
+
     const oldPost = await prisma.post.findUnique({ where: { id } });
+    if (!oldPost) {
+      return NextResponse.json({ error: "Post not found" }, { status: 404 });
+    }
 
     const post = await prisma.post.update({
       where: { id },
       data: {
-        ...(title && { title }),
-        ...(slug && { slug }),
-        ...(excerpt && { excerpt }),
-        ...(content && { content }),
-        coverImage: coverImage ?? undefined,
-        ...(published !== undefined && { published }),
-        ...(category && { category }),
-        ...(readTime && { readTime }),
-        ...(author && { author }),
+        ...(title !== undefined && title !== "" && { title: String(title) }),
+        ...(slug !== undefined && slug !== "" && { slug: String(slug) }),
+        ...(excerpt !== undefined && excerpt !== "" && { excerpt: String(excerpt) }),
+        ...(content !== undefined && content !== "" && { content: String(content) }),
+        ...(coverImage !== undefined && { coverImage: coverImage || null }),
+        ...(published !== undefined && { published: Boolean(published) }),
+        ...(category !== undefined && category !== "" && { category: String(category) }),
+        ...(readTime !== undefined &&
+          Number.isFinite(Number(readTime)) &&
+          Number(readTime) > 0 && { readTime: Math.round(Number(readTime)) }),
+        ...(author !== undefined && author !== "" && { author: String(author) }),
+        ...(metaTitle !== undefined && { metaTitle: metaTitle || null }),
+        ...(metaDesc !== undefined && { metaDesc: metaDesc || null }),
+        ...(focusKw !== undefined && { focusKw: focusKw || null }),
       },
     });
 
-    // Keep the JSON mirror in sync (best-effort, non-fatal).
     try {
       upsertPostFile({
         id: post.id,
@@ -60,13 +100,14 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
         content: post.content,
       });
 
-      if (oldPost && oldPost.slug && oldPost.slug !== post.slug) {
+      if (oldPost.slug && oldPost.slug !== post.slug) {
         deletePostFileBySlug(oldPost.slug);
       }
     } catch {
       // Non-fatal
     }
 
+    invalidatePostsCache();
     return NextResponse.json({ post });
   } catch {
     return NextResponse.json({ error: "Failed to update post" }, { status: 500 });
@@ -75,18 +116,25 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
 // DELETE /api/posts/[id]
 export async function DELETE(_: NextRequest, { params }: RouteParams) {
-  try {
-    const id = parseInt(params.id);
-    const oldPost = await prisma.post.findUnique({ where: { id } });
+  const session = await getAdminFromCookie();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  try {
+    const id = parseInt(params.id, 10);
+    if (!Number.isFinite(id)) {
+      return NextResponse.json({ error: "Invalid post ID" }, { status: 400 });
+    }
+    const oldPost = await prisma.post.findUnique({ where: { id } });
     await prisma.post.delete({ where: { id } });
 
-    // Keep the JSON mirror in sync (best-effort, non-fatal).
     try {
       if (oldPost?.slug) deletePostFileBySlug(oldPost.slug);
     } catch {
       // Non-fatal
     }
+    invalidatePostsCache();
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete post" }, { status: 500 });

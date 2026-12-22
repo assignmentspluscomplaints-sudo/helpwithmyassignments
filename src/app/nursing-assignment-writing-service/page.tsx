@@ -84,14 +84,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/nursing-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/nursing-assignment-writing-service",
   "name": "Nursing Assignment Writing Service",
   "description": "Professional nursing assignment help from qualified nursing professionals. Comprehensive assistance with fundamentals of nursing, medical-surgical nursing, pediatric nursing, mental health nursing, community health nursing, and all nursing disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to APA 7th edition and other academic standards.",
-  "url": "https://helpassignments.com/nursing-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/nursing-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Nursing Assignment Writing Service",
   "areaServed": {
@@ -164,13 +164,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Nursing Assignment Writing Service",
-      "item": "https://helpassignments.com/nursing-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/nursing-assignment-writing-service"
     }
   ]
 }

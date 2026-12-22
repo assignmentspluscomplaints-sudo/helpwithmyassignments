@@ -89,14 +89,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/editing-essay",
+  "@id": "https://helpwithmyassignments.com/editing-essay",
   "name": "Editing & Proofreading for Essays",
   "description": "Already written your essay but need a second look? Our editing essay service polishes your work, fixing grammar errors, improving flow, and ensuring proper citation format. We help you elevate your draft to achieve higher grades.",
-  "url": "https://helpassignments.com/editing-essay",
+  "url": "https://helpwithmyassignments.com/editing-essay",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Editing & Proofreading Service",
   "areaServed": {
@@ -162,13 +162,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Editing & Proofreading",
-      "item": "https://helpassignments.com/editing-essay"
+      "item": "https://helpwithmyassignments.com/editing-essay"
     }
   ]
 }

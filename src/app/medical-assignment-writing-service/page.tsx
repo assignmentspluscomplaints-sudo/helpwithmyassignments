@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/medical-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/medical-assignment-writing-service",
   "name": "Medical Assignment Writing Service",
   "description": "Professional medical assignment help from qualified healthcare professionals. Comprehensive assistance with nursing, medicine, pharmacology, anatomy, physiology, pathology, and all medical disciplines. Each assignment is crafted from scratch, follows your specific guidelines, and adheres to medical writing standards including AMA, APA, and Vancouver citation styles.",
-  "url": "https://helpassignments.com/medical-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/medical-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Medical Assignment Writing Service",
   "areaServed": {
@@ -168,13 +168,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Medical Assignment Writing Service",
-      "item": "https://helpassignments.com/medical-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/medical-assignment-writing-service"
     }
   ]
 }

@@ -2,14 +2,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import Script from "next/script";
+import { SITE_URL } from "@/lib/siteConfig";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import styles from "./HowItWorks.module.css";
 
 // Dynamic metadata for SEO
 export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://yourdomain.com';
+  const baseUrl = SITE_URL;
   
   return {
     metadataBase: new URL(baseUrl),
@@ -47,8 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: '/how-it-works',
       languages: {
         'en-US': '/how-it-works',
-        'en-GB': '/uk/how-it-works',
-        'en-AU': '/au/how-it-works',
+        'en-GB': '/countries/uk',
+        'en-AU': '/countries/au',
       },
     },
     robots: {
@@ -220,7 +220,7 @@ export default function HowItWorksPage() {
       "name": step.title,
       "text": step.description,
       "image": step.image,
-      "url": `https://yourdomain.com/how-it-works#step-${step.id}`
+      "url": `${SITE_URL}/how-it-works#step-${step.id}`
     })),
     "tool": [
       {
@@ -254,14 +254,12 @@ export default function HowItWorksPage() {
 
   return (
     <>
-      {/* JSON-LD Structured Data */}
-      <Script
-        id="how-it-works-schema"
+      {/* JSON-LD Structured Data (SSR for all crawlers) */}
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howItWorksSchema) }}
       />
-      <Script
-        id="faq-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />

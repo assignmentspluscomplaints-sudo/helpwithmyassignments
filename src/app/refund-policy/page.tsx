@@ -190,8 +190,8 @@ export default function RefundPolicyPage() {
                 For refund requests or questions about this policy, please contact us at:
               </p>
               <div className={styles.contactInfo}>
-                <p><strong>Email:</strong> <a href="mailto:refunds@helpassignments.com" className={styles.link}>refunds@helpassignments.com</a></p>
-                <p><strong>Support:</strong> <a href="mailto:support@helpassignments.com" className={styles.link}>support@helpassignments.com</a></p>
+                <p><strong>Email:</strong> <a href="mailto:refunds@helpwithmyassignments.com" className={styles.link}>refunds@helpwithmyassignments.com</a></p>
+                <p><strong>Support:</strong> <a href="mailto:support@helpwithmyassignments.com" className={styles.link}>support@helpwithmyassignments.com</a></p>
                 <p><strong>Phone:</strong> +1 (800) 123-4567</p>
               </div>
             </section>

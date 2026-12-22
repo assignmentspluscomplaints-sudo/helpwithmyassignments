@@ -90,14 +90,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/engineering-assignment-help",
+  "@id": "https://helpwithmyassignments.com/engineering-assignment-help",
   "name": "Engineering Assignment Help",
   "description": "Professional engineering assignment help from qualified engineers. Comprehensive assistance with mechanical, civil, electrical, chemical, computer engineering, and all engineering disciplines. Each assignment features accurate calculations, detailed solutions, and clear explanations following your specific requirements.",
-  "url": "https://helpassignments.com/engineering-assignment-help",
+  "url": "https://helpwithmyassignments.com/engineering-assignment-help",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Engineering Assignment Help",
   "areaServed": {
@@ -170,13 +170,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Engineering Assignment Help",
-      "item": "https://helpassignments.com/engineering-assignment-help"
+      "item": "https://helpwithmyassignments.com/engineering-assignment-help"
     }
   ]
 }

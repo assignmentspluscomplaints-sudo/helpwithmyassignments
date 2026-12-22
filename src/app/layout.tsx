@@ -2,8 +2,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import WebMCPTools from "@/components/WebMCPTools";
+import { SITE, SITE_URL, buildOrganizationJsonLd } from "@/lib/siteConfig";
 
-// Font optimization with next/font
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
@@ -42,13 +43,28 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
+const verification: Metadata["verification"] = {};
+if (process.env.GOOGLE_SITE_VERIFICATION) {
+  verification.google = process.env.GOOGLE_SITE_VERIFICATION;
+}
+if (process.env.YANDEX_SITE_VERIFICATION) {
+  verification.yandex = process.env.YANDEX_SITE_VERIFICATION;
+}
+const otherVerification: Record<string, string> = {};
+if (process.env.BING_SITE_VERIFICATION) {
+  otherVerification["msvalidate.01"] = process.env.BING_SITE_VERIFICATION;
+}
+if (Object.keys(otherVerification).length > 0) {
+  verification.other = otherVerification;
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://helpassignments.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s | Help With My Assignments",
-    default: "Help With My Assignments | Expert Academic Writing Service",
+    template: `%s | ${SITE.name}`,
+    default: `${SITE.name} | Expert Academic Writing Service`,
   },
-  description: "Top-rated assignment writing service trusted by 50,000+ students. Get expert help with essays, dissertations, coursework & more. 24/7 support. Plagiarism-free guaranteed.",
+  description: SITE.description,
   keywords: [
     "assignment writing service",
     "assignment writing services",
@@ -64,11 +80,11 @@ export const metadata: Metadata = {
     "dissertation help",
     "thesis writing service",
     "coursework help",
-    "homework help online"
+    "homework help online",
   ],
-  authors: [{ name: "Help With My Assignments", url: "https://helpassignments.com" }],
-  creator: "Help With My Assignments",
-  publisher: "Help With My Assignments",
+  authors: [{ name: SITE.name, url: SITE_URL }],
+  creator: SITE.name,
+  publisher: SITE.name,
   formatDetection: {
     email: false,
     address: false,
@@ -80,22 +96,22 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
-    title: "Help With My Assignments | Expert Academic Writing Service",
-    description: "Top-rated assignment writing service trusted by 50,000+ students. Get expert help with essays, dissertations, coursework & more.",
-    url: "https://helpassignments.com",
-    siteName: "Help With My Assignments",
+    title: `${SITE.name} | Expert Academic Writing Service`,
+    description: SITE.description,
+    url: SITE_URL,
+    siteName: SITE.name,
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Help With My Assignments - Expert Academic Writing Service",
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: `${SITE.name} - Expert Academic Writing Service`,
       },
     ],
     locale: "en_US",
@@ -103,55 +119,45 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Help With My Assignments | Expert Academic Writing Service",
-    description: "Top-rated assignment writing service trusted by 50,000+ students.",
-    images: ["/twitter-image.jpg"],
-    creator: "@helpassignments",
-    site: "@helpassignments",
+    title: `${SITE.name} | Expert Academic Writing Service`,
+    description: SITE.description,
+    images: ["/logo.png"],
+    creator: "@helpwithmyassignments",
+    site: "@helpwithmyassignments",
   },
   alternates: {
-    canonical: "https://helpassignments.com",
+    canonical: SITE_URL,
+    types: {
+      "application/rss+xml": `${SITE_URL}/rss.xml`,
+      "text/markdown": `${SITE_URL}/index.md`,
+    },
     languages: {
-      'en-US': 'https://helpassignments.com',
-      'en-AU': 'https://helpassignments.com/au',
-      'en-GB': 'https://helpassignments.com/uk',
-      'en-CA': 'https://helpassignments.com/ca',
-      'en-NZ': 'https://helpassignments.com/nz',
-      'en-IE': 'https://helpassignments.com/ie',
+      "x-default": SITE_URL,
+      "en-US": `${SITE_URL}/countries/us`,
+      "en-AU": `${SITE_URL}/countries/au`,
+      "en-GB": `${SITE_URL}/countries/uk`,
+      "en-CA": `${SITE_URL}/countries/ca`,
+      "en-NZ": `${SITE_URL}/countries/nz`,
+      "en-AE": `${SITE_URL}/countries/uae`,
+      "en-IN": `${SITE_URL}/countries/in`,
     },
   },
-  // FIXED: Use 'other' object for custom verification codes
-  verification: {
-    google: "your-google-verification-code",
-    yandex: "your-yandex-verification-code",
-    other: {
-      'bing': 'your-bing-verification-code',
-      'facebook-domain-verification': 'your-facebook-verification-code',
-      'pinterest-site-verification': 'your-pinterest-code',
-      'baidu-site-verification': 'your-baidu-code',
-      'naver-site-verification': 'your-naver-code',
-    },
-  },
+  ...(Object.keys(verification).length > 0 ? { verification } : {}),
   category: "education",
-  // SIMPLIFIED FAVICON CONFIGURATION - This is the key part
   icons: {
-  icon: '/logo.png',
-  shortcut: '/logo.png',
-  apple: '/logo.png',
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
   },
-  manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    title: "Help With My Assignments",
+    title: SITE.name,
     statusBarStyle: "default",
   },
-  applicationName: "Help With My Assignments",
+  applicationName: SITE.name,
   referrer: "origin-when-cross-origin",
   other: {
-    'mobile-web-app-capable': 'yes',
-    'msapplication-TileColor': '#635bff',
-    'msapplication-TileImage': '/mstile-150x150.png',
-    'msapplication-config': '/browserconfig.xml',
+    "mobile-web-app-capable": "yes",
   },
 };
 
@@ -160,76 +166,38 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://helpassignments.com",
-    name: "Help With My Assignments",
-    url: "https://helpassignments.com",
-    logo: "https://helpassignments.com/logo.png",
-    image: "https://helpassignments.com/hero-image.jpg",
-    description: "Premium assignment writing service with PhD experts. Get plagiarism-free academic help 24/7 for essays, dissertations, coursework, and more.",
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "US",
-      addressLocality: "New York",
-      addressRegion: "NY",
-      postalCode: "10001",
-      streetAddress: "488 Madison Ave Suite 1000"
-    },
-    priceRange: "$$$",
-    telephone: "+1-800-555-0123",
-    email: "help@helpassignments.com",
-    sameAs: [
-      "https://facebook.com/helpassignments",
-      "https://twitter.com/helpassignments",
-      "https://linkedin.com/company/helpassignments",
-      "https://instagram.com/helpassignments",
-      "https://pinterest.com/helpassignments",
-      "https://youtube.com/@helpassignments"
-    ],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "00:00",
-        closes: "23:59"
-      }
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "52347",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+  const organizationJsonLd = buildOrganizationJsonLd();
 
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${playfair.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${playfair.variable}`}
+    >
       <head>
-        {/* ULTRA SIMPLE FAVICON - This guarantees it works */}
         <link rel="icon" href="/logo.png" type="image/png" />
         <link rel="shortcut icon" href="/logo.png" type="image/png" />
-        
-        {/* Apple Touch Icon */}
         <link rel="apple-touch-icon" href="/logo.png" />
-        
-        {/* Preconnect to important origins */}
+
+        {/* Agent & AI discovery links */}
+        <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Site Summary" />
+        <link rel="alternate" href="/llms-full.txt" type="text/plain" title="Full LLM Context" />
+        <link rel="alternate" href="/index.md" type="text/markdown" title="Markdown Version" />
+        <link rel="alternate" href="/rss.xml" type="application/rss+xml" title="Blog RSS Feed" />
+        <link rel="service-meta" href="/.well-known/mcp/server-card.json" type="application/json" title="MCP Server Card" />
+
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        
-        {/* DNS Prefetch */}
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-        
-        {/* JSON-LD Structured Data */}
+
+        {/* Site-wide Organization, LocalBusiness, ProfessionalService & WebSite JSON-LD */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
       <body className={`${inter.className} antialiased`}>
+        <WebMCPTools />
         {children}
       </body>
     </html>

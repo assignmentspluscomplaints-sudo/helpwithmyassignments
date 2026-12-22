@@ -1,62 +1,69 @@
 import { MetadataRoute } from "next";
-import { prisma } from "@/lib/prisma";
-import { getPublishedPostsFromFiles } from "@/lib/blogContentStore";
+import { getPublishedPostSummaries } from "@/lib/posts";
+import {
+  CORE_PAGES,
+  COUNTRIES_CATALOG,
+  SERVICES_CATALOG,
+  SITE_URL,
+} from "@/lib/siteConfig";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://helpwithmyassignments.com";
+  const now = new Date();
+  const posts = await getPublishedPostSummaries();
 
-  // Static pages
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    // Service pages
-    { url: `${baseUrl}/assignment-writing-service`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/assignment-writing-help`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
-    { url: `${baseUrl}/cheap-assignment-writing-service`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/urgent-assignment-writing-help`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/law-assignment-writing-service`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.75 },
-    { url: `${baseUrl}/nursing-assignment-writing-service`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.75 },
-    { url: `${baseUrl}/mba-assignment-writing-service`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.75 },
-    // Location pages
-    { url: `${baseUrl}/australia`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/uk`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/us`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/canada`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.75 },
-    { url: `${baseUrl}/uae`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.75 },
-    { url: `${baseUrl}/india`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.75 },
-  ];
+  const latestPostDate =
+    posts.length > 0
+      ? new Date(
+          Math.max(...posts.map((p) => new Date(p.updatedAt).getTime()))
+        )
+      : now;
 
-  // Dynamic blog posts
-  let blogRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const filePosts = getPublishedPostsFromFiles();
-    if (filePosts.length > 0) {
-      blogRoutes = filePosts.map((post) => ({
-        url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: new Date(post.updatedAt),
-        changeFrequency: "weekly" as const,
-        priority: 0.7,
-      }));
-    } else {
-      const posts = await prisma.post.findMany({
-        where: { published: true },
-        select: { slug: true, updatedAt: true },
-        orderBy: { updatedAt: "desc" },
-      });
+  // Ensure lastmod is always fresh (never stale)
+  const freshBlogDate =
+    latestPostDate.getTime() > now.getTime() - 1000 * 60 * 60 * 24 * 30
+      ? latestPostDate
+      : now;
 
-      blogRoutes = posts.map((post) => ({
-        url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: post.updatedAt,
-        changeFrequency: "weekly" as const,
-        priority: 0.7,
-      }));
-    }
-  } catch {
-    // DB not ready
-  }
+  const coreRoutes: MetadataRoute.Sitemap = CORE_PAGES.map((page) => ({
+    url: `${SITE_URL}${page.href === "/" ? "" : page.href}`,
+    lastModified: page.href === "/blog" ? freshBlogDate : now,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }));
 
-  return [...staticRoutes, ...blogRoutes];
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICES_CATALOG.map((service) => ({
+    url: `${SITE_URL}${service.href}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
+  const countryRoutes: MetadataRoute.Sitemap = COUNTRIES_CATALOG.map((country) => ({
+    url: `${SITE_URL}${country.href}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => {
+    const updated = new Date(post.updatedAt);
+    return {
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: Number.isNaN(updated.getTime()) ? now : updated,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    };
+  });
+
+  // Deduplicate by URL just in case
+  const seen = new Set<string>();
+  const all = [...coreRoutes, ...serviceRoutes, ...countryRoutes, ...blogRoutes];
+  return all.filter((item) => {
+    if (seen.has(item.url)) return false;
+    seen.add(item.url);
+    return true;
+  });
 }

@@ -98,12 +98,12 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://helpassignments.com/countries/in",
+  "@id": "https://helpwithmyassignments.com/countries/in",
   "name": "Assignment Help India",
   "description": "Premium assignment writing service for Indian students. Expert help from PhD qualified writers across all Indian universities (IITs, NITs, DU, Mumbai University). Specializing in MBA, engineering, and thesis writing services.",
-  "url": "https://helpassignments.com/countries/in",
-  "logo": "https://helpassignments.com/images/in/logo.png",
-  "image": "https://helpassignments.com/images/in/hero-india-assignment-help.jpg",
+  "url": "https://helpwithmyassignments.com/countries/in",
+  "logo": "https://helpwithmyassignments.com/images/in/logo.png",
+  "image": "https://helpwithmyassignments.com/images/in/hero-india-assignment-help.jpg",
   "priceRange": "₹₹",
   "telephone": "+91-98765-43210",
   "email": "help@helpassignments.in",
@@ -193,13 +193,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Assignment Help India",
-      "item": "https://helpassignments.com/countries/in"
+      "item": "https://helpwithmyassignments.com/countries/in"
     }
   ]
 }

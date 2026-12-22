@@ -88,14 +88,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/programming-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/programming-assignment-writing-service",
   "name": "Programming Assignment Writing Service",
   "description": "Professional programming assignment help from qualified developers. Comprehensive assistance with Python, Java, C++, JavaScript, web development, data structures, algorithms, databases, machine learning, and all programming languages. Each assignment features original, well-documented code that follows best practices and your specific requirements.",
-  "url": "https://helpassignments.com/programming-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/programming-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Programming Assignment Writing Service",
   "areaServed": {
@@ -168,13 +168,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Programming Assignment Writing Service",
-      "item": "https://helpassignments.com/programming-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/programming-assignment-writing-service"
     }
   ]
 }

@@ -87,14 +87,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://helpassignments.com/cheap-assignment-writing-service",
+  "@id": "https://helpwithmyassignments.com/cheap-assignment-writing-service",
   "name": "Cheap Assignment Help",
   "description": "Quality assignments at student-friendly prices. Our cheap assignment help service delivers high-quality work without breaking your budget. Affordable rates, no hidden fees, and the same quality as premium services.",
-  "url": "https://helpassignments.com/cheap-assignment-writing-service",
+  "url": "https://helpwithmyassignments.com/cheap-assignment-writing-service",
   "provider": {
     "@type": "Organization",
     "name": "HelpWithMyAssignments",
-    "url": "https://helpassignments.com"
+    "url": "https://helpwithmyassignments.com"
   },
   "serviceType": "Cheap Assignment Writing Service",
   "areaServed": {
@@ -160,13 +160,13 @@ const breadcrumbData = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://helpassignments.com"
+      "item": "https://helpwithmyassignments.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Cheap Assignment Help",
-      "item": "https://helpassignments.com/cheap-assignment-writing-service"
+      "item": "https://helpwithmyassignments.com/cheap-assignment-writing-service"
     }
   ]
 }

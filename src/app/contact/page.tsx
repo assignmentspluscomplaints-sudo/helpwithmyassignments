@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
     title: "Contact Us | Submit Your Project",
     description:
-      "Share your project requirements with us. Upload your assessment files and get expert help with your assignments.",
+      "Share your project requirements with us and get expert help with your assignments.",
   };
 
 export default function ContactPage() {
@@ -33,7 +33,7 @@ export default function ContactPage() {
               Share Your <span className={styles.gradientText}>Project</span>
             </h1>
             <p className={styles.heroSubtitle}>
-              Tell us about your assignment requirements and upload your assessment files. 
+              Tell us about your assignment requirements.
               Our experts will get back to you within 24 hours.
             </p>
           </div>
@@ -70,11 +70,11 @@ export default function ContactPage() {
             </div>
 
             <div className={styles.infoCard}>
-              <div className={styles.infoIcon}>📎</div>
-              <h3 className={styles.infoTitle}>File Upload</h3>
+              <div className={styles.infoIcon}>🎓</div>
+              <h3 className={styles.infoTitle}>Expert Matching</h3>
               <p className={styles.infoText}>
-                Upload your assessment files (PDF, DOC, DOCX, ZIP). Maximum file size: 25MB. 
-                Multiple files allowed.
+                We match your project with a PhD-qualified subject specialist familiar
+                with your university&apos;s referencing and grading standards.
               </p>
             </div>
 
@@ -108,8 +108,8 @@ export default function ContactPage() {
               For urgent projects or immediate assistance, reach out to us directly
             </p>
             <div className={styles.ctaActions}>
-              <a href="mailto:HelpWithMyAssignments@HelpWithMyAssignments.com" className={`${styles.btn} ${styles.btnPrimary} ${styles.btnLg}`}>
-                📧 HelpWithMyAssignments@HelpWithMyAssignments.com
+              <a href="mailto:help@helpwithmyassignments.com" className={`${styles.btn} ${styles.btnPrimary} ${styles.btnLg}`}>
+                📧 help@helpwithmyassignments.com
               </a>
             </div>
             <div className={styles.ctaTrustBadge}>

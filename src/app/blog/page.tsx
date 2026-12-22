@@ -23,10 +23,11 @@ export const metadata: Metadata = {
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: { category?: string; q?: string };
+  searchParams: Promise<{ category?: string; q?: string }>;
 }) {
-  const category = searchParams?.category || "All";
-  const query = searchParams?.q?.trim() || "";
+  const sp = await searchParams;
+  const category = sp?.category || "All";
+  const query = sp?.q?.trim() || "";
 
   const allPosts = await getPublishedPostSummaries();
   const categories = [

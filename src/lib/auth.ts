@@ -16,14 +16,14 @@ export function verifyToken(token: string) {
 }
 
 export async function getAdminFromCookie() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get("admin_token")?.value;
   if (!token) return null;
   return verifyToken(token);
 }
 
-export function isAdminAuthenticated() {
-  const cookieStore = cookies();
+export async function isAdminAuthenticated() {
+  const cookieStore = await cookies();
   const token = cookieStore.get("admin_token")?.value;
   if (!token) return false;
   const decoded = verifyToken(token);

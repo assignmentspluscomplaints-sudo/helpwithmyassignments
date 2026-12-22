@@ -14,11 +14,12 @@ import { SITE, SITE_URL } from "@/lib/siteConfig";
 export const dynamic = "force-dynamic";
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = await getPublishedPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPublishedPostBySlug(slug);
   if (!post) return {};
 
   const title = post.metaTitle || `${post.title} | ${SITE.shortName}`;
@@ -56,7 +57,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const post = await getPublishedPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPublishedPostBySlug(slug);
   if (!post) notFound();
 
   const categoryLabel = post.category || "General";

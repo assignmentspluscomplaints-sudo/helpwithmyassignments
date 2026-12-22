@@ -5,13 +5,14 @@ import { deletePostFileBySlug, upsertPostFile } from "@/lib/blogContentStore";
 import { invalidatePostsCache } from "@/lib/posts";
 
 interface RouteParams {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 // GET /api/posts/[id]
 export async function GET(_: NextRequest, { params }: RouteParams) {
   try {
-    const id = parseInt(params.id, 10);
+    const { id: rawId } = await params;
+    const id = parseInt(rawId, 10);
     if (!Number.isFinite(id)) {
       return NextResponse.json({ error: "Invalid post ID" }, { status: 400 });
     }
@@ -54,7 +55,8 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       focusKw,
     } = body;
 
-    const id = parseInt(params.id, 10);
+    const { id: rawId } = await params;
+    const id = parseInt(rawId, 10);
     if (!Number.isFinite(id)) {
       return NextResponse.json({ error: "Invalid post ID" }, { status: 400 });
     }
@@ -122,7 +124,8 @@ export async function DELETE(_: NextRequest, { params }: RouteParams) {
   }
 
   try {
-    const id = parseInt(params.id, 10);
+    const { id: rawId } = await params;
+    const id = parseInt(rawId, 10);
     if (!Number.isFinite(id)) {
       return NextResponse.json({ error: "Invalid post ID" }, { status: 400 });
     }

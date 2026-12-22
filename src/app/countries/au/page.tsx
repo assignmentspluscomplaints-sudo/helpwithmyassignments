@@ -13,10 +13,12 @@ const OG_IMAGE = `${SITE_URL}/images/blog/campus.webp`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title:
-    "Academic Writing Support and Tutoring Australia | Help With My Assignments",
+  title: {
+    absolute:
+      "Academic Writing Support & Tutoring Australia | Help With My Assignments",
+  },
   description:
-    "Ethical academic writing support, 1-on-1 tutoring, proofreading, draft feedback, and AGLC/APA 7 referencing help for Australian university students. You keep authorship; we help you learn and improve.",
+    "Ethical academic support for Australian students: 1-on-1 tutoring, proofreading, referencing guidance, research support, and feedback on your own draft.",
   keywords: [
     "academic writing support australia",
     "online tutoring australia university",
@@ -327,15 +329,14 @@ export default function AustralianHomePage() {
                   </div>
 
                   <h1 className={styles.heroTitle}>
-                    Ethical Academic Writing Support{" "}
+                    Ethical Academic Support{" "}
                     <span className={styles.highlight}>for Australian Students</span>
                   </h1>
 
                   <p className={styles.heroDescription}>
-                    Build stronger arguments, polish your own drafts, and master
-                    AGLC4, APA 7th, and Harvard referencing with 1-on-1 tutoring,
-                    essay feedback, and proofreading — designed around Australian
-                    university standards.
+                    Build stronger arguments and keep full authorship with 1-on-1
+                    tutoring, proofreading, referencing guidance (AGLC4, APA 7th,
+                    Harvard), research support, and feedback on your own draft.
                   </p>
 
                   <div className={styles.heroStats}>
@@ -360,11 +361,11 @@ export default function AustralianHomePage() {
 
                   <div className={styles.heroCta}>
                     <Link href="/contact" className={styles.primaryButton}>
-                      Book Support Session
+                      Get Feedback on Your Draft
                     </Link>
-                    <a href={SITE.phoneHref} className={styles.phoneButton}>
-                      Call {SITE.phone}
-                    </a>
+                    <Link href="/countries/au/tutoring" className={styles.phoneButton}>
+                      Book Online Tutoring
+                    </Link>
                   </div>
 
                   <div className={styles.trustBadges}>
@@ -569,9 +570,15 @@ export default function AustralianHomePage() {
                 </Link>
               ))}
             </div>
-            <div style={{ textAlign: "center", marginTop: "32px" }}>
+            <div style={{ textAlign: "center", marginTop: "32px", display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
+              <Link href="/assignment-writing-service" className={styles.phoneButton}>
+                All Assignment Support &amp; Tutoring →
+              </Link>
+              <Link href="/law-assignment-writing-service" className={styles.phoneButton}>
+                Law Study &amp; AGLC4 Support →
+              </Link>
               <Link href="/blog/how-to-improve-an-assignment-draft" className={styles.phoneButton}>
-                Also read: How to Improve an Assignment Draft →
+                How to Improve an Academic Draft →
               </Link>
             </div>
           </div>
@@ -612,11 +619,11 @@ export default function AustralianHomePage() {
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
-                  Book Tutoring or Feedback
+                  Get Feedback on Your Draft
                 </Link>
-                <a href={SITE.phoneHref} className={styles.ctaSecondary}>
-                  Call {SITE.phone}
-                </a>
+                <Link href="/countries/au/tutoring" className={styles.ctaSecondary}>
+                  Book Online Tutoring
+                </Link>
               </div>
               <div className={styles.ctaTrust}>
                 <span>✓ You Retain Full Authorship</span>

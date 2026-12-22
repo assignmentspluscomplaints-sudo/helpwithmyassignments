@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     'assignment writing services',
     'assignment writing service',
     'assignment writer',
-    'write my assignment',
+    'academic tutoring and draft feedback',
     'dissertation writing services',
     'dissertation writing service',
     'dissertation help',

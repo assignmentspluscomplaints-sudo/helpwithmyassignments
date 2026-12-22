@@ -4,9 +4,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import IntegrityBanner from '@/components/IntegrityBanner';
 import styles from './page.module.css'
 
-// SEO Metadata for Cheap Assignment Writing Service Page
+// SEO Metadata for Affordable Academic Support & Tutoring Page
 export const metadata: Metadata = {
   title: 'Cheap Assignment Help | Affordable Assignment Writing Service',
   description: 'Quality assignments at student-friendly prices. Our cheap assignment help service delivers high-quality work without breaking your budget. Affordable rates, no hidden fees, and the same quality as premium services. Starting at just $12.99/page.',
@@ -80,7 +81,7 @@ export const metadata: Metadata = {
     },
   },
   category: 'education',
-  classification: 'Cheap Assignment Writing Services',
+  classification: 'Affordable Academic Support Services',
 }
 
 // Structured Data for Rich Results - Service Schema
@@ -96,7 +97,7 @@ const structuredData = {
     "name": "HelpWithMyAssignments",
     "url": "https://helpwithmyassignments.com"
   },
-  "serviceType": "Cheap Assignment Writing Service",
+  "serviceType": "Affordable Academic Support & Tutoring",
   "areaServed": {
     "@type": "Country",
     "name": "Multiple Countries"
@@ -644,6 +645,8 @@ export default function CheapAssignmentWritingServicePage() {
       </main>
 
       {/* Footer */}
+      <IntegrityBanner />
+
       <Footer />
     </>
   )

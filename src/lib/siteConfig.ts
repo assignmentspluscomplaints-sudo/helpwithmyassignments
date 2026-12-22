@@ -122,11 +122,11 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     startingPriceAud: 24.2,
   },
   {
-    name: "Cheap Assignment Writing Service",
+    name: "Affordable Academic Support & Tutoring",
     slug: "cheap-assignment-writing-service",
     href: "/cheap-assignment-writing-service",
     category: "Core",
-    description: "Budget-friendly academic support starting at AUD 16.50 per 1,000 words with free revisions.",
+    description: "Budget-friendly tutoring, proofreading, draft feedback, and referencing guidance starting at AUD 16.50 equivalent.",
     startingPriceAud: 16.5,
   },
   {

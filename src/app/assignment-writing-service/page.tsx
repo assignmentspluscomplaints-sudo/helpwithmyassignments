@@ -4,38 +4,29 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import IntegrityBanner from '@/components/IntegrityBanner';
 import { SERVICES_CATALOG, SITE, SITE_URL } from '@/lib/siteConfig'
 import styles from './page.module.css'
 
 // SEO Metadata for Assignment Writing Service Page
 export const metadata: Metadata = {
-  title: 'Assignment Writing Service | Expert Academic Help',
-  description: 'Need professional assignment help? Our expert writers provide comprehensive assistance with essays, research papers, dissertations, case studies, and more across all subjects. 100% original, well-researched assignments. Qualified experts. 24/7 support.',
+  title: 'Academic Support, Tutoring & Draft Feedback | All Subjects',
+  description: 'Get ethical tutoring, proofreading, referencing guidance, research support, and feedback on your own draft across essays, research papers, dissertations, and case studies. You retain full authorship.',
   keywords: [
-    'assignment writing service',
-    'assignment help',
-    'essay writing service',
-    'research paper help',
-    'dissertation help',
-    'case study help',
-    'homework help',
-    'online assignment help',
-    'academic writing service',
-    'college assignment help',
-    'university assignment help',
-    'assignment writer',
-    'write my assignment',
-    'assignment helper',
-    'assignment assistance',
-    'urgent assignment help',
-    'cheap assignment help',
-    'professional assignment writers',
-    'assignment writing experts',
-    'academic assignment help',
-    'custom assignment writing',
-    'assignment writing online',
-    'best assignment help',
-    'assignment writing company'
+    'academic support service',
+    'assignment tutoring',
+    'draft feedback service',
+    'academic proofreading',
+    'referencing help',
+    'research support for students',
+    'essay feedback',
+    'dissertation coaching',
+    'case study guidance',
+    'study skills support',
+    'university tutoring online',
+    'APA 7 referencing coaching',
+    'AGLC4 referencing help',
+    'Harvard referencing guidance'
   ],
   authors: [{ name: 'HelpWithMyAssignments' }],
   creator: 'HelpWithMyAssignments',
@@ -410,37 +401,37 @@ export default function AssignmentWritingServicePage() {
             <div className={styles.heroContent}>
               <div className={styles.heroIcon}>📚</div>
               <h1 className={styles.heroTitle}>
-                Professional <span className={styles.highlight}>Assignment Writing Service</span>
+                Academic Support, <span className={styles.highlight}>Tutoring &amp; Draft Feedback</span>
               </h1>
               <p className={styles.heroSubtitle}>
-                Need expert help with your academic assignments? Our professional assignment writing service provides comprehensive assistance with essays, research papers, dissertations, case studies, and more across all subjects. Each assignment is <strong>tailored to your own brief and rubric, thoroughly researched, and meticulously formatted</strong> to meet your specific requirements.
+                Build stronger coursework with ethical 1-on-1 tutoring, proofreading, referencing guidance, research support, and constructive feedback on your own draft across essays, research papers, dissertations, and case studies. <strong>You always retain authorship of your work.</strong>
               </p>
               <div className={styles.heroCta}>
-                <Link href="#pricing" className={styles.primaryButton}>
-                  Explore Our Services
+                <Link href="/contact" className={styles.primaryButton}>
+                  Get Feedback on Your Draft
                 </Link>
-                <Link href="/contact" className={styles.secondaryButton}>
-                  Book Tutoring or Feedback
+                <Link href="/countries/au/tutoring" className={styles.secondaryButton}>
+                  Book Online Tutoring
                 </Link>
               </div>
               <div className={styles.stats}>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>{SITE.trustStats.experts}</span>
-                  <span className={styles.statLabel}>Subject Experts</span>
+                  <span className={styles.statNumber}>24/7</span>
+                  <span className={styles.statLabel}>Student Support</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>{SITE.trustStats.onTimeRate}</span>
-                  <span className={styles.statLabel}>On-Time Delivery</span>
+                  <span className={styles.statNumber}>100+</span>
+                  <span className={styles.statLabel}>Subject Areas</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>{SITE.trustStats.rating}</span>
-                  <span className={styles.statLabel}>Student Rating</span>
+                  <span className={styles.statNumber}>7+</span>
+                  <span className={styles.statLabel}>Citation Styles</span>
                 </div>
               </div>
               <p style={{ marginTop: '14px', fontSize: '0.82rem', color: 'var(--muted)' }}>
-                Trusted by {SITE.trustStats.students} students worldwide · {SITE.trustStats.updatedNote}
+                Reviewed by Help With My Assignments Editorial Team · {SITE.trustStats.updatedNote}
               </p>
             </div>
           </div>
@@ -450,7 +441,7 @@ export default function AssignmentWritingServicePage() {
         <section id="pricing" className={styles.assignmentTypes}>
           <div className={styles.container}>
             <h2 className={styles.sectionTitle}>
-              Types of Assignments We Write
+              Types of Assessments We Support
             </h2>
             <p className={styles.sectionSubtitle}>
               Comprehensive assistance for every academic need
@@ -840,6 +831,8 @@ export default function AssignmentWritingServicePage() {
       </main>
 
       {/* Footer */}
+      <IntegrityBanner />
+
       <Footer />
     </>
   )

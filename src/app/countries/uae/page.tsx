@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     'coursework writing service uae',
     'literature review writing service uae',
     'homework help uae',
-    'write my assignment uae',
+    'academic tutoring uae',
     'assignment help dubai',
     'assignment help abu dhabi',
     'assignment help sharjah'
@@ -213,7 +213,7 @@ const faqData = {
     },
     {
       "@type": "Question",
-      "name": "Can you write my assignment urgently?",
+      "name": "Can you review my draft on a short deadline?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Absolutely! Our urgent assignment help service handles deadlines as tight as 6 hours. Whether you need help with MBA assignments, engineering projects, or last-minute essays, our UAE expert writers are available 24/7 to help you submit on time."
@@ -229,7 +229,7 @@ const faqData = {
     },
     {
       "@type": "Question",
-      "name": "Who will write my assignment?",
+      "name": "Who will coach me or review my draft?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Your assignment will be written by a qualified expert with advanced degrees (Master's or PhD) from top international and UAE universities. Our writers specialize in various subjects and are familiar with UAE academic standards and MOE guidelines."
@@ -642,7 +642,7 @@ export default function UAETAssignmentHelpPage() {
               
               <div className={styles.faqItem}>
                 <h3 className={styles.faqQuestion}>
-                  Can you write my assignment urgently?
+                  Can you review my draft on a short deadline?
                 </h3>
                 <p className={styles.faqAnswer}>
                   Absolutely! Our urgent assignment help service handles deadlines as tight as 6 hours. Whether you need help with MBA assignments, engineering projects, or last-minute essays, our UAE expert writers are available 24/7 to help you submit on time.
@@ -660,7 +660,7 @@ export default function UAETAssignmentHelpPage() {
               
               <div className={styles.faqItem}>
                 <h3 className={styles.faqQuestion}>
-                  Who will write my assignment?
+                  Who will coach me or review my draft?
                 </h3>
                 <p className={styles.faqAnswer}>
                   Your assignment will be written by a qualified expert with advanced degrees (Master's or PhD) from top international and UAE universities. Our writers specialize in various subjects and are familiar with UAE academic standards and MOE guidelines.

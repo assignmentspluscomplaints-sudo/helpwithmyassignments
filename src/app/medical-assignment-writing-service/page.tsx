@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import IntegrityBanner from '@/components/IntegrityBanner';
 import styles from './page.module.css'
 
 // SEO Metadata for Medical Assignment Writing Service Page
@@ -796,6 +797,8 @@ export default function MedicalAssignmentWritingServicePage() {
       </main>
 
       {/* Footer */}
+      <IntegrityBanner />
+
       <Footer />
     </>
   )

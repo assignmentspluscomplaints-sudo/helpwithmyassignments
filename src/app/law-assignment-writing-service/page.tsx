@@ -4,34 +4,28 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import IntegrityBanner from '@/components/IntegrityBanner';
 import { SITE, SITE_URL } from '@/lib/siteConfig'
 import styles from './page.module.css'
 
 // SEO Metadata for Law Assignment Writing Service Page
 export const metadata: Metadata = {
-  title: 'Law Assignment Writing Service | Expert Legal Assignment Help',
-  description: 'Need professional law assignment help? Our expert legal writers provide comprehensive assistance with contract law, criminal law, tort law, constitutional law, and more. 100% original, well-researched law assignments. UK/US/Australian law experts. 24/7 support.',
+  title: 'Law Study Support, IRAC Tutoring & AGLC4 Referencing Help',
+  description: 'Ethical law study coaching for LLB, JD, and LLM students: IRAC problem-question tutoring, statutory interpretation guidance, draft feedback, proofreading, and AGLC4, OSCOLA, and Bluebook referencing help.',
   keywords: [
-    'law assignment writing service',
-    'law assignment help',
-    'legal assignment help',
-    'contract law assignment help',
-    'criminal law assignment help',
-    'tort law assignment help',
-    'constitutional law assignment help',
-    'business law assignment help',
-    'company law assignment help',
-    'international law assignment help',
-    'human rights law assignment',
-    'equity and trust law help',
-    'property law assignment help',
-    'jurisprudence assignment help',
-    'legal research paper help',
-    'law essay writing service',
-    'llb assignment help',
-    'llm thesis help',
-    'case study analysis law',
-    'moot court preparation'
+    'law study support',
+    'AGLC4 referencing help',
+    'IRAC tutoring',
+    'law essay feedback',
+    'OSCOLA referencing coaching',
+    'Bluebook citation help',
+    'Australian law study support',
+    'contract law tutoring',
+    'criminal law study help',
+    'tort law IRAC coaching',
+    'constitutional law study support',
+    'case briefing coaching',
+    'moot court prep coaching'
   ],
   authors: [{ name: 'HelpWithMyAssignments Law Division' }],
   creator: 'HelpWithMyAssignments',
@@ -364,37 +358,37 @@ export default function LawAssignmentWritingServicePage() {
             <div className={styles.heroContent}>
               <div className={styles.heroIcon}></div>
               <h1 className={styles.heroTitle}>
-                Law Assignment <span className={styles.highlight}>Writing Service</span>
+                Law Study Support &amp; <span className={styles.highlight}>AGLC4 Tutoring</span>
               </h1>
               <p className={styles.heroSubtitle}>
-                Need professional law assignment help? Our expert legal writers provide comprehensive assistance with contract law, criminal law, tort law, constitutional law, and more. Each assignment is tailored to your own brief and rubric, follows your specific guidelines, and adheres to OSCOLA, Bluebook, AGLC, or other legal citation styles.
+                Build sharper legal reasoning across contract, criminal, tort, constitutional, and administrative law. Get ethical IRAC coaching, case-analysis feedback, proofreading, and AGLC4, OSCOLA, or Bluebook referencing guidance on your own drafts.
               </p>
               <div className={styles.heroCta}>
-                <Link href="#pricing" className={styles.primaryButton}>
-                  View Law Services
+                <Link href="/contact" className={styles.primaryButton}>
+                  Get Feedback on Your Draft
                 </Link>
-                <Link href="/contact" className={styles.secondaryButton}>
-                  Request Law Study Support
+                <Link href="/countries/au/law-study-support" className={styles.secondaryButton}>
+                  Book AU Law Tutoring
                 </Link>
               </div>
               <div className={styles.stats}>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>{SITE.trustStats.experts}</span>
-                  <span className={styles.statLabel}>Subject Specialists</span>
+                  <span className={styles.statNumber}>AGLC4</span>
+                  <span className={styles.statLabel}>OSCOLA · Bluebook</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>{SITE.trustStats.rating}</span>
-                  <span className={styles.statLabel}>Student Rating</span>
+                  <span className={styles.statNumber}>IRAC</span>
+                  <span className={styles.statLabel}>Problem Coaching</span>
                 </div>
                 <div className={styles.statDivider}></div>
                 <div className={styles.statItem}>
-                  <span className={styles.statNumber}>{SITE.trustStats.onTimeRate}</span>
-                  <span className={styles.statLabel}>On-Time Support</span>
+                  <span className={styles.statNumber}>24/7</span>
+                  <span className={styles.statLabel}>Study Support</span>
                 </div>
               </div>
               <p style={{ marginTop: '14px', fontSize: '0.82rem', color: 'var(--muted)' }}>
-                Trusted by {SITE.trustStats.students} students across law, business, nursing &amp; IT · {SITE.trustStats.updatedNote}
+                Reviewed by Help With My Assignments Editorial Team · {SITE.trustStats.updatedNote}
               </p>
             </div>
           </div>
@@ -734,6 +728,8 @@ export default function LawAssignmentWritingServicePage() {
       </main>
 
       {/* Footer */}
+      <IntegrityBanner />
+
       <Footer />
     </>
   )

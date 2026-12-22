@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     'coursework writing service india',
     'literature review writing service india',
     'homework help india',
-    'write my assignment india'
+    'academic tutoring india'
   ],
   authors: [{ name: 'HelpWithMyAssignments India' }],
   creator: 'HelpWithMyAssignments',
@@ -210,7 +210,7 @@ const faqData = {
     },
     {
       "@type": "Question",
-      "name": "Can you write my assignment urgently?",
+      "name": "Can you review my draft on a short deadline?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Absolutely! Our urgent assignment help service handles deadlines as tight as 6 hours. Whether you need help with MBA assignments, engineering projects, or last-minute essays, our Indian expert writers are available 24/7 to help you submit on time."
@@ -226,7 +226,7 @@ const faqData = {
     },
     {
       "@type": "Question",
-      "name": "Who will write my assignment?",
+      "name": "Who will coach me or review my draft?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Your assignment will be written by a qualified Indian expert with advanced degrees (Master's or PhD) from top Indian universities like IITs, NITs, DU, and JNU. Our writers specialize in various subjects and are familiar with UGC, AICTE, and university-specific guidelines."
@@ -670,7 +670,7 @@ export default function IndiaAssignmentHelpPage() {
               
               <div className={styles.faqItem}>
                 <h3 className={styles.faqQuestion}>
-                  Can you write my assignment urgently?
+                  Can you review my draft on a short deadline?
                 </h3>
                 <p className={styles.faqAnswer}>
                   Absolutely! Our urgent assignment help service handles deadlines as tight as 6 hours. Whether you need help with MBA assignments, engineering projects, or last-minute essays, our Indian expert writers are available 24/7 to help you submit on time.
@@ -688,7 +688,7 @@ export default function IndiaAssignmentHelpPage() {
               
               <div className={styles.faqItem}>
                 <h3 className={styles.faqQuestion}>
-                  Who will write my assignment?
+                  Who will coach me or review my draft?
                 </h3>
                 <p className={styles.faqAnswer}>
                   Your assignment will be written by a qualified Indian expert with advanced degrees (Master's or PhD) from top Indian universities like IITs, NITs, DU, and JNU. Our writers specialize in various subjects and are familiar with UGC, AICTE, and university-specific guidelines.

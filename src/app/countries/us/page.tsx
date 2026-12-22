@@ -21,16 +21,16 @@ export async function generateMetadata(): Promise<Metadata> {
       'essay writing services',
       'essay writing service',
       'writing assistance',
-      'write me an essay',
-      'write my paper',
+      'get essay feedback and tutoring',
+      'get feedback on my paper',
       'essay help',
       'assignment writing service',
       'best assignment writing service',
       'professional assignment writing service',
-      'cheap assignment writing service',
+      'affordable academic support service',
       'assignment writer',
       'help with assignment writing',
-      'write my assignment',
+      'academic tutoring and draft feedback',
       'help me assignment',
       'online coursework help',
       'coursework writing service',
@@ -225,7 +225,7 @@ const faqData = {
     },
     {
       "@type": "Question",
-      "name": "Who will write my paper?",
+      "name": "Who will review my draft or tutor me?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Your paper will be written by a PhD or Master's level expert in your specific subject area. All our writers are native English speakers with degrees from accredited US universities. You can review their qualifications before they start working on your assignment."
@@ -340,7 +340,7 @@ export default function USHomePage() {
                   </h1>
                   
                   <p className={styles.heroDescription}>
-                    Need someone to <strong>write my paper</strong> or <strong>write me an essay</strong>? Get expert <strong>writing assistance</strong> from America's most trusted <strong>essay writing service</strong>. Our <strong>dissertation writing services</strong> and <strong>research paper writing services</strong> help thousands of US students achieve A+ grades every day.
+                    Need someone to <strong>get feedback on my paper</strong> or <strong>get essay feedback and tutoring</strong>? Get expert <strong>writing assistance</strong> from America's most trusted <strong>essay writing service</strong>. Our <strong>dissertation writing services</strong> and <strong>research paper writing services</strong> help thousands of US students achieve A+ grades every day.
                   </p>
                   
                   <div className={styles.heroStats}>
@@ -362,7 +362,7 @@ export default function USHomePage() {
                   
                   <div className={styles.heroCta}>
                     <Link href="/contact" className={styles.primaryButton}>
-                      Write My Assignment Now
+                      Get Feedback on Your Draft
                     </Link>
                     <a href="tel:+918307449029" className={styles.phoneButton}>
                       <span className={styles.phoneIcon}>📞</span>
@@ -427,7 +427,7 @@ export default function USHomePage() {
             <div className={styles.introContent}>
               <h2 className={styles.sectionTitle}>America's Most Trusted <span className={styles.highlight}>Assignment Writing Service</span></h2>
               <p className={styles.introText}>
-                Are you burning the midnight oil, struggling with complex assignments, and thinking "I wish someone could <strong>write my paper</strong> or <strong>write me an essay</strong>"? You're not alone. Thousands of US college students face the same challenge every semester. Between part-time jobs, extracurricular activities, and maintaining a social life, finding time to craft perfect <strong>research papers</strong>, <strong>dissertations</strong>, and <strong>essays</strong> feels impossible.
+                Are you burning the midnight oil, struggling with complex assignments, and thinking "I wish someone could <strong>get feedback on my paper</strong> or <strong>get essay feedback and tutoring</strong>"? You're not alone. Thousands of US college students face the same challenge every semester. Between part-time jobs, extracurricular activities, and maintaining a social life, finding time to craft perfect <strong>research papers</strong>, <strong>dissertations</strong>, and <strong>essays</strong> feels impossible.
               </p>
               <p className={styles.introText}>
                 That's where we come in. As America's premier <strong>assignment writing service</strong>, we connect you with PhD-qualified writers from top US universities who provide the <strong>essay help</strong> you need. Whether you're looking for <strong>dissertation writing services</strong>, <strong>research paper writing services</strong>, or just some quick <strong>writing assistance</strong>, our team delivers plagiarism-free, meticulously researched work that meets the highest academic standards.
@@ -567,7 +567,7 @@ export default function USHomePage() {
                 <div className={styles.featureIcon}>💰</div>
                 <h3 className={styles.featureTitle}>Affordable, Transparent Pricing</h3>
                 <p className={styles.featureDescription}>
-                  Quality shouldn't break the bank. Our prices start at just $15/page. No hidden fees, no upsells. What you see is what you pay. We're a <strong>cheap assignment writing service</strong> that never compromises on quality.
+                  Quality shouldn't break the bank. Our prices start at just $15/page. No hidden fees, no upsells. What you see is what you pay. We're a <strong>affordable academic support service</strong> that never compromises on quality.
                 </p>
               </div>
               
@@ -700,7 +700,7 @@ export default function USHomePage() {
               <div className={styles.testimonialCard}>
                 <div className={styles.testimonialRating}>★★★★★</div>
                 <p className={styles.testimonialText}>
-                  "As an international student, I often worried about my writing. I asked them to <strong>write my paper</strong> for a political science class. Not only was the grammar perfect, but the arguments were nuanced and well-supported. Best decision I made all semester."
+                  "As an international student, I often worried about my writing. I asked them to <strong>get feedback on my paper</strong> for a political science class. Not only was the grammar perfect, but the arguments were nuanced and well-supported. Best decision I made all semester."
                 </p>
                 <div className={styles.testimonialAuthor}>
                   <div className={styles.authorName}>Priya D.</div>
@@ -741,7 +741,7 @@ export default function USHomePage() {
         <section className={styles.pricing}>
           <div className={styles.container}>
             <h2 className={styles.sectionTitle}>Transparent Pricing, Exceptional Value</h2>
-            <p className={styles.sectionSubtitle}>Quality <strong>cheap assignment writing service</strong> doesn't mean compromising on quality</p>
+            <p className={styles.sectionSubtitle}>Quality <strong>affordable academic support service</strong> doesn't mean compromising on quality</p>
             
             <div className={styles.pricingGrid}>
               <div className={styles.pricingCard}>
@@ -856,7 +856,7 @@ export default function USHomePage() {
               </div>
               
               <div className={styles.faqItem}>
-                <h3 className={styles.faqQuestion}>Who will write my paper?</h3>
+                <h3 className={styles.faqQuestion}>Who will review my draft or tutor me?</h3>
                 <p className={styles.faqAnswer}>
                   Your paper will be written by a PhD or Master's level expert in your specific subject area. All our writers are native English speakers with degrees from accredited US universities. You can review their qualifications before they start working on your assignment.
                 </p>
@@ -891,7 +891,7 @@ export default function USHomePage() {
               </p>
               <div className={styles.ctaButtons}>
                 <Link href="/contact" className={styles.ctaPrimary}>
-                  Write My Assignment Now
+                  Get Feedback on Your Draft
                 </Link>
                 <a href="tel:+12121234567" className={styles.ctaSecondary}>
                   Call Us: +91 830 744 9029

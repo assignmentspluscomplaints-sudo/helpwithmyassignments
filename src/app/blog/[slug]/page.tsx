@@ -356,6 +356,27 @@ export default async function BlogPostPage({ params }: Props) {
         )}
 
         {/* Article content */}
+        {!isIndexableGuideSlug(post.slug) && (
+          <div className="container" style={{ maxWidth: "800px", margin: "24px auto 0" }}>
+            <div
+              style={{
+                padding: "16px 20px",
+                borderRadius: "var(--radius)",
+                background: "rgba(99,91,255,0.06)",
+                border: "1px solid rgba(99,91,255,0.22)",
+                fontSize: "0.9rem",
+                lineHeight: 1.6,
+              }}
+            >
+              <strong>Archived Unit-Brief Reference:</strong> Looking for complete, practical guidance instead? Read our consolidated guides:{" "}
+              <Link href="/blog/aglc-referencing-guide" style={{ color: "var(--indigo)", fontWeight: 600 }}>AGLC4 Guide</Link>,{" "}
+              <Link href="/blog/how-to-write-a-law-essay-in-australia" style={{ color: "var(--indigo)", fontWeight: 600 }}>Australian Law Essay Guide</Link>,{" "}
+              <Link href="/blog/how-to-structure-a-nursing-assignment" style={{ color: "var(--indigo)", fontWeight: 600 }}>Nursing Structure Guide</Link>,{" "}
+              <Link href="/blog/how-to-improve-an-assignment-draft" style={{ color: "var(--indigo)", fontWeight: 600 }}>Draft Revision Checklist</Link>, or{" "}
+              <Link href="/blog/academic-integrity-guide-australian-universities" style={{ color: "var(--indigo)", fontWeight: 600 }}>Australian Academic Integrity Guide</Link>.
+            </div>
+          </div>
+        )}
         <article className="article-content">
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </article>
